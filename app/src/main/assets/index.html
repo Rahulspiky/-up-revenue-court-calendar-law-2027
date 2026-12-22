@@ -1335,10 +1335,17 @@
         lines.push("BEGIN:VEVENT", `UID:ccv-${y}-${idx}-${s}@varanasi.local`, `DTSTART;VALUE=DATE:${s}`, `DTEND;VALUE=DATE:${e}`, `SUMMARY:${it.eng.replace(/[,;]/g," ")}`, `DESCRIPTION:${(it.vikram || it.sub || "").replace(/[,;]/g," ")}`, "END:VEVENT");
       });
       lines.push("END:VCALENDAR");
-      const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+      const icsContent = lines.join("\r\n");
+      const icsName = `Rajaswa_Mitra_Calendar_${y}.ics`;
+      if (window.AndroidBridge && typeof window.AndroidBridge.exportTextFile === "function") {
+        window.AndroidBridge.exportTextFile(icsName, "text/calendar", icsContent);
+        toast(`Ready to save/share ${y} .ics calendar`, "ok");
+        return;
+      }
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url; a.download = `Commissioners_Court_Varanasi_${y}.ics`;
+      a.href = url; a.download = icsName;
       document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
       toast(`Exported ${y} .ics calendar file`, "ok");
     }
@@ -1444,17 +1451,23 @@
       const rows = [["Case No","Party Name","Court","Act/Section","Next Hearing Date","Stage","Notes"]];
       state.diaryCases.forEach(c => rows.push([c.caseNo, c.party, c.court || "", c.section || "", c.nextDate || "", c.stage || "", c.notes || ""]));
       const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+      const csvName = "Rajaswa_Mitra_Case_Diary.csv";
+      if (window.AndroidBridge && typeof window.AndroidBridge.exportTextFile === "function") {
+        window.AndroidBridge.exportTextFile(csvName, "text/csv", csv);
+        toast("Ready to save/share Case Diary CSV", "ok");
+        return;
+      }
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url; a.download = "Advocate_Case_Diary.csv";
+      a.href = url; a.download = csvName;
       document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
       toast("Exported Case Diary CSV", "ok");
     }
 
 
-    const APP_VERSION_DEFAULT = "7.2.0";
-    const APP_BUILD_DEFAULT = 9;
+    const APP_VERSION_DEFAULT = "7.3.0";
+    const APP_BUILD_DEFAULT = 10;
     const REPO_KEY = "ccv_update_repo_v1";
     // Tip for developer: you can replace the empty string below with your "username/repo-name" before building so all users have it pre-filled!
     const DEFAULT_GITHUB_REPO = "Rahulspiky/-up-revenue-court-calendar-law-2027";
@@ -1496,7 +1509,7 @@
     }
 
     async function checkForAppUpdate() {
-      const repo = (document.getElementById("upd-repo-input").value || getConfiguredRepo()).trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/+$/, "");
+      const repo = (document.getElementById("upd-repo-input").value || getConfiguredRepo()).trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/+$/, "").replace(/\.git$/i, "");
       const box = document.getElementById("upd-status-box");
       box.classList.remove("hidden");
       if (!repo || !repo.includes("/")) {
@@ -1590,7 +1603,7 @@
       populateYearSelects();
       document.getElementById("btn-check-update").addEventListener("click", checkForAppUpdate);
       document.getElementById("btn-save-repo").addEventListener("click", () => {
-        const val = document.getElementById("upd-repo-input").value.trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/+$/, "");
+        const val = document.getElementById("upd-repo-input").value.trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/+$/, "").replace(/\.git$/i, "");
         try { localStorage.setItem(REPO_KEY, val); } catch (e) {}
         toast("Update source saved", "ok");
       });

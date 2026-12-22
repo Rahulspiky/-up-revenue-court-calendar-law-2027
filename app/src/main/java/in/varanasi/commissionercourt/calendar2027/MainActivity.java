@@ -10,17 +10,20 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageInfo;
+import android.database.Cursor;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.provider.Settings;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.CookieManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.URLUtil;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -34,6 +37,8 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 import java.io.File;
+import java.io.FileOutputStream;
+import java.nio.charset.StandardCharsets;
 import org.json.JSONObject;
 
 public class MainActivity extends AppCompatActivity {
@@ -45,6 +50,7 @@ public class MainActivity extends AppCompatActivity {
     private TextView barTitle;
     private Button btnCaptureDate;
     private boolean isLandscapeForced = false;
+    private boolean clearHistoryOnNextLoad = false;
 
     private String activeSyncCaseId = null;
     private String activeSyncCaseNo = "";
@@ -53,6 +59,7 @@ public class MainActivity extends AppCompatActivity {
 
     private long activeDownloadId = -1L;
     private File pendingApkFile = null;
+    private boolean awaitingInstallPermission = false;
     private BroadcastReceiver downloadReceiver = null;
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -133,6 +140,41 @@ public class MainActivity extends AppCompatActivity {
 
         webView.addJavascriptInterface(new WebAppBridge(), "AndroidBridge");
         webView.setWebChromeClient(new WebChromeClient());
+        webView.setDownloadListener((url, userAgent, contentDisposition, mimetype, contentLength) -> {
+            if (url == null || !(url.startsWith("http://") || url.startsWith("https://"))) {
+                return;
+            }
+            try {
+                String fileName = URLUtil.guessFileName(url, contentDisposition, mimetype);
+                DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
+                String cookies = CookieManager.getInstance().getCookie(url);
+                if (cookies != null && !cookies.isEmpty()) {
+                    req.addRequestHeader("Cookie", cookies);
+                }
+                if (userAgent != null && !userAgent.isEmpty()) {
+                    req.addRequestHeader("User-Agent", userAgent);
+                }
+                req.setTitle(fileName);
+                req.setDescription("Downloading from legal portal...");
+                if (mimetype != null && !mimetype.isEmpty()) {
+                    req.setMimeType(mimetype);
+                }
+                req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                req.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName);
+                DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+                if (dm != null) {
+                    dm.enqueue(req);
+                    Toast.makeText(MainActivity.this, "Downloading " + fileName + " to Downloads...", Toast.LENGTH_LONG).show();
+                }
+            } catch (Exception e) {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                } catch (Exception ignored) {
+                    Toast.makeText(MainActivity.this, "Could not start file download.", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -149,6 +191,10 @@ public class MainActivity extends AppCompatActivity {
                     if (isLandscapeForced) {
                         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
                         isLandscapeForced = false;
+                    }
+                    if (clearHistoryOnNextLoad) {
+                        view.clearHistory();
+                        clearHistoryOnNextLoad = false;
                     }
                 } else if (url != null) {
                     if (url.contains("vaad.up.gov.in")) {
@@ -205,6 +251,19 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        if (awaitingInstallPermission && pendingApkFile != null && pendingApkFile.exists()) {
+            awaitingInstallPermission = false;
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || getPackageManager().canRequestPackageInstalls()) {
+                installDownloadedApk(pendingApkFile);
+            } else {
+                Toast.makeText(this, "Permission not granted. Enable 'Allow from this source' to install updates.", Toast.LENGTH_LONG).show();
+            }
+        }
+    }
+
+    @Override
     protected void onDestroy() {
         super.onDestroy();
         if (downloadReceiver != null) {
@@ -218,8 +277,27 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onReceive(Context context, Intent intent) {
                 long id = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1L);
-                if (id == activeDownloadId && pendingApkFile != null && pendingApkFile.exists()) {
-                    installDownloadedApk(pendingApkFile);
+                if (id != activeDownloadId || pendingApkFile == null) {
+                    return;
+                }
+                DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+                if (dm == null) return;
+                Cursor cursor = null;
+                try {
+                    cursor = dm.query(new DownloadManager.Query().setFilterById(id));
+                    if (cursor != null && cursor.moveToFirst()) {
+                        int statusIdx = cursor.getColumnIndex(DownloadManager.COLUMN_STATUS);
+                        int status = statusIdx >= 0 ? cursor.getInt(statusIdx) : -1;
+                        if (status == DownloadManager.STATUS_SUCCESSFUL && pendingApkFile.exists() && pendingApkFile.length() > 0) {
+                            installDownloadedApk(pendingApkFile);
+                        } else if (status == DownloadManager.STATUS_FAILED) {
+                            Toast.makeText(MainActivity.this, "Update download failed. Check your internet and try again.", Toast.LENGTH_LONG).show();
+                        }
+                    }
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this, "Could not verify downloaded APK.", Toast.LENGTH_LONG).show();
+                } finally {
+                    if (cursor != null) cursor.close();
                 }
             }
         };
@@ -233,6 +311,14 @@ public class MainActivity extends AppCompatActivity {
 
     private void installDownloadedApk(File apkFile) {
         try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !getPackageManager().canRequestPackageInstalls()) {
+                awaitingInstallPermission = true;
+                Toast.makeText(this, "Enable 'Allow from this source' for Rajaswa Mitra, then press Back.", Toast.LENGTH_LONG).show();
+                Intent permIntent = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                        Uri.parse("package:" + getPackageName()));
+                startActivity(permIntent);
+                return;
+            }
             Uri apkUri = FileProvider.getUriForFile(
                     this, getPackageName() + ".fileprovider", apkFile);
             Intent install = new Intent(Intent.ACTION_VIEW);
@@ -250,13 +336,43 @@ public class MainActivity extends AppCompatActivity {
             try {
                 PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
                 JSONObject obj = new JSONObject();
-                obj.put("versionName", pi.versionName != null ? pi.versionName : "7.0.0");
+                obj.put("versionName", pi.versionName != null ? pi.versionName : "7.3.0");
                 long code = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? pi.getLongVersionCode() : pi.versionCode;
                 obj.put("versionCode", code);
                 return obj.toString();
             } catch (Exception e) {
-                return "{\"versionName\":\"7.0.0\",\"versionCode\":7}";
+                return "{\"versionName\":\"7.3.0\",\"versionCode\":10}";
             }
+        }
+
+        @JavascriptInterface
+        public void exportTextFile(String fileName, String mimeType, String content) {
+            runOnUiThread(() -> {
+                try {
+                    String safeName = (fileName != null && !fileName.trim().isEmpty())
+                            ? fileName.replaceAll("[^a-zA-Z0-9._-]", "_")
+                            : "Rajaswa_Mitra_Export.txt";
+                    String safeMime = (mimeType != null && !mimeType.trim().isEmpty())
+                            ? mimeType
+                            : "text/plain";
+                    File dlDir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+                    if (dlDir != null && !dlDir.exists()) dlDir.mkdirs();
+                    File outFile = new File(dlDir, safeName);
+                    try (FileOutputStream fos = new FileOutputStream(outFile)) {
+                        fos.write((content != null ? content : "").getBytes(StandardCharsets.UTF_8));
+                    }
+                    Uri fileUri = FileProvider.getUriForFile(
+                            MainActivity.this, getPackageName() + ".fileprovider", outFile);
+                    Intent share = new Intent(Intent.ACTION_SEND);
+                    share.setType(safeMime);
+                    share.putExtra(Intent.EXTRA_STREAM, fileUri);
+                    share.putExtra(Intent.EXTRA_SUBJECT, safeName);
+                    share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    startActivity(Intent.createChooser(share, "Save or Share " + safeName));
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this, "Could not export file.", Toast.LENGTH_LONG).show();
+                }
+            });
         }
 
         @JavascriptInterface
@@ -369,6 +485,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void returnToHome() {
         activeSyncCaseId = null;
+        clearHistoryOnNextLoad = true;
         if (isLandscapeForced) {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
             isLandscapeForced = false;
