@@ -294,8 +294,34 @@ class MainActivity : ComponentActivity() {
                     }
 
                     FilledTonalButton(
+                        onClick = { webView?.zoomOut() },
+                        contentPadding = PaddingValues(horizontal = 7.dp, vertical = 0.dp),
+                        modifier = Modifier.height(32.dp),
+                        shape = RoundedCornerShape(8.dp),
+                        colors = ButtonDefaults.filledTonalButtonColors(
+                            containerColor = Color(0x26FFFFFF),
+                            contentColor = Color.White
+                        )
+                    ) {
+                        Text("−", fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
+                    }
+                    Spacer(modifier = Modifier.width(3.dp))
+                    FilledTonalButton(
+                        onClick = { webView?.zoomIn() },
+                        contentPadding = PaddingValues(horizontal = 7.dp, vertical = 0.dp),
+                        modifier = Modifier.height(32.dp),
+                        shape = RoundedCornerShape(8.dp),
+                        colors = ButtonDefaults.filledTonalButtonColors(
+                            containerColor = Color(0x26FFFFFF),
+                            contentColor = Color.White
+                        )
+                    ) {
+                        Text("+", fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
+                    }
+                    Spacer(modifier = Modifier.width(4.dp))
+                    FilledTonalButton(
                         onClick = { toggleOrientation() },
-                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+                        contentPadding = PaddingValues(horizontal = 7.dp, vertical = 0.dp),
                         modifier = Modifier.height(32.dp),
                         shape = RoundedCornerShape(8.dp),
                         colors = ButtonDefaults.filledTonalButtonColors(
@@ -303,7 +329,7 @@ class MainActivity : ComponentActivity() {
                             contentColor = Color(0xFFF6D986)
                         )
                     ) {
-                        Text("Rotate", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text("Rotate", fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
                     }
 
                     IconButton(
@@ -576,6 +602,7 @@ class MainActivity : ComponentActivity() {
                 super.onPageFinished(view, url)
                 val isLocal = url != null && url.startsWith("file:///android_asset/")
                 showExternalBar = !isLocal
+                view?.setBackgroundColor(if (isLocal) AndroidColor.parseColor("#0B172B") else AndroidColor.WHITE)
                 if (isLocal) {
                     showCaptureDate = false
                     showSplash = false
@@ -712,11 +739,11 @@ class MainActivity : ComponentActivity() {
                 val pi = packageManager.getPackageInfo(packageName, 0)
                 val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
                 JSONObject().apply {
-                    put("versionName", pi.versionName ?: "8.2.0")
+                    put("versionName", pi.versionName ?: "8.3.0")
                     put("versionCode", code)
                 }.toString()
             } catch (_: Exception) {
-                """{"versionName":"8.2.0","versionCode":13}"""
+                """{"versionName":"8.3.0","versionCode":15}"""
             }
         }
 
@@ -728,6 +755,14 @@ class MainActivity : ComponentActivity() {
                     statusBarStyle = SystemBarStyle.dark(navColor),
                     navigationBarStyle = SystemBarStyle.dark(navColor)
                 )
+            }
+        }
+
+        @JavascriptInterface
+        fun setWebZoom(percent: Int) {
+            runOnUiThread {
+                val clamped = percent.coerceIn(75, 160)
+                webView?.settings?.textZoom = clamped
             }
         }
 
@@ -903,11 +938,24 @@ class MainActivity : ComponentActivity() {
             "m.content='width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes';" +
             "if(!document.getElementById('ccv-mobile-fit')){" +
             "var s=document.createElement('style');s.id='ccv-mobile-fit';" +
-            "s.textContent='html,body{max-width:100vw !important;overflow-x:auto !important;box-sizing:border-box !important;}'" +
-            "+'table,div,form,section{max-width:100% !important;box-sizing:border-box !important;}'" +
-            "+'input[type=text],input[type=date],select,textarea{max-width:100% !important;min-height:36px !important;font-size:14px !important;}'" +
-            "+'img{max-width:100% !important;height:auto !important;}';" +
+            "s.textContent='html,body{width:100% !important;max-width:100% !important;min-width:0 !important;margin:0 !important;background:#ffffff !important;overflow-x:hidden !important;box-sizing:border-box !important;}'" +
+            "+'div,form,section,header,footer{max-width:100% !important;min-width:0 !important;box-sizing:border-box !important;}'" +
+            "+'table{max-width:100% !important;width:100% !important;box-sizing:border-box !important;}'" +
+            "+'input[type=text],input[type=date],select,textarea{max-width:100% !important;min-height:36px !important;font-size:14px !important;box-sizing:border-box !important;}'" +
+            "+'img{max-width:100% !important;height:auto !important;}'" +
+            "+'.ccv-rbl-wrap,.ccv-rbl-wrap tbody{display:block !important;width:100% !important;}'" +
+            "+'.ccv-rbl-wrap tr{display:flex !important;flex-wrap:wrap !important;gap:6px 12px !important;width:100% !important;}'" +
+            "+'.ccv-rbl-wrap td{display:inline-flex !important;align-items:center !important;width:auto !important;padding:3px 4px !important;white-space:nowrap !important;}'" +
+            "+'.ccv-tbl-scroll{display:block !important;width:100% !important;overflow-x:auto !important;-webkit-overflow-scrolling:touch !important;}';" +
             "document.head.appendChild(s);}" +
+            "document.querySelectorAll('table').forEach(function(t){" +
+            "  var radios=t.querySelectorAll('input[type=radio]');" +
+            "  if(radios.length>=2 && t.querySelectorAll('table').length===0){" +
+            "    t.classList.add('ccv-rbl-wrap');" +
+            "  } else if(t.scrollWidth > window.innerWidth + 10 && t.querySelectorAll('table').length===0){" +
+            "    t.classList.add('ccv-tbl-scroll');" +
+            "  }" +
+            "});" +
             "})();"
         view.evaluateJavascript(js, null)
     }

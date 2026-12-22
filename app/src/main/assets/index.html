@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=3.5, user-scalable=yes">
   <meta name="theme-color" content="#0b172b">
   <title>Rajaswa Mitra (राजस्व मित्र) — Commissioner's Court Varanasi Advocate Companion</title>
   <style>
@@ -539,6 +539,49 @@
     [data-theme="dark"] .btn-navy { background: #e5b84b; color: #0b172b; border-color: #e5b84b; font-weight: 800; }
     .m3-fab.hidden-fab { opacity: 0; pointer-events: none; transform: scale(0.85); }
 
+  
+    /* ===== v8.3 MOBILE PORTRAIT FIT & ZOOM CONTROLS ===== */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .wrap, main, .layout, .card, .toolbar, .header { max-width: 100%; min-width: 0; }
+    .cal-grid, .year-grid, .kpi-grid, .calc-grid, .calc-grid-3, .calc-res, .diary-form-grid { min-width: 0; }
+    .day-cell, .ym-card, .row-item, .legal-card, .diary-card, .portal-card { min-width: 0; overflow-wrap: anywhere; }
+    .zoom-group {
+      display: inline-flex; align-items: center; gap: 2px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px; padding: 2px;
+    }
+    .zoom-btn {
+      border: 0; background: transparent; color: #fff;
+      font-size: 12px; font-weight: 800; padding: 5px 8px;
+      border-radius: 7px; cursor: pointer; line-height: 1;
+    }
+    .zoom-btn:active { background: rgba(255, 255, 255, 0.24); }
+    .zoom-lbl { font-size: 11px; font-weight: 700; color: #f6d986; min-width: 38px; text-align: center; }
+    @media (max-width: 600px) {
+      .header { padding: 12px 12px 10px; }
+      h1 { font-size: 16.5px; }
+      .sub { font-size: 10.5px; }
+      .goodwill-pill { font-size: 10.5px; padding: 3px 8px; }
+      .head-actions { width: 100%; justify-content: flex-start; gap: 6px; }
+      .head-actions .btn { padding: 6px 9px; font-size: 11.5px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      main { padding: 10px 10px 92px; }
+      .card { padding: 12px; border-radius: 14px; }
+      .toolbar { padding: 6px 10px; }
+      .month-bar { gap: 6px; }
+      .m-title { font-size: 15.5px; }
+      .cal-grid { gap: 3px; }
+      .day-cell { min-height: 58px; padding: 3px; border-radius: 8px; }
+      .day-num { font-size: 12px; }
+      .badge { font-size: 8.5px; padding: 1px 3px; }
+      .search-row input, .search-row select, .grow { min-width: 0; width: 100%; }
+      .diary-actions, .portal-actions, .legal-tabs { gap: 5px; }
+      .l-tab { padding: 6px 9px; font-size: 11px; }
+      .calc-res { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat-val { font-size: 17px; }
+    }
+
   </style>
 </head>
 <body>
@@ -560,6 +603,11 @@
           </div>
         </div>
         <div class="head-actions no-print">
+          <div class="zoom-group" role="group" aria-label="Zoom Controls">
+            <button id="btn-zoom-out" type="button" class="zoom-btn" title="Zoom Out">A&minus;</button>
+            <button id="btn-zoom-reset" type="button" class="zoom-btn zoom-lbl" title="Reset Zoom">100%</button>
+            <button id="btn-zoom-in" type="button" class="zoom-btn" title="Zoom In">A+</button>
+          </div>
           <button id="btn-theme-toggle" type="button" class="btn btn-theme" aria-label="Toggle Dark Mode">&#9790; Dark</button>
           <button id="btn-export-ics" type="button" class="btn btn-white">Export .ICS</button>
           <button id="btn-print" type="button" class="btn">Print / PDF</button>
@@ -1768,8 +1816,8 @@
     }
 
 
-    const APP_VERSION_DEFAULT = "8.2.0";
-    const APP_BUILD_DEFAULT = 13;
+    const APP_VERSION_DEFAULT = "8.3.0";
+    const APP_BUILD_DEFAULT = 15;
     const REPO_KEY = "ccv_update_repo_v1";
     // Tip for developer: you can replace the empty string below with your "username/repo-name" before building so all users have it pre-filled!
     const DEFAULT_GITHUB_REPO = "Rahulspiky/-up-revenue-court-calendar-law-2027";
@@ -1912,6 +1960,19 @@
     }
 
     const THEME_KEY = "rajaswa_mitra_theme_v8";
+    const ZOOM_KEY = "rajaswa_mitra_zoom_v83";
+    let currentZoom = 100;
+    function applyZoom(pct) {
+      currentZoom = Math.max(80, Math.min(150, pct));
+      try { localStorage.setItem(ZOOM_KEY, String(currentZoom)); } catch (e) {}
+      const lbl = document.getElementById("btn-zoom-reset");
+      if (lbl) lbl.textContent = currentZoom + "%";
+      if (window.AndroidBridge && typeof window.AndroidBridge.setWebZoom === "function") {
+        try { window.AndroidBridge.setWebZoom(currentZoom); } catch (e) {}
+      } else {
+        document.documentElement.style.zoom = (currentZoom / 100).toFixed(2);
+      }
+    }
     function applyTheme(theme) {
       const isDark = theme === "dark";
       document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
@@ -1924,6 +1985,16 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       try { applyTheme(localStorage.getItem(THEME_KEY) || "light"); } catch (e) {}
+      try {
+        const savedZoom = parseInt(localStorage.getItem(ZOOM_KEY) || "100", 10);
+        if (!isNaN(savedZoom) && savedZoom !== 100) applyZoom(savedZoom);
+      } catch (e) {}
+      const zOut = document.getElementById("btn-zoom-out");
+      const zIn = document.getElementById("btn-zoom-in");
+      const zRes = document.getElementById("btn-zoom-reset");
+      if (zOut) zOut.addEventListener("click", () => applyZoom(currentZoom - 10));
+      if (zIn) zIn.addEventListener("click", () => applyZoom(currentZoom + 10));
+      if (zRes) zRes.addEventListener("click", () => applyZoom(100));
       const themeBtn = document.getElementById("btn-theme-toggle");
       if (themeBtn) {
         themeBtn.addEventListener("click", () => {
