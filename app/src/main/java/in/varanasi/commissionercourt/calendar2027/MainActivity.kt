@@ -454,22 +454,13 @@ class MainActivity : AppCompatActivity() {
                                 put("parents", org.json.JSONArray().put("appDataFolder"))
                             }.toString()
                             val multipart = buildString {
-                                append("--$boundary
-")
-                                append("Content-Type: application/json; charset=UTF-8
-
-")
-                                append(meta).append("
-")
-                                append("--$boundary
-")
-                                append("Content-Type: application/json; charset=UTF-8
-
-")
-                                append(payloadJson).append("
-")
-                                append("--$boundary--
-")
+                                append("--$boundary\r\n")
+                                append("Content-Type: application/json; charset=UTF-8\r\n\r\n")
+                                append(meta).append("\r\n")
+                                append("--$boundary\r\n")
+                                append("Content-Type: application/json; charset=UTF-8\r\n\r\n")
+                                append(payloadJson).append("\r\n")
+                                append("--$boundary--\r\n")
                             }.toByteArray(Charsets.UTF_8)
                             val u = URL("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart")
                             conn = (u.openConnection() as HttpURLConnection).apply {
@@ -1251,11 +1242,11 @@ class MainActivity : AppCompatActivity() {
                 val pi = packageManager.getPackageInfo(packageName, 0)
                 val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
                 JSONObject().apply {
-                    put("versionName", pi.versionName ?: "9.2.0")
+                    put("versionName", pi.versionName ?: "9.2.1")
                     put("versionCode", code)
                 }.toString()
             } catch (_: Exception) {
-                """{"versionName":"9.2.0","versionCode":20}"""
+                """{"versionName":"9.2.1","versionCode":21}"""
             }
         }
 
