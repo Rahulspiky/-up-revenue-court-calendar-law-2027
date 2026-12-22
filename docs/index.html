@@ -1257,11 +1257,14 @@
             <div class="entry-box" style="margin-bottom:0;">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
                 <div>
-                  <div style="font-size:12.5px;font-weight:700;">Google Account: <span id="google-signin-status" style="color:var(--local);">Not Signed In</span></div>
-                  <div id="google-user-sub" class="m-sub" style="margin-top:2px;">Sign in with Google on-device via Android Credential Manager. Your Case Diary stays 100% private on your phone.</div>
+                  <div style="font-size:12.5px;font-weight:700;">Google Account &amp; Cloud Backup: <span id="google-signin-status" style="color:var(--local);">Not Signed In</span></div>
+                  <div id="google-user-sub" class="m-sub" style="margin-top:2px;">Sign in with Google to auto-backup your Case Diary &amp; Notes to your private Google Drive app folder and auto-restore after clearing app data or switching phones.</div>
+                  <div id="cloud-sync-meta" class="m-sub" style="margin-top:4px;font-weight:700;color:var(--navy);"></div>
                 </div>
-                <div style="display:flex;gap:6px;">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
                   <button id="btn-google-signin" type="button" class="btn btn-navy" style="font-size:12px;padding:7px 12px;">Sign in with Google</button>
+                  <button id="btn-cloud-backup-now" type="button" class="btn-sync hidden" style="font-size:11.5px;padding:6px 10px;">&#9729; Backup Now</button>
+                  <button id="btn-cloud-restore-now" type="button" class="icon-btn hidden" style="font-size:11.5px;">&#9729; Restore Cloud</button>
                   <button id="btn-google-signout" type="button" class="icon-btn hidden" style="font-size:11.5px;">Sign Out</button>
                 </div>
               </div>
@@ -1441,6 +1444,7 @@
     }
     function saveEntries() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.customEntries)); } catch (e) {}
+      scheduleAutoCloudBackup();
     }
     function loadDiary() {
       try {
@@ -1454,6 +1458,7 @@
     }
     function saveDiary() {
       try { localStorage.setItem(DIARY_KEY, JSON.stringify(state.diaryCases)); } catch (e) {}
+      scheduleAutoCloudBackup();
     }
     function getDiaryOnDate(iso) {
       return state.diaryCases.filter(c => c.nextDate === iso);
@@ -2453,8 +2458,8 @@
     }
 
 
-    const APP_VERSION_DEFAULT = "9.1.0";
-    const APP_BUILD_DEFAULT = 19;
+    const APP_VERSION_DEFAULT = "9.2.0";
+    const APP_BUILD_DEFAULT = 20;
     const REPO_KEY = "ccv_update_repo_v1";
     // Tip for developer: you can replace the empty string below with your "username/repo-name" before building so all users have it pre-filled!
     const DEFAULT_GITHUB_REPO = "Rahulspiky/-up-revenue-court-calendar-law-2027";
@@ -2500,18 +2505,92 @@
       const gSub = document.getElementById("google-user-sub");
       const bIn = document.getElementById("btn-google-signin");
       const bOut = document.getElementById("btn-google-signout");
+      const bCloudUp = document.getElementById("btn-cloud-backup-now");
+      const bCloudDown = document.getElementById("btn-cloud-restore-now");
+      const cMeta = document.getElementById("cloud-sync-meta");
       if (bLock) bLock.classList.toggle("on", !!st.appLock);
       if (bShield) bShield.classList.toggle("on", !!st.screenShield);
       if (st.signedIn) {
         if (gStat) gStat.textContent = st.userName || "Signed In";
-        if (gSub) gSub.textContent = "Verified Google Account: " + (st.userEmail || "") + " • Data stays strictly private on this device.";
+        if (gSub) gSub.textContent = "Verified Google Account: " + (st.userEmail || "") + " • Auto-backed up privately to your own Google Drive.";
+        if (cMeta) cMeta.textContent = st.lastCloudSync ? ("☁ Last Cloud Backup: " + st.lastCloudSync) : "☁ Cloud Backup ready — tap Backup Now or add a case to sync automatically.";
         if (bIn) bIn.classList.add("hidden");
         if (bOut) bOut.classList.remove("hidden");
+        if (bCloudUp) bCloudUp.classList.remove("hidden");
+        if (bCloudDown) bCloudDown.classList.remove("hidden");
       } else {
         if (gStat) gStat.textContent = "Not Signed In";
-        if (gSub) gSub.textContent = "Sign in with Google on-device via Android Credential Manager. Your Case Diary stays 100% private on your phone.";
+        if (gSub) gSub.textContent = "Sign in with Google to auto-backup your Case Diary & Notes to your private Google Drive app folder and auto-restore after clearing app data or switching phones.";
+        if (cMeta) cMeta.textContent = "";
         if (bIn) bIn.classList.remove("hidden");
         if (bOut) bOut.classList.add("hidden");
+        if (bCloudUp) bCloudUp.classList.add("hidden");
+        if (bCloudDown) bCloudDown.classList.add("hidden");
+      }
+    };
+
+    let _cloudSyncTimer = null;
+    function buildCloudVaultPayload() {
+      return JSON.stringify({
+        app: "Rajaswa Mitra",
+        schema: 1,
+        updatedAt: new Date().toISOString(),
+        diaryCases: state.diaryCases || [],
+        customEntries: state.customEntries || []
+      });
+    }
+
+    function scheduleAutoCloudBackup() {
+      if (!window.AndroidBridge || typeof window.AndroidBridge.syncCloudBackup !== "function") return;
+      clearTimeout(_cloudSyncTimer);
+      _cloudSyncTimer = setTimeout(() => {
+        try { window.AndroidBridge.syncCloudBackup(buildCloudVaultPayload(), false); } catch (e) {}
+      }, 2500);
+    }
+
+    window.onCloudBackupStatus = function(msg, isErr) {
+      toast(msg, isErr ? "err" : "ok");
+    };
+
+    window.onCloudNoBackupYet = function() {
+      if ((state.diaryCases && state.diaryCases.length) || (state.customEntries && state.customEntries.length)) {
+        if (window.AndroidBridge && typeof window.AndroidBridge.syncCloudBackup === "function") {
+          window.AndroidBridge.syncCloudBackup(buildCloudVaultPayload(), false);
+          toast("Initial private Cloud Backup saved to Google Drive", "ok");
+        }
+      }
+    };
+
+    window.onCloudBackupRestoredBase64 = function(b64) {
+      try {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const jsonStr = new TextDecoder("utf-8").decode(bytes);
+        const data = JSON.parse(jsonStr);
+        let addedCases = 0, addedNotes = 0;
+        if (Array.isArray(data.diaryCases)) {
+          const existingIds = new Set(state.diaryCases.map(c => c.id));
+          data.diaryCases.forEach(c => {
+            if (c && c.id && !existingIds.has(c.id)) { state.diaryCases.push(c); existingIds.add(c.id); addedCases++; }
+          });
+          if (addedCases > 0) { try { localStorage.setItem(DIARY_KEY, JSON.stringify(state.diaryCases)); } catch (e) {} }
+        }
+        if (Array.isArray(data.customEntries)) {
+          const existingIds = new Set(state.customEntries.map(e => e.id));
+          data.customEntries.forEach(e => {
+            if (e && e.id && !existingIds.has(e.id)) { state.customEntries.push(e); existingIds.add(e.id); addedNotes++; }
+          });
+          if (addedNotes > 0) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.customEntries)); } catch (e) {} }
+        }
+        renderAll();
+        if (addedCases > 0 || addedNotes > 0) {
+          toast(`☁ Restored ${addedCases} case(s) & ${addedNotes} note(s) from Google Drive!`, "ok");
+        } else {
+          toast("☁ Your Case Diary is already up-to-date with Google Drive.", "ok");
+        }
+      } catch (e) {
+        toast("Could not parse cloud backup data.", "err");
       }
     };
 
@@ -2835,6 +2914,24 @@
           window.AndroidBridge.startGoogleSignIn();
         } else {
           toast("Native Google Sign-In is available inside the Android APK.", "ok");
+        }
+      });
+      const bCloudUpNow = document.getElementById("btn-cloud-backup-now");
+      if (bCloudUpNow) bCloudUpNow.addEventListener("click", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.syncCloudBackup === "function") {
+          toast("Backing up privately to Google Drive...", "ok");
+          window.AndroidBridge.syncCloudBackup(buildCloudVaultPayload(), true);
+        } else {
+          toast("Cloud Backup works inside the Android app.", "err");
+        }
+      });
+      const bCloudRestNow = document.getElementById("btn-cloud-restore-now");
+      if (bCloudRestNow) bCloudRestNow.addEventListener("click", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.restoreCloudBackup === "function") {
+          toast("Checking Google Drive for your backup...", "ok");
+          window.AndroidBridge.restoreCloudBackup(true);
+        } else {
+          toast("Cloud Restore works inside the Android app.", "err");
         }
       });
       const bGOut = document.getElementById("btn-google-signout");

@@ -33,6 +33,21 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.IntentSenderRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import android.util.Base64
+import com.google.android.gms.auth.api.identity.AuthorizationRequest
+import com.google.android.gms.auth.api.identity.Identity
+import com.google.android.gms.common.api.Scope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.io.BufferedReader
+import java.io.InputStreamReader
+import java.net.HttpURLConnection
+import java.net.URL
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import androidx.appcompat.app.AppCompatActivity
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
@@ -124,6 +139,9 @@ class MainActivity : AppCompatActivity() {
         private const val KEY_SCREEN_SHIELD = "screen_shield_enabled"
         private const val KEY_GOOGLE_EMAIL = "google_user_email"
         private const val KEY_GOOGLE_NAME = "google_user_name"
+        private const val KEY_LAST_CLOUD_SYNC = "last_cloud_sync"
+        private const val CLOUD_BACKUP_FILENAME = "rajaswa_mitra_cloud_vault.json"
+        private const val DRIVE_APPDATA_SCOPE = "https://www.googleapis.com/auth/drive.appdata"
     }
 
     private var webView: WebView? = null
@@ -140,6 +158,32 @@ class MainActivity : AppCompatActivity() {
     private var awaitingInstallPermission = false
     private var downloadReceiver: BroadcastReceiver? = null
     private var lastPausedAtMs: Long = 0L
+    private var pendingCloudAction: ((String) -> Unit)? = null
+
+    private val driveAuthLauncher = registerForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult()
+    ) { result ->
+        if (result.resultCode == RESULT_OK && result.data != null) {
+            try {
+                val authResult = Identity.getAuthorizationClient(this)
+                    .getAuthorizationResultFromIntent(result.data)
+                val token = authResult.accessToken
+                val action = pendingCloudAction
+                pendingCloudAction = null
+                if (!token.isNullOrBlank() && action != null) {
+                    action.invoke(token)
+                } else {
+                    notifyCloudStatus("Google Drive authorization returned no token.", true)
+                }
+            } catch (e: Exception) {
+                pendingCloudAction = null
+                notifyCloudStatus("Cloud authorization failed: ${e.localizedMessage ?: "Retry"}", true)
+            }
+        } else {
+            pendingCloudAction = null
+            notifyCloudStatus("Google Drive cloud backup permission cancelled.", true)
+        }
+    }
 
     // Jetpack Compose reactive UI state
     private var showExternalBar by mutableStateOf(false)
@@ -277,8 +321,9 @@ class MainActivity : AppCompatActivity() {
                         .putString(KEY_GOOGLE_EMAIL, email)
                         .putString(KEY_GOOGLE_NAME, name)
                         .apply()
-                    Toast.makeText(this@MainActivity, "Signed in as $name", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@MainActivity, "Signed in as $name — checking private Cloud Backup...", Toast.LENGTH_SHORT).show()
                     webView?.evaluateJavascript("window.refreshPrivacyUI && window.refreshPrivacyUI();", null)
+                    triggerCloudRestore(interactive = true)
                 } else {
                     Toast.makeText(this@MainActivity, "Unexpected credential type returned.", Toast.LENGTH_LONG).show()
                 }
@@ -296,6 +341,7 @@ class MainActivity : AppCompatActivity() {
         getSharedPreferences(PREFS_PRIVACY, Context.MODE_PRIVATE).edit()
             .remove(KEY_GOOGLE_EMAIL)
             .remove(KEY_GOOGLE_NAME)
+            .remove(KEY_LAST_CLOUD_SYNC)
             .apply()
         val credentialManager = CredentialManager.create(this)
         lifecycleScope.launch {
@@ -304,6 +350,216 @@ class MainActivity : AppCompatActivity() {
             } catch (_: Exception) {}
             Toast.makeText(this@MainActivity, "Signed out of Google account.", Toast.LENGTH_SHORT).show()
             webView?.evaluateJavascript("window.refreshPrivacyUI && window.refreshPrivacyUI();", null)
+        }
+    }
+
+
+    private fun notifyCloudStatus(msg: String, isErr: Boolean) {
+        val safeMsg = JSONObject.quote(msg)
+        runOnUiThread {
+            webView?.evaluateJavascript(
+                "window.onCloudBackupStatus && window.onCloudBackupStatus($safeMsg, $isErr);",
+                null
+            )
+            webView?.evaluateJavascript("window.refreshPrivacyUI && window.refreshPrivacyUI();", null)
+        }
+    }
+
+    private fun authorizeDriveAndRun(interactive: Boolean, onToken: (String) -> Unit) {
+        val email = getSharedPreferences(PREFS_PRIVACY, Context.MODE_PRIVATE)
+            .getString(KEY_GOOGLE_EMAIL, "") ?: ""
+        if (email.isEmpty()) {
+            if (interactive) notifyCloudStatus("Sign in with Google first to use Cloud Backup.", true)
+            return
+        }
+        val authReq = AuthorizationRequest.builder()
+            .setRequestedScopes(listOf(Scope(DRIVE_APPDATA_SCOPE)))
+            .build()
+        Identity.getAuthorizationClient(this)
+            .authorize(authReq)
+            .addOnSuccessListener { authResult ->
+                if (authResult.hasResolution()) {
+                    if (interactive) {
+                        val pi = authResult.pendingIntent
+                        if (pi != null) {
+                            pendingCloudAction = onToken
+                            try {
+                                driveAuthLauncher.launch(IntentSenderRequest.Builder(pi.intentSender).build())
+                            } catch (_: Exception) {
+                                pendingCloudAction = null
+                                notifyCloudStatus("Could not open Google Drive backup consent.", true)
+                            }
+                        }
+                    }
+                } else {
+                    val token = authResult.accessToken
+                    if (!token.isNullOrBlank()) {
+                        onToken(token)
+                    } else if (interactive) {
+                        notifyCloudStatus("Could not obtain Google Drive access token.", true)
+                    }
+                }
+            }
+            .addOnFailureListener { e ->
+                if (interactive) {
+                    notifyCloudStatus("Cloud backup unavailable: ${e.localizedMessage ?: "Enable Google Drive API"}", true)
+                }
+            }
+    }
+
+    private fun findCloudBackupFileId(accessToken: String): String? {
+        val q = "name='$CLOUD_BACKUP_FILENAME' and trashed=false"
+        val encodedQ = java.net.URLEncoder.encode(q, "UTF-8")
+        val url = URL("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=$encodedQ&fields=files(id,modifiedTime)&pageSize=1")
+        val conn = (url.openConnection() as HttpURLConnection).apply {
+            requestMethod = "GET"
+            connectTimeout = 15000
+            readTimeout = 15000
+            setRequestProperty("Authorization", "Bearer $accessToken")
+        }
+        return try {
+            if (conn.responseCode in 200..299) {
+                val body = BufferedReader(InputStreamReader(conn.inputStream)).use { it.readText() }
+                val files = JSONObject(body).optJSONArray("files")
+                if (files != null && files.length() > 0) files.getJSONObject(0).optString("id", "").ifEmpty { null } else null
+            } else null
+        } finally {
+            conn.disconnect()
+        }
+    }
+
+    private fun uploadCloudBackup(payloadJson: String, interactive: Boolean) {
+        authorizeDriveAndRun(interactive) { token ->
+            lifecycleScope.launch {
+                val result = withContext(Dispatchers.IO) {
+                    try {
+                        val existingId = findCloudBackupFileId(token)
+                        val bytes = payloadJson.toByteArray(Charsets.UTF_8)
+                        val conn: HttpURLConnection
+                        if (existingId != null) {
+                            val u = URL("https://www.googleapis.com/upload/drive/v3/files/$existingId?uploadType=media")
+                            conn = (u.openConnection() as HttpURLConnection).apply {
+                                requestMethod = "PATCH"
+                                doOutput = true
+                                connectTimeout = 20000
+                                readTimeout = 20000
+                                setRequestProperty("Authorization", "Bearer $token")
+                                setRequestProperty("Content-Type", "application/json; charset=UTF-8")
+                            }
+                            conn.outputStream.use { it.write(bytes) }
+                        } else {
+                            val boundary = "rm_vault_boundary_920"
+                            val meta = JSONObject().apply {
+                                put("name", CLOUD_BACKUP_FILENAME)
+                                put("parents", org.json.JSONArray().put("appDataFolder"))
+                            }.toString()
+                            val multipart = buildString {
+                                append("--$boundary
+")
+                                append("Content-Type: application/json; charset=UTF-8
+
+")
+                                append(meta).append("
+")
+                                append("--$boundary
+")
+                                append("Content-Type: application/json; charset=UTF-8
+
+")
+                                append(payloadJson).append("
+")
+                                append("--$boundary--
+")
+                            }.toByteArray(Charsets.UTF_8)
+                            val u = URL("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart")
+                            conn = (u.openConnection() as HttpURLConnection).apply {
+                                requestMethod = "POST"
+                                doOutput = true
+                                connectTimeout = 20000
+                                readTimeout = 20000
+                                setRequestProperty("Authorization", "Bearer $token")
+                                setRequestProperty("Content-Type", "multipart/related; boundary=$boundary")
+                            }
+                            conn.outputStream.use { it.write(multipart) }
+                        }
+                        val code = conn.responseCode
+                        conn.disconnect()
+                        if (code in 200..299) "OK" else "HTTP $code"
+                    } catch (e: Exception) {
+                        "ERR:${e.localizedMessage ?: "Network error"}"
+                    }
+                }
+                if (result == "OK") {
+                    val stamp = SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault()).format(Date())
+                    getSharedPreferences(PREFS_PRIVACY, Context.MODE_PRIVATE).edit()
+                        .putString(KEY_LAST_CLOUD_SYNC, stamp)
+                        .apply()
+                    if (interactive) {
+                        notifyCloudStatus("Backed up privately to your Google Drive ($stamp)", false)
+                    } else {
+                        runOnUiThread {
+                            webView?.evaluateJavascript("window.refreshPrivacyUI && window.refreshPrivacyUI();", null)
+                        }
+                    }
+                } else if (interactive) {
+                    notifyCloudStatus("Cloud backup failed ($result). Ensure Google Drive API is enabled.", true)
+                }
+            }
+        }
+    }
+
+    private fun triggerCloudRestore(interactive: Boolean) {
+        authorizeDriveAndRun(interactive) { token ->
+            lifecycleScope.launch {
+                val downloaded = withContext(Dispatchers.IO) {
+                    try {
+                        val fileId = findCloudBackupFileId(token) ?: return@withContext "NONE"
+                        val u = URL("https://www.googleapis.com/drive/v3/files/$fileId?alt=media")
+                        val conn = (u.openConnection() as HttpURLConnection).apply {
+                            requestMethod = "GET"
+                            connectTimeout = 20000
+                            readTimeout = 20000
+                            setRequestProperty("Authorization", "Bearer $token")
+                        }
+                        try {
+                            if (conn.responseCode in 200..299) {
+                                BufferedReader(InputStreamReader(conn.inputStream, Charsets.UTF_8)).use { it.readText() }
+                            } else {
+                                "ERR:HTTP ${conn.responseCode}"
+                            }
+                        } finally {
+                            conn.disconnect()
+                        }
+                    } catch (e: Exception) {
+                        "ERR:${e.localizedMessage ?: "Network error"}"
+                    }
+                }
+                when {
+                    downloaded == "NONE" -> {
+                        // First time on this Google account — trigger JS to upload existing local diary
+                        runOnUiThread {
+                            webView?.evaluateJavascript("window.onCloudNoBackupYet && window.onCloudNoBackupYet();", null)
+                        }
+                    }
+                    downloaded.startsWith("ERR:") -> {
+                        if (interactive) notifyCloudStatus("Cloud restore failed (${downloaded.removePrefix("ERR:")}).", true)
+                    }
+                    else -> {
+                        val stamp = SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault()).format(Date())
+                        getSharedPreferences(PREFS_PRIVACY, Context.MODE_PRIVATE).edit()
+                            .putString(KEY_LAST_CLOUD_SYNC, stamp)
+                            .apply()
+                        val b64 = Base64.encodeToString(downloaded.toByteArray(Charsets.UTF_8), Base64.NO_WRAP)
+                        runOnUiThread {
+                            webView?.evaluateJavascript(
+                                "window.onCloudBackupRestoredBase64 && window.onCloudBackupRestoredBase64('$b64');",
+                                null
+                            )
+                            webView?.evaluateJavascript("window.refreshPrivacyUI && window.refreshPrivacyUI();", null)
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -995,11 +1251,11 @@ class MainActivity : AppCompatActivity() {
                 val pi = packageManager.getPackageInfo(packageName, 0)
                 val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
                 JSONObject().apply {
-                    put("versionName", pi.versionName ?: "9.1.0")
+                    put("versionName", pi.versionName ?: "9.2.0")
                     put("versionCode", code)
                 }.toString()
             } catch (_: Exception) {
-                """{"versionName":"9.1.0","versionCode":19}"""
+                """{"versionName":"9.2.0","versionCode":20}"""
             }
         }
 
@@ -1015,6 +1271,7 @@ class MainActivity : AppCompatActivity() {
                 put("signedIn", email.isNotEmpty())
                 put("userEmail", email)
                 put("userName", name)
+                put("lastCloudSync", prefs.getString(KEY_LAST_CLOUD_SYNC, "") ?: "")
             }.toString()
         }
 
@@ -1026,6 +1283,16 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun signOutGoogle() {
             runOnUiThread { performGoogleSignOut() }
+        }
+
+        @JavascriptInterface
+        fun syncCloudBackup(payloadJson: String, interactive: Boolean) {
+            runOnUiThread { uploadCloudBackup(payloadJson, interactive) }
+        }
+
+        @JavascriptInterface
+        fun restoreCloudBackup(interactive: Boolean) {
+            runOnUiThread { triggerCloudRestore(interactive) }
         }
 
         @JavascriptInterface
