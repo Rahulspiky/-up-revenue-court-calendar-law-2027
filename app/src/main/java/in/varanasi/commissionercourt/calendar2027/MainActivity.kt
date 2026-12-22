@@ -98,6 +98,16 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import androidx.credentials.ClearCredentialStateRequest
+import androidx.credentials.CredentialManager
+import androidx.credentials.CustomCredential
+import androidx.credentials.GetCredentialRequest
+import androidx.credentials.exceptions.GetCredentialCancellationException
+import androidx.credentials.exceptions.NoCredentialException
+import androidx.lifecycle.lifecycleScope
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import kotlinx.coroutines.launch
 import java.io.File
 import java.io.FileOutputStream
 import java.nio.charset.StandardCharsets
@@ -111,6 +121,8 @@ class MainActivity : AppCompatActivity() {
         private const val PREFS_PRIVACY = "rajaswa_privacy_prefs"
         private const val KEY_APP_LOCK = "app_lock_enabled"
         private const val KEY_SCREEN_SHIELD = "screen_shield_enabled"
+        private const val KEY_GOOGLE_EMAIL = "google_user_email"
+        private const val KEY_GOOGLE_NAME = "google_user_name"
     }
 
     private var webView: WebView? = null
@@ -230,6 +242,67 @@ class MainActivity : AppCompatActivity() {
             window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         } else {
             window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        }
+    }
+
+    private fun launchGoogleSignIn() {
+        val clientId = getString(R.string.google_web_client_id).trim()
+        if (clientId.isEmpty()) {
+            Toast.makeText(this, "Google Web Client ID is not configured.", Toast.LENGTH_LONG).show()
+            return
+        }
+        val credentialManager = CredentialManager.create(this)
+        val googleIdOption = GetGoogleIdOption.Builder()
+            .setFilterByAuthorizedAccounts(false)
+            .setServerClientId(clientId)
+            .setAutoSelectEnabled(false)
+            .build()
+        val request = GetCredentialRequest.Builder()
+            .addCredentialOption(googleIdOption)
+            .build()
+
+        lifecycleScope.launch {
+            try {
+                val result = credentialManager.getCredential(
+                    context = this@MainActivity,
+                    request = request
+                )
+                val cred = result.credential
+                if (cred is CustomCredential && cred.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
+                    val googleCred = GoogleIdTokenCredential.createFrom(cred.data)
+                    val email = googleCred.id
+                    val name = googleCred.displayName ?: email.substringBefore("@")
+                    getSharedPreferences(PREFS_PRIVACY, Context.MODE_PRIVATE).edit()
+                        .putString(KEY_GOOGLE_EMAIL, email)
+                        .putString(KEY_GOOGLE_NAME, name)
+                        .apply()
+                    Toast.makeText(this@MainActivity, "Signed in as $name", Toast.LENGTH_SHORT).show()
+                    webView?.evaluateJavascript("window.refreshPrivacyUI && window.refreshPrivacyUI();", null)
+                } else {
+                    Toast.makeText(this@MainActivity, "Unexpected credential type returned.", Toast.LENGTH_LONG).show()
+                }
+            } catch (_: GetCredentialCancellationException) {
+                Toast.makeText(this@MainActivity, "Google Sign-In cancelled.", Toast.LENGTH_SHORT).show()
+            } catch (_: NoCredentialException) {
+                Toast.makeText(this@MainActivity, "No Google account available on this device.", Toast.LENGTH_LONG).show()
+            } catch (e: Exception) {
+                Toast.makeText(this@MainActivity, "Google Sign-In failed: ${e.localizedMessage ?: "Check Google Play Services"}", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    private fun performGoogleSignOut() {
+        getSharedPreferences(PREFS_PRIVACY, Context.MODE_PRIVATE).edit()
+            .remove(KEY_GOOGLE_EMAIL)
+            .remove(KEY_GOOGLE_NAME)
+            .apply()
+        val credentialManager = CredentialManager.create(this)
+        lifecycleScope.launch {
+            try {
+                credentialManager.clearCredentialState(ClearCredentialStateRequest())
+            } catch (_: Exception) {}
+            Toast.makeText(this@MainActivity, "Signed out of Google account.", Toast.LENGTH_SHORT).show()
+            webView?.evaluateJavascript("window.refreshPrivacyUI && window.refreshPrivacyUI();", null)
         }
     }
 
@@ -893,22 +966,37 @@ class MainActivity : AppCompatActivity() {
                 val pi = packageManager.getPackageInfo(packageName, 0)
                 val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
                 JSONObject().apply {
-                    put("versionName", pi.versionName ?: "8.4.0")
+                    put("versionName", pi.versionName ?: "8.5.0")
                     put("versionCode", code)
                 }.toString()
             } catch (_: Exception) {
-                """{"versionName":"8.4.0","versionCode":16}"""
+                """{"versionName":"8.5.0","versionCode":17}"""
             }
         }
 
         @JavascriptInterface
         fun getPrivacyState(): String {
             val prefs = getSharedPreferences(PREFS_PRIVACY, Context.MODE_PRIVATE)
+            val email = prefs.getString(KEY_GOOGLE_EMAIL, "") ?: ""
+            val name = prefs.getString(KEY_GOOGLE_NAME, "") ?: ""
             return JSONObject().apply {
                 put("appLock", prefs.getBoolean(KEY_APP_LOCK, false))
                 put("screenShield", prefs.getBoolean(KEY_SCREEN_SHIELD, false))
                 put("googleClientConfigured", getString(R.string.google_web_client_id).isNotBlank())
+                put("signedIn", email.isNotEmpty())
+                put("userEmail", email)
+                put("userName", name)
             }.toString()
+        }
+
+        @JavascriptInterface
+        fun startGoogleSignIn() {
+            runOnUiThread { launchGoogleSignIn() }
+        }
+
+        @JavascriptInterface
+        fun signOutGoogle() {
+            runOnUiThread { performGoogleSignOut() }
         }
 
         @JavascriptInterface

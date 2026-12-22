@@ -994,8 +994,16 @@
             </div>
 
             <div class="entry-box" style="margin-bottom:0;">
-              <div style="font-size:12px;font-weight:700;">Google Sign-In Status: <span id="google-signin-status" style="color:var(--local);">Ready to Activate</span></div>
-              <div class="m-sub" style="margin-top:2px;">To enable Google Sign-In later, add your Google Cloud OAuth Web Client ID in <code>strings.xml</code> (<code>google_web_client_id</code>) using package <code>in.varanasi.commissionercourt.calendar2027</code>.</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <div>
+                  <div style="font-size:12.5px;font-weight:700;">Google Account: <span id="google-signin-status" style="color:var(--local);">Not Signed In</span></div>
+                  <div id="google-user-sub" class="m-sub" style="margin-top:2px;">Sign in with Google on-device via Android Credential Manager. Your Case Diary stays 100% private on your phone.</div>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button id="btn-google-signin" type="button" class="btn btn-navy" style="font-size:12px;padding:7px 12px;">Sign in with Google</button>
+                  <button id="btn-google-signout" type="button" class="icon-btn hidden" style="font-size:11.5px;">Sign Out</button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1896,8 +1904,8 @@
     }
 
 
-    const APP_VERSION_DEFAULT = "8.4.0";
-    const APP_BUILD_DEFAULT = 16;
+    const APP_VERSION_DEFAULT = "8.5.0";
+    const APP_BUILD_DEFAULT = 17;
     const REPO_KEY = "ccv_update_repo_v1";
     // Tip for developer: you can replace the empty string below with your "username/repo-name" before building so all users have it pre-filled!
     const DEFAULT_GITHUB_REPO = "Rahulspiky/-up-revenue-court-calendar-law-2027";
@@ -1933,16 +1941,29 @@
 
 
     window.refreshPrivacyUI = function() {
-      let st = { appLock: false, screenShield: false, googleClientConfigured: false };
+      let st = { appLock: false, screenShield: false, googleClientConfigured: true, signedIn: false, userName: "", userEmail: "" };
       if (window.AndroidBridge && typeof window.AndroidBridge.getPrivacyState === "function") {
         try { st = JSON.parse(window.AndroidBridge.getPrivacyState()); } catch (e) {}
       }
       const bLock = document.getElementById("btn-toggle-applock");
       const bShield = document.getElementById("btn-toggle-shield");
       const gStat = document.getElementById("google-signin-status");
+      const gSub = document.getElementById("google-user-sub");
+      const bIn = document.getElementById("btn-google-signin");
+      const bOut = document.getElementById("btn-google-signout");
       if (bLock) bLock.classList.toggle("on", !!st.appLock);
       if (bShield) bShield.classList.toggle("on", !!st.screenShield);
-      if (gStat) gStat.textContent = st.googleClientConfigured ? "Configured" : "Ready to Activate (Offline Mode Active)";
+      if (st.signedIn) {
+        if (gStat) gStat.textContent = st.userName || "Signed In";
+        if (gSub) gSub.textContent = "Verified Google Account: " + (st.userEmail || "") + " • Data stays strictly private on this device.";
+        if (bIn) bIn.classList.add("hidden");
+        if (bOut) bOut.classList.remove("hidden");
+      } else {
+        if (gStat) gStat.textContent = "Not Signed In";
+        if (gSub) gSub.textContent = "Sign in with Google on-device via Android Credential Manager. Your Case Diary stays 100% private on your phone.";
+        if (bIn) bIn.classList.remove("hidden");
+        if (bOut) bOut.classList.add("hidden");
+      }
     };
 
     async function exportEncryptedVault() {
@@ -2171,6 +2192,20 @@
           window.AndroidBridge.lockAppNow();
         } else {
           toast("Instant App Lock is available in the Android APK.", "ok");
+        }
+      });
+      const bGIn = document.getElementById("btn-google-signin");
+      if (bGIn) bGIn.addEventListener("click", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.startGoogleSignIn === "function") {
+          window.AndroidBridge.startGoogleSignIn();
+        } else {
+          toast("Native Google Sign-In is available inside the Android APK.", "ok");
+        }
+      });
+      const bGOut = document.getElementById("btn-google-signout");
+      if (bGOut) bGOut.addEventListener("click", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.signOutGoogle === "function") {
+          window.AndroidBridge.signOutGoogle();
         }
       });
       const bVaultExp = document.getElementById("btn-vault-export");
