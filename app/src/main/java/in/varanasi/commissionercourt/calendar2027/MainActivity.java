@@ -1,12 +1,20 @@
 package in.varanasi.commissionercourt.calendar2027;
 
 import android.annotation.SuppressLint;
+import android.app.DownloadManager;
+import android.content.BroadcastReceiver;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.pm.ActivityInfo;
+import android.content.pm.PackageInfo;
 import android.graphics.Color;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -24,6 +32,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.FileProvider;
+import java.io.File;
 import org.json.JSONObject;
 
 public class MainActivity extends AppCompatActivity {
@@ -36,11 +46,14 @@ public class MainActivity extends AppCompatActivity {
     private Button btnCaptureDate;
     private boolean isLandscapeForced = false;
 
-    // Active Case Diary sync state
     private String activeSyncCaseId = null;
     private String activeSyncCaseNo = "";
     private String activeSyncParty = "";
     private String pendingSyncJson = null;
+
+    private long activeDownloadId = -1L;
+    private File pendingApkFile = null;
+    private BroadcastReceiver downloadReceiver = null;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -53,7 +66,6 @@ public class MainActivity extends AppCompatActivity {
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
 
-        // Native Top Bar (visible on external portals: Vaad UP, BoR UP, IndiaCode)
         externalBar = new LinearLayout(this);
         externalBar.setOrientation(LinearLayout.HORIZONTAL);
         externalBar.setBackgroundColor(Color.parseColor("#1b365d"));
@@ -161,6 +173,8 @@ public class MainActivity extends AppCompatActivity {
         root.addView(webView);
         setContentView(root);
 
+        registerApkDownloadReceiver();
+
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -190,7 +204,89 @@ public class MainActivity extends AppCompatActivity {
         webView.loadUrl(HOME_URL);
     }
 
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (downloadReceiver != null) {
+            try { unregisterReceiver(downloadReceiver); } catch (Exception ignored) {}
+            downloadReceiver = null;
+        }
+    }
+
+    private void registerApkDownloadReceiver() {
+        downloadReceiver = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                long id = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1L);
+                if (id == activeDownloadId && pendingApkFile != null && pendingApkFile.exists()) {
+                    installDownloadedApk(pendingApkFile);
+                }
+            }
+        };
+        IntentFilter filter = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(downloadReceiver, filter, Context.RECEIVER_EXPORTED);
+        } else {
+            registerReceiver(downloadReceiver, filter);
+        }
+    }
+
+    private void installDownloadedApk(File apkFile) {
+        try {
+            Uri apkUri = FileProvider.getUriForFile(
+                    this, getPackageName() + ".fileprovider", apkFile);
+            Intent install = new Intent(Intent.ACTION_VIEW);
+            install.setDataAndType(apkUri, "application/vnd.android.package-archive");
+            install.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(install);
+        } catch (Exception e) {
+            Toast.makeText(this, "Tap the downloaded APK in notifications to install.", Toast.LENGTH_LONG).show();
+        }
+    }
+
     private class WebAppBridge {
+        @JavascriptInterface
+        public String getAppVersion() {
+            try {
+                PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
+                JSONObject obj = new JSONObject();
+                obj.put("versionName", pi.versionName != null ? pi.versionName : "7.0.0");
+                long code = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? pi.getLongVersionCode() : pi.versionCode;
+                obj.put("versionCode", code);
+                return obj.toString();
+            } catch (Exception e) {
+                return "{\"versionName\":\"7.0.0\",\"versionCode\":7}";
+            }
+        }
+
+        @JavascriptInterface
+        public void downloadAndInstallApk(String apkUrl) {
+            runOnUiThread(() -> {
+                try {
+                    File dlDir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+                    if (dlDir != null && !dlDir.exists()) dlDir.mkdirs();
+                    String fileName = "CCV-Update-" + System.currentTimeMillis() + ".apk";
+                    pendingApkFile = new File(dlDir, fileName);
+
+                    DownloadManager.Request req = new DownloadManager.Request(Uri.parse(apkUrl));
+                    req.setTitle("CCV Calendar App Update");
+                    req.setDescription("Downloading latest version...");
+                    req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                    req.setMimeType("application/vnd.android.package-archive");
+                    req.setDestinationInExternalFilesDir(MainActivity.this, Environment.DIRECTORY_DOWNLOADS, fileName);
+
+                    DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+                    if (dm != null) {
+                        activeDownloadId = dm.enqueue(req);
+                        Toast.makeText(MainActivity.this, "Downloading update... Installer will open when ready.", Toast.LENGTH_LONG).show();
+                    }
+                } catch (Exception e) {
+                    Intent browser = new Intent(Intent.ACTION_VIEW, Uri.parse(apkUrl));
+                    startActivity(browser);
+                }
+            });
+        }
+
         @JavascriptInterface
         public void openVaadForCase(String caseId, String caseNo, String partyName) {
             runOnUiThread(() -> {
@@ -221,7 +317,6 @@ public class MainActivity extends AppCompatActivity {
 
     private void captureDateFromVaadPage() {
         if (webView == null || activeSyncCaseId == null) return;
-        // Smart DOM extractor: looks for Next Hearing Date / अगली तिथि / DD-MM-YYYY or DD/MM/YYYY in Vaad UP result tables
         String scraperJs = "(function(){"
                 + "function toIso(d,m,y){return y+'-'+('0'+m).slice(-2)+'-'+('0'+d).slice(-2);}"
                 + "var dateRe=/\\b(0?[1-9]|[12][0-9]|3[01])[\\/-](0?[1-9]|1[012])[\\/-](20[2-9][0-9])\\b/g;"
@@ -250,7 +345,6 @@ public class MainActivity extends AppCompatActivity {
                     Toast.makeText(this, "No date found yet. Search and open the case details first.", Toast.LENGTH_LONG).show();
                     return;
                 }
-                // Unquote JS string returned by evaluateJavascript
                 String unquoted = new JSONObject("{\"v\":" + value + "}").getString("v");
                 JSONObject obj = new JSONObject(unquoted);
                 String isoDate = obj.optString("date", "");

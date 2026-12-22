@@ -323,6 +323,7 @@
         <button id="tab-legal" type="button" data-view="legal" class="tab-btn">Bare Acts</button>
         <button id="tab-calc" type="button" data-view="calc" class="tab-btn">Limitation Calc</button>
         <button id="tab-portals" type="button" data-view="portals" class="tab-btn">Vaad / BoR / IndiaCode</button>
+        <button id="tab-update" type="button" data-view="update" class="tab-btn">Update App</button>
       </div>
       <div class="chips">
         <button type="button" data-filter="public" class="chip"><span class="dot" style="background:var(--crimson)"></span>Public</button>
@@ -576,6 +577,37 @@
               <a href="https://indiacode.gov.in/" class="btn btn-navy" style="text-decoration:none;">Open India Code (indiacode.gov.in)</a>
             </div>
           </div>
+        </div>
+
+        <!-- UPDATE APP VIEW -->
+        <div id="view-update" class="card hidden">
+          <div style="font-size:16px; font-weight:800; color:var(--navy); margin-bottom:4px;">App Updates (Direct In-App Installer)</div>
+          <p class="m-sub" style="margin:0 0 12px;">Check for newer versions published by <strong>Adv. Rahul Sharma, Commissioner's Court, Varanasi</strong> and install updates directly while keeping all your Case Diary entries and notes intact.</p>
+
+          <div class="entry-box" style="background:var(--navy-light); border-color:var(--navy); padding:12px; margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--muted);">Installed Version</div>
+                <div id="upd-current-ver" style="font-size:16px; font-weight:800; color:var(--navy);">v7.1.0 (Build 8)</div>
+              </div>
+              <button id="btn-check-update" type="button" class="btn btn-navy">Check for Updates</button>
+            </div>
+          </div>
+
+          <div id="upd-status-box" class="entry-box hidden" style="margin-bottom:12px;"></div>
+
+          <div class="entry-box" style="padding:12px;">
+            <div style="font-size:12.5px; font-weight:800; color:var(--navy); margin-bottom:4px;">GitHub Update Source Repository</div>
+            <p class="m-sub" style="margin:0 0 8px;">Enter your GitHub <code>username/repository-name</code> (e.g., <code>rahulsharma/ccv-calendar-2027-app</code>) once so the app checks your public GitHub Releases automatically.</p>
+            <div class="search-row" style="margin-bottom:0;">
+              <input id="upd-repo-input" type="text" class="grow" placeholder="username/ccv-calendar-2027-app">
+              <button id="btn-save-repo" type="button" class="icon-btn">Save Source</button>
+            </div>
+          </div>
+
+          <p class="m-sub" style="margin:10px 0 0;">
+            <strong>How updates work:</strong> Whenever a new version is pushed to GitHub, GitHub Actions automatically builds and publishes the new <code>.apk</code> under <strong>Releases</strong>. Users simply open this tab, tap <strong>Check for Updates</strong>, and tap <strong>Download &amp; Install Update</strong>.
+          </p>
         </div>
       </section>
 
@@ -1420,9 +1452,111 @@
       toast("Exported Case Diary CSV", "ok");
     }
 
+
+    const APP_VERSION_DEFAULT = "7.1.0";
+    const APP_BUILD_DEFAULT = 8;
+    const REPO_KEY = "ccv_update_repo_v1";
+    // Tip for developer: you can replace the empty string below with your "username/repo-name" before building so all users have it pre-filled!
+    const DEFAULT_GITHUB_REPO = "Rahulspiky/-up-revenue-court-calendar-law-2027";
+
+    function getConfiguredRepo() {
+      try {
+        const saved = localStorage.getItem(REPO_KEY);
+        if (saved && saved.trim()) return saved.trim();
+      } catch (e) {}
+      return DEFAULT_GITHUB_REPO;
+    }
+
+    function getInstalledVersion() {
+      if (window.AndroidBridge && typeof window.AndroidBridge.getAppVersion === "function") {
+        try {
+          const info = JSON.parse(window.AndroidBridge.getAppVersion());
+          if (info && info.versionName) return info;
+        } catch (e) {}
+      }
+      return { versionName: APP_VERSION_DEFAULT, versionCode: APP_BUILD_DEFAULT };
+    }
+
+    function compareSemver(a, b) {
+      const pa = String(a).replace(/^v/i, "").split(".").map(n => parseInt(n, 10) || 0);
+      const pb = String(b).replace(/^v/i, "").split(".").map(n => parseInt(n, 10) || 0);
+      for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+        const x = pa[i] || 0, y = pb[i] || 0;
+        if (x > y) return 1;
+        if (x < y) return -1;
+      }
+      return 0;
+    }
+
+    function renderUpdateTab() {
+      const v = getInstalledVersion();
+      document.getElementById("upd-current-ver").textContent = `v${v.versionName} (Build ${v.versionCode})`;
+      const inp = document.getElementById("upd-repo-input");
+      if (inp && !inp.value) inp.value = getConfiguredRepo();
+    }
+
+    async function checkForAppUpdate() {
+      const repo = (document.getElementById("upd-repo-input").value || getConfiguredRepo()).trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/+$/, "");
+      const box = document.getElementById("upd-status-box");
+      box.classList.remove("hidden");
+      if (!repo || !repo.includes("/")) {
+        box.style.borderLeft = "4px solid var(--amber)";
+        box.innerHTML = `<div style="font-size:12.5px;font-weight:700;color:var(--amber);">Set GitHub Repository First</div>
+          <div class="m-sub" style="margin-top:3px;">Enter your GitHub <code>username/repo-name</code> below and tap <strong>Save Source</strong>, then tap <strong>Check for Updates</strong>.</div>`;
+        return;
+      }
+      try { localStorage.setItem(REPO_KEY, repo); } catch (e) {}
+      box.style.borderLeft = "4px solid var(--navy)";
+      box.innerHTML = `<div style="font-size:12.5px;font-weight:700;color:var(--navy);">Checking GitHub Releases for ${esc(repo)}...</div>`;
+
+      try {
+        const resp = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: { "Accept": "application/vnd.github+json" } });
+        if (!resp.ok) {
+          throw new Error(resp.status === 404 ? "No published release found yet on this repository." : `GitHub returned HTTP ${resp.status}`);
+        }
+        const rel = await resp.json();
+        const latestTag = (rel.tag_name || "").replace(/^v/i, "");
+        const cur = getInstalledVersion();
+        const apkAsset = (rel.assets || []).find(a => a.name && a.name.toLowerCase().endsWith(".apk"));
+        const dlUrl = apkAsset ? apkAsset.browser_download_url : (rel.html_url || `https://github.com/${repo}/releases/latest`);
+        const isNewer = latestTag && compareSemver(latestTag, cur.versionName) > 0;
+
+        if (isNewer) {
+          box.style.borderLeft = "4px solid var(--local)";
+          box.innerHTML = `
+            <div style="font-size:13.5px;font-weight:800;color:var(--local);">Update Available: v${esc(latestTag)}</div>
+            <div class="m-sub" style="margin:4px 0 8px;">${esc(rel.name || "New Release")}${rel.body ? " — " + esc(rel.body.slice(0, 220)) : ""}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" id="btn-install-apk" class="btn-sync" data-apk-url="${esc(dlUrl)}">&#11015; Download &amp; Install Update (.apk)</button>
+              <a href="${esc(rel.html_url || dlUrl)}" target="_blank" rel="noopener noreferrer" class="icon-btn" style="text-decoration:none;font-size:11.5px;">View Release Notes</a>
+            </div>`;
+        } else {
+          box.style.borderLeft = "4px solid var(--local)";
+          box.innerHTML = `
+            <div style="font-size:13px;font-weight:800;color:var(--local);">&#10003; You are on the latest version (v${esc(cur.versionName)})</div>
+            <div class="m-sub" style="margin-top:3px;">Latest published release on GitHub: v${esc(latestTag || cur.versionName)}.</div>
+            ${apkAsset ? `<div style="margin-top:8px;"><button type="button" id="btn-install-apk" class="icon-btn" style="font-size:11.5px;" data-apk-url="${esc(dlUrl)}">Re-download APK</button></div>` : ""}`;
+        }
+      } catch (err) {
+        box.style.borderLeft = "4px solid var(--crimson)";
+        box.innerHTML = `<div style="font-size:12.5px;font-weight:700;color:var(--crimson);">Could not check for updates</div>
+          <div class="m-sub" style="margin-top:3px;">${esc(err.message || "Check your internet connection and repository name.")}</div>`;
+      }
+    }
+
+    function triggerApkInstall(url) {
+      if (window.AndroidBridge && typeof window.AndroidBridge.downloadAndInstallApk === "function") {
+        window.AndroidBridge.downloadAndInstallApk(url);
+        toast("Downloading update APK... Installer will open automatically.", "ok");
+      } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+        toast("Opening APK download link...", "ok");
+      }
+    }
+
     function setView(v, fromPop) {
       state.view = v;
-      ["month","year","diary","hindu","legal","calc","portals"].forEach(k => {
+      ["month","year","diary","hindu","legal","calc","portals","update"].forEach(k => {
         document.getElementById(`view-${k}`).classList.toggle("hidden", k !== v);
         document.getElementById(`tab-${k}`).classList.toggle("active", k === v);
       });
@@ -1435,7 +1569,7 @@
 
     window.addEventListener("popstate", (e) => {
       const v = (e.state && e.state.view) || (location.hash ? location.hash.slice(1) : "month");
-      if (["month","year","diary","hindu","legal","calc","portals"].includes(v)) {
+      if (["month","year","diary","hindu","legal","calc","portals","update"].includes(v)) {
         setView(v, true);
       }
     });
@@ -1448,11 +1582,19 @@
       else if (state.view === "hindu") renderHindu();
       else if (state.view === "legal") renderLegal();
       else if (state.view === "calc") renderCalc();
+      else if (state.view === "update") renderUpdateTab();
       renderInspector();
     }
 
     document.addEventListener("DOMContentLoaded", () => {
       populateYearSelects();
+      document.getElementById("btn-check-update").addEventListener("click", checkForAppUpdate);
+      document.getElementById("btn-save-repo").addEventListener("click", () => {
+        const val = document.getElementById("upd-repo-input").value.trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/+$/, "");
+        try { localStorage.setItem(REPO_KEY, val); } catch (e) {}
+        toast("Update source saved", "ok");
+      });
+
       document.getElementById("btn-diary-toggle-form").addEventListener("click", () => openDiaryForm(null));
       document.getElementById("btn-diary-cancel").addEventListener("click", () => document.getElementById("diary-form").classList.add("hidden"));
       document.getElementById("btn-diary-export").addEventListener("click", exportDiaryCSV);
@@ -1575,6 +1717,8 @@
         if (de) { const c = state.diaryCases.find(x => x.id === de.dataset.diaryEdit); if (c) openDiaryForm(c); return; }
         const dd = e.target.closest("[data-diary-del]");
         if (dd) { state.diaryCases = state.diaryCases.filter(x => x.id !== dd.dataset.diaryDel); saveDiary(); renderAll(); toast("Case removed from diary"); return; }
+        const apkBtn = e.target.closest("[data-apk-url]");
+        if (apkBtn) { triggerApkInstall(apkBtn.dataset.apkUrl); return; }
         const del = e.target.closest("[data-delete-id]");
         if (del) { state.customEntries = state.customEntries.filter(c => c.id !== del.dataset.deleteId); saveEntries(); renderAll(); toast("Entry removed"); }
       });
