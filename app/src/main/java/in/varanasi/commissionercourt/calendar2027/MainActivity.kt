@@ -18,6 +18,7 @@ import android.print.PrintAttributes
 import android.print.PrintManager
 import android.provider.Settings
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.webkit.CookieManager
 import android.webkit.JavascriptInterface
 import android.webkit.URLUtil
@@ -28,11 +29,13 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
-import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.biometric.BiometricManager
+import androidx.biometric.BiometricPrompt
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -62,6 +65,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
@@ -92,17 +96,21 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import java.io.File
 import java.io.FileOutputStream
 import java.nio.charset.StandardCharsets
 import org.json.JSONObject
 
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val HOME_URL = "file:///android_asset/index.html"
         private const val VAAD_PARTY_URL = "https://vaad.up.gov.in/Search_Party_Wise.aspx"
+        private const val PREFS_PRIVACY = "rajaswa_privacy_prefs"
+        private const val KEY_APP_LOCK = "app_lock_enabled"
+        private const val KEY_SCREEN_SHIELD = "screen_shield_enabled"
     }
 
     private var webView: WebView? = null
@@ -118,6 +126,7 @@ class MainActivity : ComponentActivity() {
     private var pendingApkFile: File? = null
     private var awaitingInstallPermission = false
     private var downloadReceiver: BroadcastReceiver? = null
+    private var lastPausedAtMs: Long = 0L
 
     // Jetpack Compose reactive UI state
     private var showExternalBar by mutableStateOf(false)
@@ -126,6 +135,7 @@ class MainActivity : ComponentActivity() {
     private var pageLoadProgress by mutableIntStateOf(0)
     private var showSplash by mutableStateOf(true)
     private var portalErrorUrl by mutableStateOf<String?>(null)
+    private var isAppLocked by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -134,10 +144,20 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(AndroidColor.parseColor("#0B172B"))
         )
 
+        val prefs = getSharedPreferences(PREFS_PRIVACY, Context.MODE_PRIVATE)
+        applyScreenShield(prefs.getBoolean(KEY_SCREEN_SHIELD, false))
+        if (prefs.getBoolean(KEY_APP_LOCK, false)) {
+            isAppLocked = true
+        }
+
         registerApkDownloadReceiver()
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
+                if (isAppLocked) {
+                    moveTaskToBack(true)
+                    return
+                }
                 if (portalErrorUrl != null) {
                     portalErrorUrl = null
                     returnToHome()
@@ -171,6 +191,87 @@ class MainActivity : ComponentActivity() {
             RajaswaMitraTheme {
                 RajaswaMitraScreen()
             }
+        }
+
+        if (isAppLocked) {
+            promptBiometricUnlock(onSuccess = { isAppLocked = false })
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        lastPausedAtMs = System.currentTimeMillis()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val prefs = getSharedPreferences(PREFS_PRIVACY, Context.MODE_PRIVATE)
+        if (prefs.getBoolean(KEY_APP_LOCK, false) && !isAppLocked && lastPausedAtMs > 0L) {
+            // Auto-relock after 15 seconds in background
+            if (System.currentTimeMillis() - lastPausedAtMs > 15_000L) {
+                isAppLocked = true
+                promptBiometricUnlock(onSuccess = { isAppLocked = false })
+            }
+        }
+
+        val apk = pendingApkFile
+        if (awaitingInstallPermission && apk != null && apk.exists()) {
+            awaitingInstallPermission = false
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || packageManager.canRequestPackageInstalls()) {
+                installDownloadedApk(apk)
+            } else {
+                Toast.makeText(this, "Enable 'Allow from this source' for Rajaswa Mitra to install updates.", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    private fun applyScreenShield(enabled: Boolean) {
+        if (enabled) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        } else {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        }
+    }
+
+    private fun promptBiometricUnlock(onSuccess: () -> Unit, onCancel: (() -> Unit)? = null) {
+        try {
+            val executor = ContextCompat.getMainExecutor(this)
+            val biometricPrompt = BiometricPrompt(
+                this,
+                executor,
+                object : BiometricPrompt.AuthenticationCallback() {
+                    override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                        super.onAuthenticationSucceeded(result)
+                        onSuccess()
+                    }
+
+                    override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                        super.onAuthenticationError(errorCode, errString)
+                        onCancel?.invoke()
+                    }
+                }
+            )
+            val promptInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                BiometricPrompt.PromptInfo.Builder()
+                    .setTitle("Rajaswa Mitra Privacy Lock")
+                    .setSubtitle("Verify Fingerprint, Face, or Device PIN")
+                    .setAllowedAuthenticators(
+                        BiometricManager.Authenticators.BIOMETRIC_WEAK or
+                            BiometricManager.Authenticators.DEVICE_CREDENTIAL
+                    )
+                    .build()
+            } else {
+                @Suppress("DEPRECATION")
+                BiometricPrompt.PromptInfo.Builder()
+                    .setTitle("Rajaswa Mitra Privacy Lock")
+                    .setSubtitle("Verify Fingerprint or Device PIN")
+                    .setDeviceCredentialAllowed(true)
+                    .build()
+            }
+            biometricPrompt.authenticate(promptInfo)
+        } catch (_: Exception) {
+            Toast.makeText(this, "Set a Fingerprint or Screen PIN in Android Settings first.", Toast.LENGTH_LONG).show()
+            onCancel?.invoke()
         }
     }
 
@@ -218,11 +319,80 @@ class MainActivity : ComponentActivity() {
             }
 
             AnimatedVisibility(
-                visible = showSplash,
+                visible = showSplash && !isAppLocked,
                 enter = fadeIn(),
                 exit = fadeOut()
             ) {
                 SplashOverlay()
+            }
+
+            AnimatedVisibility(
+                visible = isAppLocked,
+                enter = fadeIn(),
+                exit = fadeOut()
+            ) {
+                PrivacyLockOverlay()
+            }
+        }
+    }
+
+    @Composable
+    private fun PrivacyLockOverlay() {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color(0xFF0B172B), Color(0xFF162D52), Color(0xFF0B172B))
+                    )
+                )
+                .padding(28.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(88.dp)
+                        .clip(CircleShape)
+                        .background(Color(0xFF122644))
+                        .border(2.5.dp, Color(0xFFE5B84B), CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Lock,
+                        contentDescription = "App Locked",
+                        tint = Color(0xFFF6D986),
+                        modifier = Modifier.size(40.dp)
+                    )
+                }
+                Text(
+                    text = "RAJASWA MITRA LOCKED",
+                    color = Color.White,
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    letterSpacing = 1.4.sp
+                )
+                Text(
+                    text = "Your Case Diary and advocate notes are protected by on-device biometric / PIN privacy lock.",
+                    color = Color(0xFFCBD5E1),
+                    fontSize = 13.sp,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                FilledTonalButton(
+                    onClick = { promptBiometricUnlock(onSuccess = { isAppLocked = false }) },
+                    shape = RoundedCornerShape(14.dp),
+                    contentPadding = PaddingValues(horizontal = 24.dp, vertical = 12.dp),
+                    colors = ButtonDefaults.filledTonalButtonColors(
+                        containerColor = Color(0xFFE5B84B),
+                        contentColor = Color(0xFF0B172B)
+                    )
+                ) {
+                    Text("Unlock with Fingerprint / PIN", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
+                }
             }
         }
     }
@@ -428,16 +598,13 @@ class MainActivity : ComponentActivity() {
             val goldLight = Color(0xFFF6D986)
             val stroke = Stroke(width = w * 0.065f, cap = StrokeCap.Round)
 
-            // Center pillar & base
             drawLine(gold, Offset(cx, h * 0.18f), Offset(cx, h * 0.82f), strokeWidth = stroke.width, cap = StrokeCap.Round)
             drawLine(gold, Offset(w * 0.28f, h * 0.82f), Offset(w * 0.72f, h * 0.82f), strokeWidth = stroke.width, cap = StrokeCap.Round)
             drawCircle(goldLight, radius = w * 0.075f, center = Offset(cx, h * 0.14f))
 
-            // Cross beam
             val beamY = h * 0.28f
             drawLine(goldLight, Offset(w * 0.16f, beamY), Offset(w * 0.84f, beamY), strokeWidth = stroke.width, cap = StrokeCap.Round)
 
-            // Left & right pans
             val panY = h * 0.56f
             val panR = w * 0.16f
             listOf(w * 0.22f, w * 0.78f).forEach { px ->
@@ -654,19 +821,6 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    override fun onResume() {
-        super.onResume()
-        val apk = pendingApkFile
-        if (awaitingInstallPermission && apk != null && apk.exists()) {
-            awaitingInstallPermission = false
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || packageManager.canRequestPackageInstalls()) {
-                installDownloadedApk(apk)
-            } else {
-                Toast.makeText(this, "Enable 'Allow from this source' for Rajaswa Mitra to install updates.", Toast.LENGTH_LONG).show()
-            }
-        }
-    }
-
     override fun onDestroy() {
         super.onDestroy()
         downloadReceiver?.let {
@@ -739,11 +893,67 @@ class MainActivity : ComponentActivity() {
                 val pi = packageManager.getPackageInfo(packageName, 0)
                 val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
                 JSONObject().apply {
-                    put("versionName", pi.versionName ?: "8.3.0")
+                    put("versionName", pi.versionName ?: "8.4.0")
                     put("versionCode", code)
                 }.toString()
             } catch (_: Exception) {
-                """{"versionName":"8.3.0","versionCode":15}"""
+                """{"versionName":"8.4.0","versionCode":16}"""
+            }
+        }
+
+        @JavascriptInterface
+        fun getPrivacyState(): String {
+            val prefs = getSharedPreferences(PREFS_PRIVACY, Context.MODE_PRIVATE)
+            return JSONObject().apply {
+                put("appLock", prefs.getBoolean(KEY_APP_LOCK, false))
+                put("screenShield", prefs.getBoolean(KEY_SCREEN_SHIELD, false))
+                put("googleClientConfigured", getString(R.string.google_web_client_id).isNotBlank())
+            }.toString()
+        }
+
+        @JavascriptInterface
+        fun setAppLockEnabled(enabled: Boolean) {
+            runOnUiThread {
+                val prefs = getSharedPreferences(PREFS_PRIVACY, Context.MODE_PRIVATE)
+                if (enabled) {
+                    promptBiometricUnlock(
+                        onSuccess = {
+                            prefs.edit().putBoolean(KEY_APP_LOCK, true).apply()
+                            Toast.makeText(this@MainActivity, "Fingerprint / PIN Privacy Lock enabled.", Toast.LENGTH_SHORT).show()
+                            webView?.evaluateJavascript("window.refreshPrivacyUI && window.refreshPrivacyUI();", null)
+                        },
+                        onCancel = {
+                            webView?.evaluateJavascript("window.refreshPrivacyUI && window.refreshPrivacyUI();", null)
+                        }
+                    )
+                } else {
+                    prefs.edit().putBoolean(KEY_APP_LOCK, false).apply()
+                    Toast.makeText(this@MainActivity, "Privacy Lock disabled.", Toast.LENGTH_SHORT).show()
+                    webView?.evaluateJavascript("window.refreshPrivacyUI && window.refreshPrivacyUI();", null)
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun setScreenShieldEnabled(enabled: Boolean) {
+            runOnUiThread {
+                val prefs = getSharedPreferences(PREFS_PRIVACY, Context.MODE_PRIVATE)
+                prefs.edit().putBoolean(KEY_SCREEN_SHIELD, enabled).apply()
+                applyScreenShield(enabled)
+                Toast.makeText(
+                    this@MainActivity,
+                    if (enabled) "Screenshot & Recent-Apps Shield ON" else "Screenshot Shield OFF",
+                    Toast.LENGTH_SHORT
+                ).show()
+                webView?.evaluateJavascript("window.refreshPrivacyUI && window.refreshPrivacyUI();", null)
+            }
+        }
+
+        @JavascriptInterface
+        fun lockAppNow() {
+            runOnUiThread {
+                isAppLocked = true
+                promptBiometricUnlock(onSuccess = { isAppLocked = false })
             }
         }
 

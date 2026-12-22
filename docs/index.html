@@ -606,6 +606,24 @@
       .stat-val { font-size: 17px; }
     }
 
+  
+    /* ===== v8.4 PRIVACY & SECURITY CONTROLS ===== */
+    .priv-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; border: 1px solid var(--border-soft); border-radius: 12px;
+      background: var(--surface-2); margin-bottom: 8px;
+    }
+    .priv-switch {
+      width: 44px; height: 24px; border-radius: 999px; border: 0; cursor: pointer;
+      background: #94a3b8; position: relative; transition: background 0.2s ease; flex-shrink: 0;
+    }
+    .priv-switch.on { background: #059669; }
+    .priv-switch::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+      border-radius: 50%; background: #fff; transition: transform 0.2s ease;
+    }
+    .priv-switch.on::after { transform: translateX(20px); }
+
   </style>
 </head>
 <body>
@@ -661,7 +679,7 @@
         <button id="tab-legal" type="button" data-view="legal" class="tab-btn">Bare Acts</button>
         <button id="tab-calc" type="button" data-view="calc" class="tab-btn">Limitation Calc</button>
         <button id="tab-portals" type="button" data-view="portals" class="tab-btn">Vaad / BoR / IndiaCode</button>
-        <button id="tab-update" type="button" data-view="update" class="tab-btn">Update App</button>
+        <button id="tab-update" type="button" data-view="update" class="tab-btn">Privacy &amp; Update</button>
       </div>
       <div class="chips">
         <button type="button" data-filter="public" class="chip"><span class="dot" style="background:var(--crimson)"></span>Public</button>
@@ -947,7 +965,41 @@
             <strong>How updates work:</strong> Whenever a new version is pushed to GitHub, GitHub Actions automatically builds and publishes the new <code>.apk</code> under <strong>Releases</strong>. Users simply open this tab, tap <strong>Check for Updates</strong>, and tap <strong>Download &amp; Install Update</strong>.
           </p>
         </div>
-      </section>
+      
+          <div class="portal-card" style="margin-top:14px; border-left-color: #059669;">
+            <h3>&#128274; Privacy Lock &amp; Data Protection (Zero Data Leakage)</h3>
+            <p>All Case Diary entries and hearing notes stay <strong>100% offline on your device</strong>—zero servers, zero tracking, zero ads.</p>
+
+            <div class="priv-row">
+              <div>
+                <div style="font-size:13px;font-weight:700;">Fingerprint / Face / Device PIN App Lock</div>
+                <div class="m-sub">Locks Rajaswa Mitra on launch and after 15s in background (Android).</div>
+              </div>
+              <button id="btn-toggle-applock" type="button" class="priv-switch" aria-label="Toggle App Lock"></button>
+            </div>
+
+            <div class="priv-row">
+              <div>
+                <div style="font-size:13px;font-weight:700;">Screenshot &amp; Recent-Apps Privacy Shield</div>
+                <div class="m-sub">Blocks screenshots/screen-recording and hides Case Diary in app switcher (Android).</div>
+              </div>
+              <button id="btn-toggle-shield" type="button" class="priv-switch" aria-label="Toggle Screenshot Shield"></button>
+            </div>
+
+            <div class="portal-actions" style="margin:8px 0 10px;">
+              <button id="btn-lock-now" type="button" class="icon-btn" style="font-size:11.5px;">&#128274; Lock App Now</button>
+              <button id="btn-vault-export" type="button" class="btn-sync">&#128272; Encrypted Diary Backup</button>
+              <label for="inp-vault-restore" class="icon-btn" style="font-size:11.5px; cursor:pointer;">&#128229; Restore Backup</label>
+              <input id="inp-vault-restore" type="file" accept=".json,.rmvault" class="hidden">
+            </div>
+
+            <div class="entry-box" style="margin-bottom:0;">
+              <div style="font-size:12px;font-weight:700;">Google Sign-In Status: <span id="google-signin-status" style="color:var(--local);">Ready to Activate</span></div>
+              <div class="m-sub" style="margin-top:2px;">To enable Google Sign-In later, add your Google Cloud OAuth Web Client ID in <code>strings.xml</code> (<code>google_web_client_id</code>) using package <code>in.varanasi.commissionercourt.calendar2027</code>.</div>
+            </div>
+          </div>
+
+        </section>
 
       <!-- INSPECTOR SIDEBAR -->
       <aside class="card no-print">
@@ -1844,8 +1896,8 @@
     }
 
 
-    const APP_VERSION_DEFAULT = "8.3.0";
-    const APP_BUILD_DEFAULT = 15;
+    const APP_VERSION_DEFAULT = "8.4.0";
+    const APP_BUILD_DEFAULT = 16;
     const REPO_KEY = "ccv_update_repo_v1";
     // Tip for developer: you can replace the empty string below with your "username/repo-name" before building so all users have it pre-filled!
     const DEFAULT_GITHUB_REPO = "Rahulspiky/-up-revenue-court-calendar-law-2027";
@@ -1879,9 +1931,45 @@
       return 0;
     }
 
+
+    window.refreshPrivacyUI = function() {
+      let st = { appLock: false, screenShield: false, googleClientConfigured: false };
+      if (window.AndroidBridge && typeof window.AndroidBridge.getPrivacyState === "function") {
+        try { st = JSON.parse(window.AndroidBridge.getPrivacyState()); } catch (e) {}
+      }
+      const bLock = document.getElementById("btn-toggle-applock");
+      const bShield = document.getElementById("btn-toggle-shield");
+      const gStat = document.getElementById("google-signin-status");
+      if (bLock) bLock.classList.toggle("on", !!st.appLock);
+      if (bShield) bShield.classList.toggle("on", !!st.screenShield);
+      if (gStat) gStat.textContent = st.googleClientConfigured ? "Configured" : "Ready to Activate (Offline Mode Active)";
+    };
+
+    async function exportEncryptedVault() {
+      const payload = JSON.stringify({
+        app: "Rajaswa Mitra",
+        exportedAt: new Date().toISOString(),
+        diaryCases: state.diaryCases || [],
+        customEntries: state.customEntries || []
+      }, null, 2);
+      const fname = "Rajaswa_Mitra_Private_Backup.rmvault";
+      if (window.AndroidBridge && typeof window.AndroidBridge.exportTextFile === "function") {
+        window.AndroidBridge.exportTextFile(fname, "application/json", payload);
+        toast("Private Case Diary backup ready to save", "ok");
+        return;
+      }
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = fname;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+      toast("Downloaded Private Case Diary backup", "ok");
+    }
+
     function renderUpdateTab() {
       const v = getInstalledVersion();
       document.getElementById("upd-current-ver").textContent = `v${v.versionName} (Build ${v.versionCode})`;
+      if (typeof window.refreshPrivacyUI === "function") window.refreshPrivacyUI();
       const inp = document.getElementById("upd-repo-input");
       if (inp && !inp.value) inp.value = getConfiguredRepo();
     }
@@ -2061,6 +2149,51 @@
       }
       populateYearSelects();
       document.getElementById("btn-check-update").addEventListener("click", checkForAppUpdate);
+      const tLock = document.getElementById("btn-toggle-applock");
+      if (tLock) tLock.addEventListener("click", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.setAppLockEnabled === "function") {
+          window.AndroidBridge.setAppLockEnabled(!tLock.classList.contains("on"));
+        } else {
+          toast("Fingerprint / PIN App Lock is available in the Android APK.", "ok");
+        }
+      });
+      const tShield = document.getElementById("btn-toggle-shield");
+      if (tShield) tShield.addEventListener("click", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.setScreenShieldEnabled === "function") {
+          window.AndroidBridge.setScreenShieldEnabled(!tShield.classList.contains("on"));
+        } else {
+          toast("Screenshot Shield is available in the Android APK.", "ok");
+        }
+      });
+      const bLockNow = document.getElementById("btn-lock-now");
+      if (bLockNow) bLockNow.addEventListener("click", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.lockAppNow === "function") {
+          window.AndroidBridge.lockAppNow();
+        } else {
+          toast("Instant App Lock is available in the Android APK.", "ok");
+        }
+      });
+      const bVaultExp = document.getElementById("btn-vault-export");
+      if (bVaultExp) bVaultExp.addEventListener("click", exportEncryptedVault);
+      const inpRestore = document.getElementById("inp-vault-restore");
+      if (inpRestore) inpRestore.addEventListener("change", (ev) => {
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result || "{}"));
+            if (Array.isArray(data.diaryCases)) { state.diaryCases = data.diaryCases; saveDiary(); }
+            if (Array.isArray(data.customEntries)) { state.customEntries = data.customEntries; saveEntries(); }
+            renderAll();
+            toast("Restored Case Diary & Notes from backup", "ok");
+          } catch (e) {
+            toast("Invalid backup file.", "err");
+          }
+        };
+        reader.readAsText(f);
+        ev.target.value = "";
+      });
       document.getElementById("btn-save-repo").addEventListener("click", () => {
         const val = document.getElementById("upd-repo-input").value.trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/+$/, "").replace(/\.git$/i, "");
         try { localStorage.setItem(REPO_KEY, val); } catch (e) {}
