@@ -1,0 +1,763 @@
+package in.varanasi.commissionercourt.calendar2027
+
+import android.annotation.SuppressLint
+import android.app.DownloadManager
+import android.content.BroadcastReceiver
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.pm.ActivityInfo
+import android.graphics.Color as AndroidColor
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.Environment
+import android.provider.Settings
+import android.view.ViewGroup
+import android.webkit.CookieManager
+import android.webkit.JavascriptInterface
+import android.webkit.URLUtil
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.SystemBarStyle
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Balance
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.ScreenRotation
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.content.FileProvider
+import java.io.File
+import java.io.FileOutputStream
+import java.nio.charset.StandardCharsets
+import org.json.JSONObject
+
+class MainActivity : ComponentActivity() {
+
+    companion object {
+        private const val HOME_URL = "file:///android_asset/index.html"
+        private const val VAAD_PARTY_URL = "https://vaad.up.gov.in/Search_Party_Wise.aspx"
+    }
+
+    private var webView: WebView? = null
+    private var isLandscapeForced = false
+    private var clearHistoryOnNextLoad = false
+
+    private var activeSyncCaseId: String? = null
+    private var activeSyncCaseNo: String = ""
+    private var activeSyncParty: String = ""
+    private var pendingSyncJson: String? = null
+
+    private var activeDownloadId: Long = -1L
+    private var pendingApkFile: File? = null
+    private var awaitingInstallPermission = false
+    private var downloadReceiver: BroadcastReceiver? = null
+
+    // Jetpack Compose reactive UI state
+    private var showExternalBar by mutableStateOf(false)
+    private var portalTitle by mutableStateOf("Legal Portal")
+    private var showCaptureDate by mutableStateOf(false)
+    private var pageLoadProgress by mutableIntStateOf(0)
+    private var showSplash by mutableStateOf(true)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(AndroidColor.parseColor("#0B172B")),
+            navigationBarStyle = SystemBarStyle.dark(AndroidColor.parseColor("#0B172B"))
+        )
+
+        registerApkDownloadReceiver()
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                val wv = webView
+                if (wv == null) {
+                    finish()
+                    return
+                }
+                val cur = wv.url
+                val isLocal = cur != null && cur.startsWith("file:///android_asset/")
+                if (!isLocal) {
+                    if (wv.canGoBack()) {
+                        wv.goBack()
+                    } else {
+                        returnToHome()
+                    }
+                    return
+                }
+                if (wv.canGoBack()) {
+                    wv.goBack()
+                } else {
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
+                }
+            }
+        })
+
+        setContent {
+            RajaswaMitraTheme {
+                RajaswaMitraScreen()
+            }
+        }
+    }
+
+    @Composable
+    private fun RajaswaMitraTheme(content: @Composable () -> Unit) {
+        val colorScheme = darkColorScheme(
+            primary = Color(0xFFE5B84B),
+            onPrimary = Color(0xFF0B172B),
+            secondary = Color(0xFF10B981),
+            background = Color(0xFF0B172B),
+            surface = Color(0xFF122644),
+            onSurface = Color.White
+        )
+        MaterialTheme(colorScheme = colorScheme, content = content)
+    }
+
+    @Composable
+    private fun RajaswaMitraScreen() {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color(0xFF0B172B))
+                .windowInsetsPadding(WindowInsets.safeDrawing)
+        ) {
+            Column(modifier = Modifier.fillMaxSize()) {
+                AnimatedVisibility(
+                    visible = showExternalBar,
+                    enter = slideInVertically() + fadeIn(),
+                    exit = slideOutVertically() + fadeOut()
+                ) {
+                    ExternalPortalTopBar()
+                }
+
+                AndroidView(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    factory = { ctx -> createConfiguredWebView(ctx) }
+                )
+            }
+
+            AnimatedVisibility(
+                visible = showSplash,
+                enter = fadeIn(),
+                exit = fadeOut()
+            ) {
+                SplashOverlay()
+            }
+        }
+    }
+
+    @Composable
+    private fun ExternalPortalTopBar() {
+        Surface(
+            color = Color(0xFF0F1E38),
+            shadowElevation = 6.dp
+        ) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 6.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    FilledTonalButton(
+                        onClick = { returnToHome() },
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
+                        modifier = Modifier.height(34.dp),
+                        shape = RoundedCornerShape(10.dp),
+                        colors = ButtonDefaults.filledTonalButtonColors(
+                            containerColor = Color(0x26FFFFFF),
+                            contentColor = Color.White
+                        )
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                            contentDescription = "Back to App",
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("App", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    }
+
+                    Spacer(modifier = Modifier.width(8.dp))
+
+                    Text(
+                        text = portalTitle,
+                        color = Color.White,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f)
+                    )
+
+                    if (showCaptureDate) {
+                        FilledTonalButton(
+                            onClick = { captureDateFromVaadPage() },
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
+                            modifier = Modifier.height(34.dp),
+                            shape = RoundedCornerShape(10.dp),
+                            colors = ButtonDefaults.filledTonalButtonColors(
+                                containerColor = Color(0xFF059669),
+                                contentColor = Color.White
+                            )
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.CheckCircle,
+                                contentDescription = "Capture Date",
+                                modifier = Modifier.size(15.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text("Capture Date", fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                        }
+                        Spacer(modifier = Modifier.width(4.dp))
+                    }
+
+                    IconButton(
+                        onClick = { toggleOrientation() },
+                        modifier = Modifier.size(34.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.ScreenRotation,
+                            contentDescription = "Rotate Screen",
+                            tint = Color(0xFFE5B84B),
+                            modifier = Modifier.size(19.dp)
+                        )
+                    }
+
+                    IconButton(
+                        onClick = { webView?.reload() },
+                        modifier = Modifier.size(34.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Refresh,
+                            contentDescription = "Reload",
+                            tint = Color.White,
+                            modifier = Modifier.size(19.dp)
+                        )
+                    }
+                }
+
+                if (pageLoadProgress in 1..99) {
+                    LinearProgressIndicator(
+                        progress = { pageLoadProgress / 100f },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(2.5.dp),
+                        color = Color(0xFFE5B84B),
+                        trackColor = Color(0xFF1E3A68)
+                    )
+                }
+            }
+        }
+    }
+
+    @Composable
+    private fun SplashOverlay() {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color(0xFF0B172B), Color(0xFF162D52), Color(0xFF0B172B))
+                    )
+                )
+                .statusBarsPadding(),
+            contentAlignment = Alignment.Center
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(92.dp)
+                        .clip(CircleShape)
+                        .background(Color(0xFF122644))
+                        .border(2.5.dp, Color(0xFFE5B84B), CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Balance,
+                        contentDescription = "Rajaswa Mitra",
+                        tint = Color(0xFFF6D986),
+                        modifier = Modifier.size(46.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.height(18.dp))
+                Text(
+                    text = "RAJASWA MITRA",
+                    color = Color.White,
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    letterSpacing = 2.sp
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = "राजस्व मित्र • Commissioner's Court, Varanasi",
+                    color = Color(0xFFF6D986),
+                    fontSize = 12.5.sp,
+                    fontWeight = FontWeight.Medium
+                )
+                Spacer(modifier = Modifier.height(24.dp))
+                LinearProgressIndicator(
+                    modifier = Modifier
+                        .width(150.dp)
+                        .height(3.dp)
+                        .clip(RoundedCornerShape(4.dp)),
+                    color = Color(0xFFE5B84B),
+                    trackColor = Color(0x33FFFFFF)
+                )
+            }
+        }
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private fun createConfiguredWebView(ctx: Context): WebView {
+        val wv = WebView(ctx).apply {
+            layoutParams = ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+            setBackgroundColor(AndroidColor.parseColor("#0B172B"))
+        }
+
+        wv.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            allowFileAccess = true
+            databaseEnabled = true
+            builtInZoomControls = true
+            displayZoomControls = false
+            loadWithOverviewMode = true
+            useWideViewPort = true
+            setSupportZoom(true)
+            mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
+        }
+
+        CookieManager.getInstance().apply {
+            setAcceptCookie(true)
+            setAcceptThirdPartyCookies(wv, true)
+        }
+
+        wv.addJavascriptInterface(WebAppBridge(), "AndroidBridge")
+        wv.webChromeClient = object : WebChromeClient() {
+            override fun onProgressChanged(view: WebView?, newProgress: Int) {
+                pageLoadProgress = newProgress
+            }
+        }
+
+        wv.setDownloadListener { url, userAgent, contentDisposition, mimetype, _ ->
+            if (url == null || !(url.startsWith("http://") || url.startsWith("https://"))) return@setDownloadListener
+            try {
+                val fileName = URLUtil.guessFileName(url, contentDisposition, mimetype)
+                val req = DownloadManager.Request(Uri.parse(url)).apply {
+                    val cookies = CookieManager.getInstance().getCookie(url)
+                    if (!cookies.isNullOrEmpty()) addRequestHeader("Cookie", cookies)
+                    if (!userAgent.isNullOrEmpty()) addRequestHeader("User-Agent", userAgent)
+                    setTitle(fileName)
+                    setDescription("Downloading from legal portal...")
+                    if (!mimetype.isNullOrEmpty()) setMimeType(mimetype)
+                    setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                    setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)
+                }
+                val dm = getSystemService(Context.DOWNLOAD_SERVICE) as? DownloadManager
+                dm?.enqueue(req)
+                Toast.makeText(this, "Downloading $fileName to Downloads...", Toast.LENGTH_LONG).show()
+            } catch (_: Exception) {
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                } catch (_: Exception) {
+                    Toast.makeText(this, "Could not start file download.", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+        wv.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean = false
+
+            override fun onPageFinished(view: WebView?, url: String?) {
+                super.onPageFinished(view, url)
+                val isLocal = url != null && url.startsWith("file:///android_asset/")
+                showExternalBar = !isLocal
+                if (isLocal) {
+                    showCaptureDate = false
+                    showSplash = false
+                    if (isLandscapeForced) {
+                        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+                        isLandscapeForced = false
+                    }
+                    if (clearHistoryOnNextLoad) {
+                        view?.clearHistory()
+                        clearHistoryOnNextLoad = false
+                    }
+                } else if (url != null) {
+                    when {
+                        url.contains("vaad.up.gov.in") -> {
+                            portalTitle = if (activeSyncCaseId != null) "Sync: $activeSyncCaseNo" else "Vaad UP"
+                            showCaptureDate = activeSyncCaseId != null
+                        }
+                        url.contains("bor.up.gov.in") -> {
+                            portalTitle = "Board of Revenue UP"
+                            showCaptureDate = false
+                        }
+                        url.contains("indiacode.gov.in") -> {
+                            portalTitle = "India Code"
+                            showCaptureDate = false
+                        }
+                        else -> {
+                            portalTitle = "Legal Portal"
+                            showCaptureDate = false
+                        }
+                    }
+                    if (view != null) injectMobileResponsiveCss(view)
+                }
+            }
+        }
+
+        webView = wv
+        wv.loadUrl(HOME_URL)
+        return wv
+    }
+
+    private fun toggleOrientation() {
+        if (isLandscapeForced) {
+            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+            isLandscapeForced = false
+        } else {
+            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+            isLandscapeForced = true
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val apk = pendingApkFile
+        if (awaitingInstallPermission && apk != null && apk.exists()) {
+            awaitingInstallPermission = false
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || packageManager.canRequestPackageInstalls()) {
+                installDownloadedApk(apk)
+            } else {
+                Toast.makeText(this, "Enable 'Allow from this source' for Rajaswa Mitra to install updates.", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        downloadReceiver?.let {
+            try { unregisterReceiver(it) } catch (_: Exception) {}
+        }
+        downloadReceiver = null
+    }
+
+    private fun registerApkDownloadReceiver() {
+        downloadReceiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                val id = intent?.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1L) ?: -1L
+                val apk = pendingApkFile
+                if (id != activeDownloadId || apk == null) return
+                val dm = getSystemService(Context.DOWNLOAD_SERVICE) as? DownloadManager ?: return
+                var cursor: android.database.Cursor? = null
+                try {
+                    cursor = dm.query(DownloadManager.Query().setFilterById(id))
+                    if (cursor != null && cursor.moveToFirst()) {
+                        val idx = cursor.getColumnIndex(DownloadManager.COLUMN_STATUS)
+                        val status = if (idx >= 0) cursor.getInt(idx) else -1
+                        if (status == DownloadManager.STATUS_SUCCESSFUL && apk.exists() && apk.length() > 0) {
+                            installDownloadedApk(apk)
+                        } else if (status == DownloadManager.STATUS_FAILED) {
+                            Toast.makeText(this@MainActivity, "Update download failed. Check your internet and try again.", Toast.LENGTH_LONG).show()
+                        }
+                    }
+                } catch (_: Exception) {
+                    Toast.makeText(this@MainActivity, "Could not verify downloaded APK.", Toast.LENGTH_LONG).show()
+                } finally {
+                    cursor?.close()
+                }
+            }
+        }
+        val filter = IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(downloadReceiver, filter, Context.RECEIVER_EXPORTED)
+        } else {
+            registerReceiver(downloadReceiver, filter)
+        }
+    }
+
+    private fun installDownloadedApk(apkFile: File) {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !packageManager.canRequestPackageInstalls()) {
+                awaitingInstallPermission = true
+                Toast.makeText(this, "Enable 'Allow from this source' for Rajaswa Mitra, then press Back.", Toast.LENGTH_LONG).show()
+                val permIntent = Intent(
+                    Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:$packageName")
+                )
+                startActivity(permIntent)
+                return
+            }
+            val apkUri = FileProvider.getUriForFile(this, "$packageName.fileprovider", apkFile)
+            val install = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(apkUri, "application/vnd.android.package-archive")
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            startActivity(install)
+        } catch (_: Exception) {
+            Toast.makeText(this, "Tap the downloaded APK in notifications to install.", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    inner class WebAppBridge {
+        @JavascriptInterface
+        fun getAppVersion(): String {
+            return try {
+                val pi = packageManager.getPackageInfo(packageName, 0)
+                val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
+                JSONObject().apply {
+                    put("versionName", pi.versionName ?: "8.0.0")
+                    put("versionCode", code)
+                }.toString()
+            } catch (_: Exception) {
+                """{"versionName":"8.0.0","versionCode":11}"""
+            }
+        }
+
+        @JavascriptInterface
+        fun setThemeMode(isDark: Boolean) {
+            runOnUiThread {
+                val navColor = AndroidColor.parseColor(if (isDark) "#0B1220" else "#0B172B")
+                enableEdgeToEdge(
+                    statusBarStyle = SystemBarStyle.dark(navColor),
+                    navigationBarStyle = SystemBarStyle.dark(navColor)
+                )
+            }
+        }
+
+        @JavascriptInterface
+        fun exportTextFile(fileName: String?, mimeType: String?, content: String?) {
+            runOnUiThread {
+                try {
+                    val safeName = if (!fileName.isNullOrBlank()) {
+                        fileName.replace(Regex("[^a-zA-Z0-9._-]"), "_")
+                    } else {
+                        "Rajaswa_Mitra_Export.txt"
+                    }
+                    val safeMime = if (!mimeType.isNullOrBlank()) mimeType else "text/plain"
+                    val dlDir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
+                    if (dlDir != null && !dlDir.exists()) dlDir.mkdirs()
+                    val outFile = File(dlDir, safeName)
+                    FileOutputStream(outFile).use { fos ->
+                        fos.write((content ?: "").toByteArray(StandardCharsets.UTF_8))
+                    }
+                    val fileUri = FileProvider.getUriForFile(this@MainActivity, "$packageName.fileprovider", outFile)
+                    val share = Intent(Intent.ACTION_SEND).apply {
+                        type = safeMime
+                        putExtra(Intent.EXTRA_STREAM, fileUri)
+                        putExtra(Intent.EXTRA_SUBJECT, safeName)
+                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    }
+                    startActivity(Intent.createChooser(share, "Save or Share $safeName"))
+                } catch (_: Exception) {
+                    Toast.makeText(this@MainActivity, "Could not export file.", Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun downloadAndInstallApk(apkUrl: String) {
+            runOnUiThread {
+                try {
+                    val dlDir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
+                    if (dlDir != null && !dlDir.exists()) dlDir.mkdirs()
+                    val fileName = "Rajaswa-Mitra-Update-${System.currentTimeMillis()}.apk"
+                    pendingApkFile = File(dlDir, fileName)
+
+                    val req = DownloadManager.Request(Uri.parse(apkUrl)).apply {
+                        setTitle("Rajaswa Mitra App Update")
+                        setDescription("Downloading latest version...")
+                        setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                        setMimeType("application/vnd.android.package-archive")
+                        setDestinationInExternalFilesDir(this@MainActivity, Environment.DIRECTORY_DOWNLOADS, fileName)
+                    }
+                    val dm = getSystemService(Context.DOWNLOAD_SERVICE) as? DownloadManager
+                    if (dm != null) {
+                        activeDownloadId = dm.enqueue(req)
+                        Toast.makeText(this@MainActivity, "Downloading update... Installer will open when ready.", Toast.LENGTH_LONG).show()
+                    }
+                } catch (_: Exception) {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(apkUrl)))
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun openVaadForCase(caseId: String?, caseNo: String?, partyName: String?) {
+            runOnUiThread {
+                activeSyncCaseId = caseId
+                activeSyncCaseNo = caseNo ?: ""
+                activeSyncParty = partyName ?: ""
+                val copyVal = if (activeSyncParty.isNotEmpty()) activeSyncParty else activeSyncCaseNo
+                if (copyVal.isNotEmpty()) {
+                    val cm = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                    cm?.setPrimaryClip(ClipData.newPlainText("Case", copyVal))
+                }
+                Toast.makeText(
+                    this@MainActivity,
+                    "Search case on Vaad UP, then tap 'Capture Date' at top!",
+                    Toast.LENGTH_LONG
+                ).show()
+                webView?.loadUrl(VAAD_PARTY_URL)
+            }
+        }
+
+        @JavascriptInterface
+        fun consumePendingSync(): String? {
+            val out = pendingSyncJson
+            pendingSyncJson = null
+            return out
+        }
+    }
+
+    private fun captureDateFromVaadPage() {
+        val wv = webView ?: return
+        val caseId = activeSyncCaseId ?: return
+        val scraperJs = "(function(){" +
+            "function toIso(d,m,y){return y+'-'+('0'+m).slice(-2)+'-'+('0'+d).slice(-2);}" +
+            "var dateRe=/\\b(0?[1-9]|[12][0-9]|3[01])[\\/-](0?[1-9]|1[012])[\\/-](20[2-9][0-9])\\b/g;" +
+            "var foundDate='', foundStage='';" +
+            "var cells=document.querySelectorAll('td,th,span,div');" +
+            "for(var i=0;i<cells.length;i++){" +
+            "  var t=(cells[i].innerText||'').trim();" +
+            "  if(/next\\s*(hearing)?\\s*date|अगली\\s*(सुनवाई|तिथि)/i.test(t)){" +
+            "    var m=dateRe.exec(t); dateRe.lastIndex=0;" +
+            "    if(!m && cells[i].nextElementSibling){ m=dateRe.exec(cells[i].nextElementSibling.innerText||''); dateRe.lastIndex=0; }" +
+            "    if(m){ foundDate=toIso(m[1],m[2],m[3]); break; }" +
+            "  }" +
+            "}" +
+            "if(!foundDate){" +
+            "  var bodyTxt=document.body?document.body.innerText:'';" +
+            "  var all=[]; var m;" +
+            "  while((m=dateRe.exec(bodyTxt))!==null){ all.push(toIso(m[1],m[2],m[3])); }" +
+            "  if(all.length){ all.sort(); foundDate=all[all.length-1]; }" +
+            "}" +
+            "return JSON.stringify({date:foundDate, stage:foundStage});" +
+            "})();"
+
+        wv.evaluateJavascript(scraperJs) { value ->
+            try {
+                if (value == null || value == "null") {
+                    Toast.makeText(this, "No date found yet. Search and open the case details first.", Toast.LENGTH_LONG).show()
+                    return@evaluateJavascript
+                }
+                val unquoted = JSONObject("""{"v":$value}""").getString("v")
+                val obj = JSONObject(unquoted)
+                val isoDate = obj.optString("date", "")
+                val stage = obj.optString("stage", "")
+                if (isoDate.isEmpty()) {
+                    Toast.makeText(this, "No hearing date visible on screen yet. Open the case result first.", Toast.LENGTH_LONG).show()
+                    return@evaluateJavascript
+                }
+                val payload = JSONObject().apply {
+                    put("caseId", caseId)
+                    put("date", isoDate)
+                    put("stage", stage)
+                }
+                pendingSyncJson = payload.toString()
+                activeSyncCaseId = null
+                Toast.makeText(this, "Captured Next Date: $isoDate", Toast.LENGTH_SHORT).show()
+                returnToHome()
+            } catch (_: Exception) {
+                Toast.makeText(this, "Could not read date from page. Try opening case details.", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun returnToHome() {
+        activeSyncCaseId = null
+        clearHistoryOnNextLoad = true
+        if (isLandscapeForced) {
+            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+            isLandscapeForced = false
+        }
+        webView?.loadUrl(HOME_URL)
+    }
+
+    private fun injectMobileResponsiveCss(view: WebView) {
+        val js = "(function(){" +
+            "var m=document.querySelector('meta[name=viewport]');" +
+            "if(!m){m=document.createElement('meta');m.name='viewport';document.head.appendChild(m);}" +
+            "m.content='width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes';" +
+            "if(!document.getElementById('ccv-mobile-fit')){" +
+            "var s=document.createElement('style');s.id='ccv-mobile-fit';" +
+            "s.textContent='html,body{max-width:100vw !important;overflow-x:auto !important;box-sizing:border-box !important;}'" +
+            "+'table,div,form,section{max-width:100% !important;box-sizing:border-box !important;}'" +
+            "+'input[type=text],input[type=date],select,textarea{max-width:100% !important;min-height:36px !important;font-size:14px !important;}'" +
+            "+'img{max-width:100% !important;height:auto !important;}';" +
+            "document.head.appendChild(s);}" +
+            "})();"
+        view.evaluateJavascript(js, null)
+    }
+}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#1b365d">
+  <meta name="theme-color" content="#0b172b">
   <title>Rajaswa Mitra (राजस्व मित्र) — Commissioner's Court Varanasi Advocate Companion</title>
   <style>
     :root {
@@ -286,19 +286,258 @@
       .toolbar, .head-actions, .no-print { display: none !important; }
       .layout { grid-template-columns: 1fr; }
     }
+  
+    /* ===== v8.0 FLAGSHIP MATERIAL 3 EXECUTIVE LEGAL THEME ===== */
+    :root {
+      --navy: #162d52;
+      --navy-dark: #0b172b;
+      --navy-light: #e6eef9;
+      --gold: #e5b84b;
+      --gold-light: #f6d986;
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --card-elev: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --shadow-sm: 0 2px 10px rgba(11, 23, 43, 0.05);
+      --shadow-md: 0 8px 24px rgba(11, 23, 43, 0.09);
+    }
+    [data-theme="dark"] {
+      --navy: #3b82f6;
+      --navy-dark: #0b1220;
+      --navy-light: #1e293b;
+      --bg: #0b1220;
+      --card: #111c30;
+      --card-elev: #17253e;
+      --surface-2: #162238;
+      --border: #2a3c5a;
+      --border-soft: #1f304d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --crimson-soft: #2e151a;
+      --amber-soft: #2c1c10;
+      --saffron-soft: #2e2410;
+      --rh-soft: #142240;
+      --bank-soft: #1c2636;
+      --local-soft: #0d2b24;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .header {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(229, 184, 75, 0.20), transparent 46%),
+        radial-gradient(circle at 10% 90%, rgba(59, 130, 246, 0.18), transparent 48%),
+        linear-gradient(135deg, #0b172b 0%, #14294b 55%, #1d3966 100%);
+      padding: 16px 16px 14px;
+      border-bottom: 1px solid rgba(229, 184, 75, 0.28);
+      box-shadow: 0 6px 24px rgba(11, 23, 43, 0.28);
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 12px; }
+    .brand-emblem {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(145deg, #162d52, #0b172b);
+      border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px rgba(229, 184, 75, 0.28);
+    }
+    .kicker { color: var(--gold-light); letter-spacing: 0.09em; font-size: 10.5px; }
+    h1 { font-size: 19.5px; letter-spacing: -0.01em; }
+    .goodwill-pill {
+      background: rgba(229, 184, 75, 0.14);
+      border: 1px solid rgba(229, 184, 75, 0.42);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #fef3c7;
+    }
+    .kpi {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 8px 11px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .kpi:hover { transform: translateY(-1px); border-color: rgba(229, 184, 75, 0.45); }
+    .btn {
+      border-radius: 10px;
+      transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-theme {
+      background: rgba(229, 184, 75, 0.18);
+      border: 1px solid rgba(229, 184, 75, 0.45);
+      color: #fef3c7;
+    }
+    .toolbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+    }
+    .tabs {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 4px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap;
+      border-radius: 9px;
+      padding: 7px 12px;
+      transition: all 0.18s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #162d52, #23467d);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(22, 45, 82, 0.28);
+    }
+    [data-theme="dark"] .tab-btn.active {
+      background: linear-gradient(135deg, #e5b84b, #c9972a);
+      color: #0b172b;
+      font-weight: 800;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      animation: m3FadeUp 0.22s ease;
+    }
+    @keyframes m3FadeUp {
+      from { opacity: 0.65; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .chip, .icon-btn, .mpill, .l-tab, .cat-btn, .row-item, .ym-card, .day-cell, .legal-card, .portal-card, .diary-card, .stat-box, .entry-box, footer {
+      background-color: var(--card);
+      border-color: var(--border-soft);
+      color: var(--text);
+    }
+    .day-cell { border-radius: 12px; transition: transform 0.12s ease, border-color 0.15s ease; }
+    .day-cell:active { transform: scale(0.97); }
+    .day-cell.empty { background: var(--surface-2); }
+    .day-cell.sun { background: var(--crimson-soft); }
+    .day-cell.pub { background: var(--crimson-soft); }
+    .day-cell.exec { background: var(--amber-soft); }
+    .day-cell.local { background: var(--local-soft); }
+    .day-cell.bank { background: var(--bank-soft); }
+    .day-cell.selected { outline: 2.5px solid var(--gold); box-shadow: 0 0 0 3px rgba(229, 184, 75, 0.22); }
+    [data-theme="dark"] .m-title,
+    [data-theme="dark"] .insp-date,
+    [data-theme="dark"] .diary-title,
+    [data-theme="dark"] .legal-title,
+    [data-theme="dark"] .portal-card h3 { color: var(--gold-light); }
+    [data-theme="dark"] .legal-desc { color: #cbd5e1; }
+    [data-theme="dark"] .panchang-box { background: #261f10; border-color: #854d0e; }
+    [data-theme="dark"] input[type="text"],
+    [data-theme="dark"] input[type="date"],
+    [data-theme="dark"] input[type="number"],
+    [data-theme="dark"] select {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    [data-theme="dark"] .diary-card.today { background: #231419; }
+    [data-theme="dark"] .diary-card.overdue { background: #24190f; }
+    [data-theme="dark"] .btn-white { background: #1e293b; color: #f8fafc; border-color: #334155; }
+    [data-theme="dark"] .stat-box.navy { background: #1e3a68; border-color: #3b82f6; }
+    .diary-card, .legal-card, .portal-card {
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    /* Material 3 Bottom Navigation Bar (Mobile & Tablet) */
+    .m3-bottom-nav {
+      display: none;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-soft);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -4px 20px rgba(11, 23, 43, 0.08);
+    }
+    [data-theme="dark"] .m3-bottom-nav {
+      background: rgba(17, 28, 48, 0.94);
+      border-top-color: var(--border);
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.45);
+    }
+    .m3-nav-btn {
+      flex: 1; border: 0; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      padding: 4px 2px; cursor: pointer; font-family: inherit;
+    }
+    .m3-nav-pill {
+      width: 52px; height: 28px; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .m3-nav-btn.active .m3-nav-pill {
+      background: rgba(22, 45, 82, 0.14);
+      color: #162d52;
+    }
+    [data-theme="dark"] .m3-nav-btn.active .m3-nav-pill {
+      background: rgba(229, 184, 75, 0.22);
+      color: var(--gold-light);
+    }
+    .m3-nav-lbl { font-size: 10.5px; font-weight: 700; }
+    .m3-nav-btn.active .m3-nav-lbl { color: #162d52; }
+    [data-theme="dark"] .m3-nav-btn.active .m3-nav-lbl { color: var(--gold-light); }
+
+    /* Floating Action Button (+ Case) */
+    .m3-fab {
+      position: fixed; right: 16px; bottom: 20px; z-index: 44;
+      background: linear-gradient(135deg, #e5b84b, #c9972a);
+      color: #0b172b; border: 0; border-radius: 16px;
+      padding: 12px 16px; font-size: 13px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 7px;
+      box-shadow: 0 8px 22px rgba(11, 23, 43, 0.30);
+      cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .m3-fab:active { transform: scale(0.94); }
+
+    @media (max-width: 960px) {
+      .m3-bottom-nav { display: flex; }
+      main { padding-bottom: 92px; }
+      footer { padding-bottom: 84px; }
+      .m3-fab { bottom: 78px; }
+      .toast-wrap { bottom: 78px; }
+    }
+
   </style>
 </head>
 <body>
   <header class="header">
     <div class="wrap">
       <div class="head-row">
-        <div>
-          <p class="kicker">Government of Uttar Pradesh &bull; Perpetual Calendar 2026–2099 &bull; UP Holiday Gazette 2027</p>
+        <div class="brand-lockup">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f6d986" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18"/><path d="M6 21h12"/><path d="M4 7h16"/>
+              <path d="M5 7l-2 6h6l-2-6"/><path d="M17 7l-2 6h6l-2-6"/>
+            </svg>
+          </div>
+          <div>
+          <p class="kicker">Kotlin + Material 3 &bull; Perpetual Calendar 2026–2099 &bull; UP Holiday Gazette 2027</p>
           <h1>Rajaswa Mitra (राजस्व मित्र) &mdash; Commissioner's Court, Varanasi</h1>
           <p class="sub">न्यायालय आयुक्त, वाराणसी मंडल &bull; Gregorian &amp; Hindu Calendar (2026–2099) &bull; UPRC 2006 &amp; Rules 2016, CPC 1908, Limitation Act 1963</p>
           <div class="goodwill-pill">&#9878; Goodwill Initiative by Adv. Rahul Sharma, Commissioner's Court, Varanasi</div>
+          </div>
         </div>
         <div class="head-actions no-print">
+          <button id="btn-theme-toggle" type="button" class="btn btn-theme" aria-label="Toggle Dark Mode">&#9790; Dark</button>
           <button id="btn-export-ics" type="button" class="btn btn-white">Export .ICS</button>
           <button id="btn-print" type="button" class="btn">Print / PDF</button>
         </div>
@@ -662,6 +901,45 @@
       <strong>Built for Goodwill by Adv. Rahul Sharma, Commissioner's Court, Varanasi.</strong> &bull; <strong>Source:</strong> UP Shasan Notification No. 705/Three-2026-39(2)/2016 (2027 Gazette) &bull; Perpetual Gregorian &amp; Varanasi Hindu Panchang (2026–2099) &bull; Integrated with Vaad UP, Board of Revenue UP &amp; India Code.
     </div>
   </footer>
+
+  
+  <button id="btn-fab-case" type="button" class="m3-fab no-print" aria-label="Add New Case">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    <span>Case</span>
+  </button>
+
+  <nav class="m3-bottom-nav no-print" aria-label="Primary Navigation">
+    <button type="button" class="m3-nav-btn active" data-m3-tab="month">
+      <span class="m3-nav-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      </span>
+      <span class="m3-nav-lbl">Calendar</span>
+    </button>
+    <button type="button" class="m3-nav-btn" data-m3-tab="diary">
+      <span class="m3-nav-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </span>
+      <span class="m3-nav-lbl">Diary</span>
+    </button>
+    <button type="button" class="m3-nav-btn" data-m3-tab="legal">
+      <span class="m3-nav-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 21h12M4 7h16M5 7l-2 6h6l-2-6M17 7l-2 6h6l-2-6"/></svg>
+      </span>
+      <span class="m3-nav-lbl">Bare Acts</span>
+    </button>
+    <button type="button" class="m3-nav-btn" data-m3-tab="calc">
+      <span class="m3-nav-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>
+      </span>
+      <span class="m3-nav-lbl">Calc</span>
+    </button>
+    <button type="button" class="m3-nav-btn" data-m3-tab="portals">
+      <span class="m3-nav-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </span>
+      <span class="m3-nav-lbl">Portals</span>
+    </button>
+  </nav>
 
   <div id="toast-wrap" class="toast-wrap no-print"></div>
 
@@ -1466,8 +1744,8 @@
     }
 
 
-    const APP_VERSION_DEFAULT = "7.3.0";
-    const APP_BUILD_DEFAULT = 10;
+    const APP_VERSION_DEFAULT = "8.0.0";
+    const APP_BUILD_DEFAULT = 11;
     const REPO_KEY = "ccv_update_repo_v1";
     // Tip for developer: you can replace the empty string below with your "username/repo-name" before building so all users have it pre-filled!
     const DEFAULT_GITHUB_REPO = "Rahulspiky/-up-revenue-court-calendar-law-2027";
@@ -1573,6 +1851,11 @@
         document.getElementById(`view-${k}`).classList.toggle("hidden", k !== v);
         document.getElementById(`tab-${k}`).classList.toggle("active", k === v);
       });
+      document.querySelectorAll("[data-m3-tab]").forEach(btn => {
+        const t = btn.dataset.m3Tab;
+        const match = (t === v) || (t === "month" && (v === "year" || v === "hindu"));
+        btn.classList.toggle("active", match);
+      });
       if (!fromPop && window.history && window.history.pushState) {
         try { window.history.pushState({ view: v }, "", "#" + v); } catch (e) {}
       }
@@ -1599,7 +1882,37 @@
       renderInspector();
     }
 
+    const THEME_KEY = "rajaswa_mitra_theme_v8";
+    function applyTheme(theme) {
+      const isDark = theme === "dark";
+      document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+      const btn = document.getElementById("btn-theme-toggle");
+      if (btn) btn.innerHTML = isDark ? "&#9728; Light" : "&#9790; Dark";
+      if (window.AndroidBridge && typeof window.AndroidBridge.setThemeMode === "function") {
+        try { window.AndroidBridge.setThemeMode(isDark); } catch (e) {}
+      }
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
+      try { applyTheme(localStorage.getItem(THEME_KEY) || "light"); } catch (e) {}
+      const themeBtn = document.getElementById("btn-theme-toggle");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+          applyTheme(next);
+        });
+      }
+      document.querySelectorAll("[data-m3-tab]").forEach(btn => {
+        btn.addEventListener("click", () => setView(btn.dataset.m3Tab));
+      });
+      const fab = document.getElementById("btn-fab-case");
+      if (fab) {
+        fab.addEventListener("click", () => {
+          setView("diary");
+          openDiaryForm(null);
+        });
+      }
       populateYearSelects();
       document.getElementById("btn-check-update").addEventListener("click", checkForAppUpdate);
       document.getElementById("btn-save-repo").addEventListener("click", () => {
