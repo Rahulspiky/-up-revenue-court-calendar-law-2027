@@ -1,6 +1,9 @@
 package in.varanasi.commissionercourt.calendar2027;
 
 import android.annotation.SuppressLint;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.pm.ActivityInfo;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -9,6 +12,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.CookieManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -17,14 +21,26 @@ import android.webkit.WebViewClient;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
+import org.json.JSONObject;
 
 public class MainActivity extends AppCompatActivity {
     private static final String HOME_URL = "file:///android_asset/index.html";
+    private static final String VAAD_PARTY_URL = "https://vaad.up.gov.in/Search_Party_Wise.aspx";
+
     private WebView webView;
     private LinearLayout externalBar;
+    private TextView barTitle;
+    private Button btnCaptureDate;
     private boolean isLandscapeForced = false;
+
+    // Active Case Diary sync state
+    private String activeSyncCaseId = null;
+    private String activeSyncCaseNo = "";
+    private String activeSyncParty = "";
+    private String pendingSyncJson = null;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -37,28 +53,31 @@ public class MainActivity extends AppCompatActivity {
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
 
-        // Native Top Bar (only visible when viewing external portals like vaad.up.gov.in)
+        // Native Top Bar (visible on external portals: Vaad UP, BoR UP, IndiaCode)
         externalBar = new LinearLayout(this);
         externalBar.setOrientation(LinearLayout.HORIZONTAL);
         externalBar.setBackgroundColor(Color.parseColor("#1b365d"));
         externalBar.setGravity(Gravity.CENTER_VERTICAL);
-        int pad = dp(8);
+        int pad = dp(6);
         externalBar.setPadding(pad, pad, pad, pad);
         externalBar.setVisibility(View.GONE);
 
-        Button btnBack = makeBarButton("← Calendar");
+        Button btnBack = makeBarButton("← App", Color.WHITE, Color.parseColor("#1b365d"));
         btnBack.setOnClickListener(v -> returnToHome());
 
-        TextView title = new TextView(this);
-        title.setText("Vaad UP Portal");
-        title.setTextColor(Color.WHITE);
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        title.setPadding(dp(10), 0, dp(6), 0);
-        LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        title.setLayoutParams(titleLp);
+        barTitle = new TextView(this);
+        barTitle.setText("Legal Portal");
+        barTitle.setTextColor(Color.WHITE);
+        barTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        barTitle.setPadding(dp(6), 0, dp(4), 0);
+        barTitle.setLayoutParams(new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-        Button btnRotate = makeBarButton("Rotate");
+        btnCaptureDate = makeBarButton("✓ Capture Date", Color.parseColor("#047857"), Color.WHITE);
+        btnCaptureDate.setVisibility(View.GONE);
+        btnCaptureDate.setOnClickListener(v -> captureDateFromVaadPage());
+
+        Button btnRotate = makeBarButton("Rotate", Color.WHITE, Color.parseColor("#1b365d"));
         btnRotate.setOnClickListener(v -> {
             if (isLandscapeForced) {
                 setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
@@ -69,13 +88,14 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        Button btnReload = makeBarButton("Reload");
+        Button btnReload = makeBarButton("↻", Color.WHITE, Color.parseColor("#1b365d"));
         btnReload.setOnClickListener(v -> {
             if (webView != null) webView.reload();
         });
 
         externalBar.addView(btnBack);
-        externalBar.addView(title);
+        externalBar.addView(barTitle);
+        externalBar.addView(btnCaptureDate);
         externalBar.addView(btnRotate);
         externalBar.addView(btnReload);
 
@@ -99,6 +119,7 @@ public class MainActivity extends AppCompatActivity {
         cookieManager.setAcceptCookie(true);
         cookieManager.setAcceptThirdPartyCookies(webView, true);
 
+        webView.addJavascriptInterface(new WebAppBridge(), "AndroidBridge");
         webView.setWebChromeClient(new WebChromeClient());
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -111,11 +132,26 @@ public class MainActivity extends AppCompatActivity {
                 super.onPageFinished(view, url);
                 boolean isLocal = url != null && url.startsWith("file:///android_asset/");
                 externalBar.setVisibility(isLocal ? View.GONE : View.VISIBLE);
-                if (isLocal && isLandscapeForced) {
-                    setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
-                    isLandscapeForced = false;
-                }
-                if (!isLocal && url != null && url.contains("vaad.up.gov.in")) {
+                if (isLocal) {
+                    btnCaptureDate.setVisibility(View.GONE);
+                    if (isLandscapeForced) {
+                        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+                        isLandscapeForced = false;
+                    }
+                } else if (url != null) {
+                    if (url.contains("vaad.up.gov.in")) {
+                        barTitle.setText(activeSyncCaseId != null ? "Sync: " + activeSyncCaseNo : "Vaad UP");
+                        btnCaptureDate.setVisibility(activeSyncCaseId != null ? View.VISIBLE : View.GONE);
+                    } else if (url.contains("bor.up.gov.in")) {
+                        barTitle.setText("Board of Revenue UP");
+                        btnCaptureDate.setVisibility(View.GONE);
+                    } else if (url.contains("indiacode.gov.in")) {
+                        barTitle.setText("India Code");
+                        btnCaptureDate.setVisibility(View.GONE);
+                    } else {
+                        barTitle.setText("Legal Portal");
+                        btnCaptureDate.setVisibility(View.GONE);
+                    }
                     injectMobileResponsiveCss(view);
                 }
             }
@@ -125,7 +161,6 @@ public class MainActivity extends AppCompatActivity {
         root.addView(webView);
         setContentView(root);
 
-        // Modern AndroidX Back Handler (works reliably on Android 13, 14, 15, 16 gesture & 3-button nav)
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -155,7 +190,91 @@ public class MainActivity extends AppCompatActivity {
         webView.loadUrl(HOME_URL);
     }
 
+    private class WebAppBridge {
+        @JavascriptInterface
+        public void openVaadForCase(String caseId, String caseNo, String partyName) {
+            runOnUiThread(() -> {
+                activeSyncCaseId = caseId;
+                activeSyncCaseNo = caseNo != null ? caseNo : "";
+                activeSyncParty = partyName != null ? partyName : "";
+                String copyVal = !activeSyncParty.isEmpty() ? activeSyncParty : activeSyncCaseNo;
+                if (!copyVal.isEmpty()) {
+                    ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                    if (cm != null) {
+                        cm.setPrimaryClip(ClipData.newPlainText("Case", copyVal));
+                    }
+                }
+                Toast.makeText(MainActivity.this,
+                        "Search case on Vaad UP, then tap '✓ Capture Date' at top!",
+                        Toast.LENGTH_LONG).show();
+                webView.loadUrl(VAAD_PARTY_URL);
+            });
+        }
+
+        @JavascriptInterface
+        public String consumePendingSync() {
+            String out = pendingSyncJson;
+            pendingSyncJson = null;
+            return out;
+        }
+    }
+
+    private void captureDateFromVaadPage() {
+        if (webView == null || activeSyncCaseId == null) return;
+        // Smart DOM extractor: looks for Next Hearing Date / अगली तिथि / DD-MM-YYYY or DD/MM/YYYY in Vaad UP result tables
+        String scraperJs = "(function(){"
+                + "function toIso(d,m,y){return y+'-'+('0'+m).slice(-2)+'-'+('0'+d).slice(-2);}"
+                + "var dateRe=/\\b(0?[1-9]|[12][0-9]|3[01])[\\/-](0?[1-9]|1[012])[\\/-](20[2-9][0-9])\\b/g;"
+                + "var foundDate='', foundStage='';"
+                + "var cells=document.querySelectorAll('td,th,span,div');"
+                + "for(var i=0;i<cells.length;i++){"
+                + "  var t=(cells[i].innerText||'').trim();"
+                + "  if(/next\\s*(hearing)?\\s*date|अगली\\s*(सुनवाई|तिथि)/i.test(t)){"
+                + "    var m=dateRe.exec(t); dateRe.lastIndex=0;"
+                + "    if(!m && cells[i].nextElementSibling){ m=dateRe.exec(cells[i].nextElementSibling.innerText||''); dateRe.lastIndex=0; }"
+                + "    if(m){ foundDate=toIso(m[1],m[2],m[3]); break; }"
+                + "  }"
+                + "}"
+                + "if(!foundDate){"
+                + "  var bodyTxt=document.body?document.body.innerText:'';"
+                + "  var all=[]; var m;"
+                + "  while((m=dateRe.exec(bodyTxt))!==null){ all.push(toIso(m[1],m[2],m[3])); }"
+                + "  if(all.length){ all.sort(); foundDate=all[all.length-1]; }"
+                + "}"
+                + "return JSON.stringify({date:foundDate, stage:foundStage});"
+                + "})();";
+
+        webView.evaluateJavascript(scraperJs, value -> {
+            try {
+                if (value == null || value.equals("null")) {
+                    Toast.makeText(this, "No date found yet. Search and open the case details first.", Toast.LENGTH_LONG).show();
+                    return;
+                }
+                // Unquote JS string returned by evaluateJavascript
+                String unquoted = new JSONObject("{\"v\":" + value + "}").getString("v");
+                JSONObject obj = new JSONObject(unquoted);
+                String isoDate = obj.optString("date", "");
+                String stage = obj.optString("stage", "");
+                if (isoDate.isEmpty()) {
+                    Toast.makeText(this, "No hearing date visible on screen yet. Open the case result first.", Toast.LENGTH_LONG).show();
+                    return;
+                }
+                JSONObject payload = new JSONObject();
+                payload.put("caseId", activeSyncCaseId);
+                payload.put("date", isoDate);
+                payload.put("stage", stage);
+                pendingSyncJson = payload.toString();
+                activeSyncCaseId = null;
+                Toast.makeText(this, "Captured Next Date: " + isoDate, Toast.LENGTH_SHORT).show();
+                returnToHome();
+            } catch (Exception e) {
+                Toast.makeText(this, "Could not read date from page. Try opening case details.", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
     private void returnToHome() {
+        activeSyncCaseId = null;
         if (isLandscapeForced) {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
             isLandscapeForced = false;
@@ -172,7 +291,7 @@ public class MainActivity extends AppCompatActivity {
                 + "m.content='width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes';"
                 + "if(!document.getElementById('ccv-mobile-fit')){"
                 + "var s=document.createElement('style');s.id='ccv-mobile-fit';"
-                + "s.textContent='html,body{max-width:100vw !important;overflow-x:auto !important;margin:0 !important;padding:4px !important;box-sizing:border-box !important;}'"
+                + "s.textContent='html,body{max-width:100vw !important;overflow-x:auto !important;box-sizing:border-box !important;}'"
                 + "+'table,div,form,section{max-width:100% !important;box-sizing:border-box !important;}'"
                 + "+'input[type=text],input[type=date],select,textarea{max-width:100% !important;min-height:36px !important;font-size:14px !important;}'"
                 + "+'img{max-width:100% !important;height:auto !important;}';"
@@ -181,19 +300,19 @@ public class MainActivity extends AppCompatActivity {
         view.evaluateJavascript(js, null);
     }
 
-    private Button makeBarButton(String label) {
+    private Button makeBarButton(String label, int bgColor, int textColor) {
         Button b = new Button(this);
         b.setText(label);
         b.setAllCaps(false);
-        b.setTextColor(Color.parseColor("#1b365d"));
-        b.setBackgroundColor(Color.WHITE);
-        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        int hp = dp(10);
+        b.setTextColor(textColor);
+        b.setBackgroundColor(bgColor);
+        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+        int hp = dp(8);
         int vp = dp(4);
         b.setPadding(hp, vp, hp, vp);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, dp(34));
-        lp.setMargins(dp(4), 0, dp(4), 0);
+        lp.setMargins(dp(3), 0, dp(3), 0);
         b.setLayoutParams(lp);
         return b;
     }
