@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0b172b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Rajaswa Mitra">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <title>Rajaswa Mitra (राजस्व मित्र) — Commissioner's Court Varanasi Advocate Companion</title>
+  <style>
+    :root {
+      --navy: #1b365d;
+      --navy-dark: #122644;
+      --navy-light: #e8eef6;
+      --crimson: #9b2c2c;
+      --crimson-soft: #fdf2f2;
+      --amber: #9a3412;
+      --amber-soft: #fff7ed;
+      --saffron: #b45309;
+      --saffron-soft: #fef3c7;
+      --rh: #1d4ed8;
+      --rh-soft: #eff6ff;
+      --bank: #334155;
+      --bank-soft: #f1f5f9;
+      --local: #047857;
+      --local-soft: #ecfdf5;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #fff;
+      padding: 14px 16px 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; width: 100%; }
+    .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #fcd34d; margin: 0; }
+    h1 { font-size: 19px; margin: 2px 0; font-family: Georgia, 'Noto Serif Devanagari', serif; line-height: 1.2; }
+    .sub { font-size: 11.5px; color: #cbd5e1; margin: 0; }
+    .goodwill-pill {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
+      background: rgba(252, 211, 77, 0.16); border: 1px solid rgba(252, 211, 77, 0.45);
+      color: #fef3c7; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    }
+    .head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: rgba(255,255,255,0.22); }
+    .btn-white { background: #fff; color: var(--navy); border-color: #fff; }
+    .btn-white:hover { background: #f1f5f9; }
+    .btn-navy { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn-navy:hover { background: var(--navy-dark); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+    .kpi { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; padding: 6px 10px; }
+    .kpi-lbl { font-size: 10px; color: #cbd5e1; }
+    .kpi-val { font-size: 15px; font-weight: 700; color: #fff; }
+    .kpi-val.gold { color: #fcd34d; }
+    .kpi-val.green { color: #6ee7b7; }
+    .kpi-val.sky { color: #bae6fd; }
+
+    .toolbar { background: #fff; border-bottom: 1px solid var(--border-soft); position: sticky; top: 0; z-index: 20; padding: 8px 16px; }
+    .tool-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 4px; background: #f1f5f9; padding: 3px; border-radius: 10px; }
+    .tab-btn {
+      border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600;
+      padding: 6px 10px; border-radius: 7px; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--navy); color: #fff; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip {
+      border: 1px solid var(--border); background: #fff; border-radius: 999px;
+      padding: 4px 9px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .chip.off { opacity: 0.42; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    main { flex: 1; padding: 14px 16px 28px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
+    .card { background: var(--card); border: 1px solid var(--border-soft); border-radius: 14px; padding: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .hidden { display: none !important; }
+
+    .month-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .m-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .icon-btn {
+      border: 1px solid var(--border); background: #fff; border-radius: 8px; padding: 5px 10px;
+      font-size: 13px; font-weight: 700; cursor: pointer; color: var(--navy);
+    }
+    .icon-btn:hover { background: #f1f5f9; }
+    .m-title { font-size: 18px; font-weight: 800; color: var(--navy); font-family: Georgia, serif; }
+    .m-sub { font-size: 12px; color: var(--muted); }
+    .month-pills { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-bottom: 10px; }
+    .mpill {
+      border: 1px solid var(--border-soft); background: #f8fafc; border-radius: 6px; padding: 4px 2px;
+      font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer; text-align: center;
+    }
+    .mpill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .dow { text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding: 4px 0; text-transform: uppercase; }
+    .dow.sun { color: var(--crimson); }
+    .day-cell {
+      min-height: 82px; border: 1px solid var(--border-soft); border-radius: 9px; background: #fff;
+      padding: 5px; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .day-cell:hover { border-color: var(--navy); }
+    .day-cell.empty { background: #f8fafc; border-style: dashed; cursor: default; }
+    .day-cell.sun { background: #fffafa; border-color: #fecaca; }
+    .day-cell.pub { background: var(--crimson-soft); border-color: #fca5a5; }
+    .day-cell.exec { background: var(--amber-soft); border-color: #fdba74; }
+    .day-cell.local { background: var(--local-soft); border-color: #6ee7b7; }
+    .day-cell.bank { background: var(--bank-soft); border-color: #cbd5e1; }
+    .day-cell.selected { outline: 2.5px solid var(--navy); outline-offset: -1px; }
+    .day-top { display: flex; justify-content: space-between; align-items: baseline; gap: 2px; width: 100%; }
+    .day-num { font-size: 13px; font-weight: 800; color: var(--text); }
+    .day-cell.sun .day-num, .day-cell.pub .day-num { color: var(--crimson); }
+    .day-tithi { font-size: 8.5px; color: var(--saffron); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 68%; text-align: right; }
+    .badge {
+      display: block; font-size: 9.5px; font-weight: 700; padding: 1px 4px; border-radius: 4px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px;
+    }
+    .b-pub { background: var(--crimson); color: #fff; }
+    .b-exec { background: var(--amber); color: #fff; }
+    .b-rh { background: var(--rh-soft); color: var(--rh); border: 1px solid #bfdbfe; }
+    .b-bank { background: var(--bank); color: #fff; }
+    .b-local { background: var(--local); color: #fff; }
+    .b-note { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
+
+    .year-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .ym-card { border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px; background: #fff; }
+    .ym-head {
+      width: 100%; border: 0; background: var(--navy-light); color: var(--navy); font-weight: 800; font-size: 12px;
+      padding: 5px 8px; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; margin-bottom: 6px;
+    }
+    .ym-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+    .ym-d {
+      border: 0; background: transparent; border-radius: 4px; font-size: 10.5px; font-weight: 600;
+      padding: 3px 0; cursor: pointer; color: var(--text);
+    }
+    .ym-d.sun { color: var(--crimson); }
+    .ym-d.pub { background: var(--crimson); color: #fff; }
+    .ym-d.exec { background: var(--amber); color: #fff; }
+    .ym-d.local { background: var(--local); color: #fff; }
+    .ym-d.rh { background: #dbeafe; color: var(--rh); }
+    .ym-d.bank { background: var(--bank); color: #fff; }
+    .ym-d.selected { outline: 2px solid var(--navy); }
+
+    .pill { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .p-pub { background: var(--crimson-soft); color: var(--crimson); }
+    .p-exec { background: var(--amber-soft); color: var(--amber); }
+    .p-rh { background: var(--rh-soft); color: var(--rh); }
+    .p-bank { background: var(--bank-soft); color: var(--bank); }
+    .p-local { background: var(--local-soft); color: var(--local); }
+    .p-note { background: #eef2ff; color: #3730a3; }
+    .p-hindu { background: var(--saffron-soft); color: var(--saffron); }
+    .p-sp { background: #fae8ff; color: #86198f; }
+
+    .row-item {
+      width: 100%; text-align: left; border: 1px solid var(--border-soft); background: #fff; border-radius: 9px;
+      padding: 8px 10px; margin-bottom: 6px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .row-item:hover { border-color: var(--navy); background: #f8fafc; }
+    .row-title { font-size: 13px; font-weight: 700; color: var(--text); }
+    .row-meta { font-size: 11px; color: var(--muted); }
+
+    .search-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    input[type="text"], input[type="date"], input[type="number"], select {
+      border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 12.5px; font-family: inherit;
+      background: #fff; color: var(--text);
+    }
+    .grow { flex: 1; min-width: 170px; }
+
+    .legal-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .l-tab {
+      border: 1px solid var(--border); background: #f8fafc; color: var(--navy); border-radius: 8px;
+      padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .l-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .cat-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+    .cat-btn {
+      border: 1px solid var(--border-soft); background: #f8fafc; color: var(--muted); border-radius: 999px;
+      padding: 3px 9px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .cat-btn.active { background: var(--navy-light); color: var(--navy); border-color: var(--navy); }
+    .legal-card {
+      border: 1px solid var(--border-soft); border-left: 4px solid var(--navy); border-radius: 9px;
+      padding: 10px 12px; margin-bottom: 8px; background: #fff;
+    }
+    .legal-card-top { display: flex; justify-content: space-between; align-items: start; gap: 8px; margin-bottom: 4px; }
+    .legal-ref { font-size: 12px; font-weight: 800; color: var(--crimson); }
+    .legal-title { font-size: 13.5px; font-weight: 700; color: var(--navy); }
+    .legal-desc { font-size: 12px; color: #334155; margin: 0; }
+
+    .portal-card {
+      border: 1px solid var(--border); border-left: 4px solid var(--navy); border-radius: 11px;
+      padding: 12px 14px; margin-bottom: 10px; background: #fff;
+    }
+    .portal-card h3 { margin: 0 0 4px; font-size: 14.5px; color: var(--navy); }
+    .portal-card p { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+    .portal-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .calc-grid-3 { display: grid; grid-template-columns: 1fr 1fr 130px; gap: 10px; margin-bottom: 10px; }
+    .calc-res { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+    .stat-box { border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px; text-align: center; background: #f8fafc; }
+    .stat-box.navy { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .stat-lbl { font-size: 10.5px; font-weight: 700; opacity: 0.8; }
+    .stat-val { font-size: 20px; font-weight: 800; }
+
+    .insp-head { display: flex; justify-content: space-between; align-items: start; border-bottom: 1px solid var(--border-soft); padding-bottom: 10px; margin-bottom: 10px; }
+    .insp-date { font-size: 19px; font-weight: 800; color: var(--navy); font-family: Georgia, serif; margin: 0; }
+    .entry-box { border: 1px solid var(--border-soft); border-radius: 9px; padding: 8px 10px; margin-bottom: 7px; background: #f8fafc; }
+    .panchang-box { border: 1px solid #fcd34d; background: #fffbeb; border-radius: 9px; padding: 8px 10px; margin-bottom: 10px; }
+    .goodwill-card {
+      margin-top: 12px; padding: 11px 12px; border-radius: 10px;
+      background: linear-gradient(135deg, #122644, #1b365d); color: #fff;
+      border: 1px solid #1b365d;
+    }
+    .goodwill-card .gw-tag { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #fcd34d; }
+    .goodwill-card .gw-name { font-size: 14px; font-weight: 800; font-family: Georgia, serif; margin: 2px 0; }
+    .goodwill-card .gw-sub { font-size: 11.5px; color: #e2e8f0; margin: 0 0 5px; }
+    .goodwill-card .gw-note { font-size: 10.5px; color: #cbd5e1; margin: 0; line-height: 1.4; }
+    .toast-wrap { position: fixed; right: 14px; bottom: 14px; z-index: 60; display: flex; flex-direction: column; gap: 6px; }
+    .toast { background: var(--navy); color: #fff; padding: 9px 13px; border-radius: 9px; font-size: 12px; font-weight: 600; box-shadow: 0 6px 18px rgba(0,0,0,0.2); }
+    .toast.err { background: var(--crimson); }
+    .toast.ok { background: var(--local); }
+
+
+    .diary-card {
+      border: 1px solid var(--border); border-left: 4px solid #4338ca; border-radius: 10px;
+      padding: 11px 12px; margin-bottom: 9px; background: #fff;
+    }
+    .diary-card.today { border-left-color: var(--crimson); background: #fffbfb; }
+    .diary-card.overdue { border-left-color: var(--amber); background: #fffbf5; }
+    .diary-top { display: flex; justify-content: space-between; align-items: start; gap: 8px; margin-bottom: 4px; }
+    .diary-title { font-size: 13.5px; font-weight: 800; color: var(--navy); }
+    .diary-meta { font-size: 11.5px; color: var(--muted); margin: 2px 0; }
+    .diary-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .btn-sync { background: #047857; color: #fff; border: 1px solid #047857; border-radius: 7px; padding: 5px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .btn-sync:hover { background: #065f46; }
+    .diary-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    @media (max-width: 560px) { .diary-form-grid { grid-template-columns: 1fr; } }
+
+    footer { background: #fff; border-top: 1px solid var(--border-soft); padding: 12px 16px; font-size: 11px; color: var(--muted); }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .year-grid { grid-template-columns: repeat(2, 1fr); }
+      .month-pills { grid-template-columns: repeat(6, 1fr); }
+      .calc-res { grid-template-columns: repeat(2, 1fr); }
+      .calc-grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .year-grid { grid-template-columns: 1fr; }
+      .calc-grid { grid-template-columns: 1fr; }
+      .day-cell { min-height: 64px; padding: 3px; }
+      .day-tithi { display: none; }
+    }
+    @media print {
+      .toolbar, .head-actions, .no-print { display: none !important; }
+      .layout { grid-template-columns: 1fr; }
+    }
+  
+    /* ===== v8.0 FLAGSHIP MATERIAL 3 EXECUTIVE LEGAL THEME ===== */
+    :root {
+      --navy: #162d52;
+      --navy-dark: #0b172b;
+      --navy-light: #e6eef9;
+      --gold: #e5b84b;
+      --gold-light: #f6d986;
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --card-elev: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --shadow-sm: 0 2px 10px rgba(11, 23, 43, 0.05);
+      --shadow-md: 0 8px 24px rgba(11, 23, 43, 0.09);
+    }
+    [data-theme="dark"] {
+      --navy: #3b82f6;
+      --navy-dark: #0b1220;
+      --navy-light: #1e293b;
+      --bg: #0b1220;
+      --card: #111c30;
+      --card-elev: #17253e;
+      --surface-2: #162238;
+      --border: #2a3c5a;
+      --border-soft: #1f304d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --crimson-soft: #2e151a;
+      --amber-soft: #2c1c10;
+      --saffron-soft: #2e2410;
+      --rh-soft: #142240;
+      --bank-soft: #1c2636;
+      --local-soft: #0d2b24;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .header {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(229, 184, 75, 0.20), transparent 46%),
+        radial-gradient(circle at 10% 90%, rgba(59, 130, 246, 0.18), transparent 48%),
+        linear-gradient(135deg, #0b172b 0%, #14294b 55%, #1d3966 100%);
+      padding: 16px 16px 14px;
+      border-bottom: 1px solid rgba(229, 184, 75, 0.28);
+      box-shadow: 0 6px 24px rgba(11, 23, 43, 0.28);
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 12px; }
+    .brand-emblem {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(145deg, #162d52, #0b172b);
+      border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px rgba(229, 184, 75, 0.28);
+    }
+    .kicker { color: var(--gold-light); letter-spacing: 0.09em; font-size: 10.5px; }
+    h1 { font-size: 19.5px; letter-spacing: -0.01em; }
+    .goodwill-pill {
+      background: rgba(229, 184, 75, 0.14);
+      border: 1px solid rgba(229, 184, 75, 0.42);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #fef3c7;
+    }
+    .kpi {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 8px 11px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .kpi:hover { transform: translateY(-1px); border-color: rgba(229, 184, 75, 0.45); }
+    .btn {
+      border-radius: 10px;
+      transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-theme {
+      background: rgba(229, 184, 75, 0.18);
+      border: 1px solid rgba(229, 184, 75, 0.45);
+      color: #fef3c7;
+    }
+    .toolbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+    }
+    .tabs {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 4px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap;
+      border-radius: 9px;
+      padding: 7px 12px;
+      transition: all 0.18s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #162d52, #23467d);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(22, 45, 82, 0.28);
+    }
+    [data-theme="dark"] .tab-btn.active {
+      background: linear-gradient(135deg, #e5b84b, #c9972a);
+      color: #0b172b;
+      font-weight: 800;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      animation: m3FadeUp 0.22s ease;
+    }
+    @keyframes m3FadeUp {
+      from { opacity: 0.65; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .chip, .icon-btn, .mpill, .l-tab, .cat-btn, .row-item, .ym-card, .day-cell, .legal-card, .portal-card, .diary-card, .stat-box, .entry-box, footer {
+      background-color: var(--card);
+      border-color: var(--border-soft);
+      color: var(--text);
+    }
+    .day-cell { border-radius: 12px; transition: transform 0.12s ease, border-color 0.15s ease; }
+    .day-cell:active { transform: scale(0.97); }
+    .day-cell.empty { background: var(--surface-2); }
+    .day-cell.sun { background: var(--crimson-soft); }
+    .day-cell.pub { background: var(--crimson-soft); }
+    .day-cell.exec { background: var(--amber-soft); }
+    .day-cell.local { background: var(--local-soft); }
+    .day-cell.bank { background: var(--bank-soft); }
+    .day-cell.selected { outline: 2.5px solid var(--gold); box-shadow: 0 0 0 3px rgba(229, 184, 75, 0.22); }
+    [data-theme="dark"] .m-title,
+    [data-theme="dark"] .insp-date,
+    [data-theme="dark"] .diary-title,
+    [data-theme="dark"] .legal-title,
+    [data-theme="dark"] .portal-card h3 { color: var(--gold-light); }
+    [data-theme="dark"] .legal-desc { color: #cbd5e1; }
+    [data-theme="dark"] .panchang-box { background: #261f10; border-color: #854d0e; }
+    [data-theme="dark"] input[type="text"],
+    [data-theme="dark"] input[type="date"],
+    [data-theme="dark"] input[type="number"],
+    [data-theme="dark"] select {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    [data-theme="dark"] .diary-card.today { background: #231419; }
+    [data-theme="dark"] .diary-card.overdue { background: #24190f; }
+    [data-theme="dark"] .btn-white { background: #1e293b; color: #f8fafc; border-color: #334155; }
+    [data-theme="dark"] .stat-box.navy { background: #1e3a68; border-color: #3b82f6; }
+    .diary-card, .legal-card, .portal-card {
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    /* Material 3 Bottom Navigation Bar (Mobile & Tablet) */
+    .m3-bottom-nav {
+      display: none;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-soft);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -4px 20px rgba(11, 23, 43, 0.08);
+    }
+    [data-theme="dark"] .m3-bottom-nav {
+      background: rgba(17, 28, 48, 0.94);
+      border-top-color: var(--border);
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.45);
+    }
+    .m3-nav-btn {
+      flex: 1; border: 0; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      padding: 4px 2px; cursor: pointer; font-family: inherit;
+    }
+    .m3-nav-pill {
+      width: 52px; height: 28px; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .m3-nav-btn.active .m3-nav-pill {
+      background: rgba(22, 45, 82, 0.14);
+      color: #162d52;
+    }
+    [data-theme="dark"] .m3-nav-btn.active .m3-nav-pill {
+      background: rgba(229, 184, 75, 0.22);
+      color: var(--gold-light);
+    }
+    .m3-nav-lbl { font-size: 10.5px; font-weight: 700; }
+    .m3-nav-btn.active .m3-nav-lbl { color: #162d52; }
+    [data-theme="dark"] .m3-nav-btn.active .m3-nav-lbl { color: var(--gold-light); }
+
+    /* Floating Action Button (+ Case) */
+    .m3-fab {
+      position: fixed; right: 16px; bottom: 20px; z-index: 44;
+      background: linear-gradient(135deg, #e5b84b, #c9972a);
+      color: #0b172b; border: 0; border-radius: 16px;
+      padding: 12px 16px; font-size: 13px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 7px;
+      box-shadow: 0 8px 22px rgba(11, 23, 43, 0.30);
+      cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .m3-fab:active { transform: scale(0.94); }
+
+    @media (max-width: 960px) {
+      .m3-bottom-nav { display: flex; }
+      main { padding-bottom: 92px; }
+      footer { padding-bottom: 84px; }
+      .m3-fab { bottom: 78px; }
+      .toast-wrap { bottom: 78px; }
+    }
+
+  
+    .ios-install-banner {
+      display: none;
+      background: linear-gradient(135deg, #162d52, #0b172b);
+      color: #fff;
+      border-bottom: 1px solid rgba(229, 184, 75, 0.45);
+      padding: 10px 14px;
+      font-size: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ios-install-banner strong { color: #f6d986; }
+    .ios-dismiss {
+      background: rgba(255,255,255,0.16); color: #fff; border: 0;
+      border-radius: 8px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+    }
+
+  </style>
+</head>
+<body>
+  <div id="ios-install-banner" class="ios-install-banner no-print">
+    <div><strong>Install Rajaswa Mitra on iPhone:</strong> Tap the Safari <strong>Share</strong> icon (&#8593;) below, then tap <strong>Add to Home Screen</strong> for full offline app mode.</div>
+    <button id="btn-ios-dismiss" type="button" class="ios-dismiss">Got it</button>
+  </div>
+  <header class="header">
+    <div class="wrap">
+      <div class="head-row">
+        <div class="brand-lockup">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f6d986" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18"/><path d="M6 21h12"/><path d="M4 7h16"/>
+              <path d="M5 7l-2 6h6l-2-6"/><path d="M17 7l-2 6h6l-2-6"/>
+            </svg>
+          </div>
+          <div>
+          <p class="kicker">Kotlin + Material 3 &bull; Perpetual Calendar 2026–2099 &bull; UP Holiday Gazette 2027</p>
+          <h1>Rajaswa Mitra (राजस्व मित्र) &mdash; Commissioner's Court, Varanasi</h1>
+          <p class="sub">न्यायालय आयुक्त, वाराणसी मंडल &bull; Gregorian &amp; Hindu Calendar (2026–2099) &bull; UPRC 2006 &amp; Rules 2016, CPC 1908, Limitation Act 1963</p>
+          <div class="goodwill-pill">&#9878; Goodwill Initiative by Adv. Rahul Sharma, Commissioner's Court, Varanasi</div>
+          </div>
+        </div>
+        <div class="head-actions no-print">
+          <button id="btn-theme-toggle" type="button" class="btn btn-theme" aria-label="Toggle Dark Mode">&#9790; Dark</button>
+          <button id="btn-export-ics" type="button" class="btn btn-white">Export .ICS</button>
+          <button id="btn-print" type="button" class="btn">Print / PDF</button>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-lbl">Calendar Span</div><div class="kpi-val gold">2026–2099</div></div>
+        <div class="kpi"><div class="kpi-lbl">2027 UP Gazette</div><div class="kpi-val">57 Dates</div></div>
+        <div class="kpi"><div class="kpi-lbl">DM Local (Selected Yr)</div><div id="kpi-local" class="kpi-val green">0 / 3</div></div>
+        <div class="kpi"><div class="kpi-lbl">Bare Act Modules</div><div id="kpi-legal" class="kpi-val sky">88</div></div>
+        <div class="kpi"><div class="kpi-lbl">Live Portals</div><div class="kpi-val">Vaad • BoR • IndiaCode</div></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toolbar no-print">
+    <div class="wrap tool-row">
+      <div class="tabs" role="tablist">
+        <button id="tab-month" type="button" data-view="month" class="tab-btn active">Month</button>
+        <button id="tab-year" type="button" data-view="year" class="tab-btn">Full Year</button>
+        <button id="tab-diary" type="button" data-view="diary" class="tab-btn">Case Diary</button>
+        <button id="tab-hindu" type="button" data-view="hindu" class="tab-btn">Hindu Panchang</button>
+        <button id="tab-legal" type="button" data-view="legal" class="tab-btn">Bare Acts</button>
+        <button id="tab-calc" type="button" data-view="calc" class="tab-btn">Limitation Calc</button>
+        <button id="tab-portals" type="button" data-view="portals" class="tab-btn">Vaad / BoR / IndiaCode</button>
+        <button id="tab-update" type="button" data-view="update" class="tab-btn">Update App</button>
+      </div>
+      <div class="chips">
+        <button type="button" data-filter="public" class="chip"><span class="dot" style="background:var(--crimson)"></span>Public</button>
+        <button type="button" data-filter="exec" class="chip"><span class="dot" style="background:var(--amber)"></span>Exec.</button>
+        <button type="button" data-filter="bank" class="chip"><span class="dot" style="background:var(--bank)"></span>Bank</button>
+        <button type="button" data-filter="rh" class="chip"><span class="dot" style="background:var(--rh)"></span>Restricted</button>
+        <button type="button" data-filter="custom" class="chip"><span class="dot" style="background:var(--local)"></span>Local/Notes</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="wrap layout">
+      <section>
+        <!-- MONTH VIEW -->
+        <div id="view-month" class="card">
+          <div class="month-bar">
+            <div class="m-nav">
+              <button id="btn-prev-month" type="button" class="icon-btn" aria-label="Previous month">&lsaquo;</button>
+              <div>
+                <div id="month-title-en" class="m-title">January 2027</div>
+                <div id="month-title-hi" class="m-sub">जनवरी 2027</div>
+              </div>
+              <button id="btn-next-month" type="button" class="icon-btn" aria-label="Next month">&rsaquo;</button>
+              <select id="month-year-select" aria-label="Select Year (2026-2099)"></select>
+            </div>
+            <div id="month-summary-badge" class="m-sub" style="font-weight:700;"></div>
+          </div>
+          <div id="month-pills" class="month-pills no-print"></div>
+          <div class="cal-grid">
+            <div class="dow sun">Sun</div><div class="dow">Mon</div><div class="dow">Tue</div><div class="dow">Wed</div><div class="dow">Thu</div><div class="dow">Fri</div><div class="dow">Sat</div>
+          </div>
+          <div id="month-grid" class="cal-grid" style="margin-top:5px;"></div>
+          <div style="margin-top:14px; border-top:1px solid var(--border-soft); padding-top:10px;">
+            <div id="month-events-heading" style="font-size:13px; font-weight:800; color:var(--navy); margin-bottom:8px;">Holidays &amp; Entries</div>
+            <div id="month-events-list"></div>
+          </div>
+        </div>
+
+        <!-- YEAR VIEW -->
+        <div id="view-year" class="card hidden">
+          <div class="month-bar">
+            <div>
+              <div id="year-view-title" style="font-size:16px; font-weight:800; color:var(--navy);">Full Year 2027 At-a-Glance</div>
+              <p class="m-sub" style="margin:2px 0 0;">Browse any year from 2026 to 2099. Tap any date for Saka &amp; Vikram Samvat Panchang.</p>
+            </div>
+            <div class="m-nav">
+              <button id="btn-prev-year" type="button" class="icon-btn">&lsaquo;</button>
+              <select id="year-view-select" aria-label="Select Year"></select>
+              <button id="btn-next-year" type="button" class="icon-btn">&rsaquo;</button>
+            </div>
+          </div>
+          <div id="year-grid" class="year-grid"></div>
+        </div>
+
+        <!-- ADVOCATE CASE DIARY VIEW -->
+        <div id="view-diary" class="card hidden">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+            <div style="font-size:16px; font-weight:800; color:var(--navy);">Advocate Case Diary &amp; Vaad UP 1-Click Date Sync</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="btn-diary-toggle-form" type="button" class="btn btn-navy">+ Add New Case</button>
+              <button id="btn-diary-export" type="button" class="icon-btn" style="font-size:11.5px;">Export CSV</button>
+            </div>
+          </div>
+          <p class="m-sub" style="margin:0 0 10px;">Maintain upcoming hearings offline. Tap <strong>Sync from Vaad UP</strong> on any case to open <code>vaad.up.gov.in</code> and update the next hearing date in one click.</p>
+
+          <form id="diary-form" class="entry-box hidden" style="background:var(--navy-light); border-color:var(--navy); padding:12px; margin-bottom:12px;">
+            <input id="df-id" type="hidden">
+            <div id="df-heading" style="font-size:13px; font-weight:800; color:var(--navy); margin-bottom:8px;">Add Case to Diary</div>
+            <div class="diary-form-grid">
+              <div>
+                <label class="m-sub" style="display:block;font-weight:700;margin-bottom:2px;">Case No. / Computerized No.*</label>
+                <input id="df-caseno" type="text" required placeholder="e.g., C202614000001234 / Appeal 45/2027" style="width:100%;">
+              </div>
+              <div>
+                <label class="m-sub" style="display:block;font-weight:700;margin-bottom:2px;">Party Name (vs.)*</label>
+                <input id="df-party" type="text" required placeholder="e.g., Ram Prasad vs. State of UP" style="width:100%;">
+              </div>
+              <div>
+                <label class="m-sub" style="display:block;font-weight:700;margin-bottom:2px;">Court Name</label>
+                <input id="df-court" type="text" placeholder="e.g., Commissioner's Court, Varanasi" value="Commissioner's Court, Varanasi" style="width:100%;">
+              </div>
+              <div>
+                <label class="m-sub" style="display:block;font-weight:700;margin-bottom:2px;">Act / Section</label>
+                <input id="df-section" type="text" placeholder="e.g., Sec. 207 UPRC / Sec. 210 Revision" style="width:100%;">
+              </div>
+              <div>
+                <label class="m-sub" style="display:block;font-weight:700;margin-bottom:2px;">Next Hearing Date*</label>
+                <input id="df-nextdate" type="date" required min="2026-01-01" max="2099-12-31" value="2027-01-18" style="width:100%;">
+              </div>
+              <div>
+                <label class="m-sub" style="display:block;font-weight:700;margin-bottom:2px;">Stage / Purpose</label>
+                <input id="df-stage" type="text" placeholder="e.g., Admission / Arguments / Stay" style="width:100%;">
+              </div>
+            </div>
+            <div style="margin-bottom:8px;">
+              <label class="m-sub" style="display:block;font-weight:700;margin-bottom:2px;">Case Notes / Client Phone</label>
+              <input id="df-notes" type="text" placeholder="Optional briefing notes or reminders" style="width:100%;">
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-navy">Save Case</button>
+              <button id="btn-diary-cancel" type="button" class="icon-btn">Cancel</button>
+            </div>
+          </form>
+
+          <div class="legal-tabs">
+            <button type="button" data-diary-filter="upcoming" class="l-tab active">Upcoming</button>
+            <button type="button" data-diary-filter="today" class="l-tab">Today</button>
+            <button type="button" data-diary-filter="all" class="l-tab">All Cases</button>
+          </div>
+          <div class="search-row">
+            <input id="diary-search" type="text" class="grow" placeholder="Search case no., party name, court, section, stage...">
+          </div>
+          <div id="diary-count" class="m-sub" style="margin-bottom:6px;"></div>
+          <div id="diary-list"></div>
+        </div>
+
+        <!-- HINDU CALENDAR / PANCHANG VIEW -->
+        <div id="view-hindu" class="card hidden">
+          <div style="font-size:16px; font-weight:800; color:var(--navy); margin-bottom:4px;">Hindu Calendar &amp; Perpetual Panchang (2026–2099, Varanasi)</div>
+          <p class="m-sub" style="margin:0 0 10px;">Saka Samvat &amp; Purnimanta Vikram Samvat up to 2099. 2027 gazetted dates match UP Govt. Notification No. 705/2026 verbatim; all other dates (2026–2099) use astronomical Varanasi sunrise calculations.</p>
+          <div class="legal-tabs">
+            <button type="button" data-hindu-mode="gazetted" class="l-tab active">2027 UP Gazette (57)</button>
+            <button type="button" data-hindu-mode="daily" class="l-tab">Daily Panchang (2026–2099)</button>
+            <button type="button" data-hindu-mode="vrat" class="l-tab">Ekadashi / Purnima / Amavasya</button>
+          </div>
+          <div class="search-row">
+            <input id="hindu-search" type="text" class="grow" placeholder="Search festival, tithi, Ekadashi, Chaitra, Kartika, date...">
+            <select id="hindu-year-select" class="hidden" aria-label="Panchang Year"></select>
+            <select id="hindu-month-filter" class="hidden">
+              <option value="01">January</option><option value="02">February</option><option value="03">March</option>
+              <option value="04">April</option><option value="05">May</option><option value="06">June</option>
+              <option value="07">July</option><option value="08">August</option><option value="09">September</option>
+              <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+              <option value="all">All 12 Months</option>
+            </select>
+            <select id="hindu-cat">
+              <option value="all">All Categories</option>
+              <option value="public">Public Holidays</option>
+              <option value="exec">Executive Order</option>
+              <option value="rh">Restricted Holidays</option>
+              <option value="bank">Bank Closing</option>
+            </select>
+          </div>
+          <div id="hindu-count" class="m-sub" style="margin-bottom:6px;">Showing 57 entries</div>
+          <div id="hindu-list"></div>
+        </div>
+
+        <!-- LEGAL REFERENCE VIEW -->
+        <div id="view-legal" class="card hidden">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+            <div style="font-size:16px; font-weight:800; color:var(--navy);">Revenue &amp; Civil Court Bare Act Reference</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <a href="https://indiacode.gov.in/" class="icon-btn" style="text-decoration:none; font-size:11px;">IndiaCode Full Acts &rarr;</a>
+              <a href="https://bor.up.gov.in/" class="icon-btn" style="text-decoration:none; font-size:11px;">BoR UP &rarr;</a>
+            </div>
+          </div>
+          <p class="m-sub" style="margin:0 0 10px;">Offline chapter-by-chapter reference covering all Chapters/Rules/Orders/Articles. Tap IndiaCode or BoR UP above for full live statutory text.</p>
+          <div class="legal-tabs">
+            <button type="button" data-legal-tab="uprc" class="l-tab active">UPRC, 2006 (All Ch.)</button>
+            <button type="button" data-legal-tab="uprc_rules" class="l-tab">UPRC Rules, 2016</button>
+            <button type="button" data-legal-tab="cpc" class="l-tab">CPC, 1908 (All Sec./Ord.)</button>
+            <button type="button" data-legal-tab="limitation" class="l-tab">Limitation Act, 1963</button>
+          </div>
+          <div id="legal-cats" class="cat-bar"></div>
+          <div class="search-row">
+            <input id="legal-search" type="text" class="grow" placeholder="Search section, rule, order, article, appeal, mutation, demarcation, Sec. 210...">
+          </div>
+          <div id="legal-count" class="m-sub" style="margin-bottom:6px;"></div>
+          <div id="legal-list"></div>
+        </div>
+
+        <!-- CALCULATOR VIEW -->
+        <div id="view-calc" class="card hidden">
+          <div style="font-size:16px; font-weight:800; color:var(--navy); margin-bottom:4px;">Limitation Deadline (Sec. 4 &amp; Sec. 12) &amp; Working Days (2026–2099)</div>
+          <p class="m-sub" style="margin:0 0 12px;">Computes filing deadlines under U.P. Revenue Code, CPC &amp; Limitation Act with Sec. 12 certified-copy exclusion and automatic Sec. 4 extension past closed court days.</p>
+
+          <div style="font-size:13px; font-weight:800; color:var(--crimson); margin-bottom:6px;">1. Limitation Filing Deadline Calculator</div>
+          <div class="calc-grid-3">
+            <div>
+              <label class="m-sub" style="display:block;font-weight:700;margin-bottom:3px;">Date of Order / Decree / Event</label>
+              <input id="lim-order-date" type="date" value="2027-01-15" min="2026-01-01" max="2099-12-31" style="width:100%;">
+            </div>
+            <div>
+              <label class="m-sub" style="display:block;font-weight:700;margin-bottom:3px;">Proceeding &amp; Prescribed Period</label>
+              <select id="lim-type" style="width:100%;">
+                <option value="30">UPRC Sec. 207 / 24 / 35 / 38 / 67 First Appeal (30 Days)</option>
+                <option value="60">UPRC Sec. 210 Revision — Commissioner / Board (60 Days)</option>
+                <option value="90">UPRC Sec. 208 Second Appeal — Board of Revenue (90 Days)</option>
+                <option value="30">UPRC Sec. 209 / Art. 122–123 Restoration / Ex-Parte (30 Days)</option>
+                <option value="30">CPC First Appeal — District Court / Art. 116(b) (30 Days)</option>
+                <option value="90">CPC First Appeal — High Court / Art. 116(a) (90 Days)</option>
+                <option value="30">CPC Review — Art. 124 (30 Days)</option>
+                <option value="90">CPC Revision — Art. 131 (90 Days)</option>
+                <option value="90">CPC O.22 Substitution of LRs — Art. 120 (90 Days)</option>
+                <option value="60">CPC O.22 R.9 Set Aside Abatement — Art. 121 (60 Days)</option>
+              </select>
+            </div>
+            <div>
+              <label class="m-sub" style="display:block;font-weight:700;margin-bottom:3px;">Sec. 12 Copy Days</label>
+              <input id="lim-copy-days" type="number" min="0" max="180" value="0" style="width:100%;">
+            </div>
+          </div>
+          <div id="lim-result" class="entry-box" style="margin-bottom:16px; border-left:4px solid var(--crimson);"></div>
+
+          <div style="font-size:13px; font-weight:800; color:var(--navy); margin-bottom:6px;">2. Court Working Days Counter (2026–2099)</div>
+          <div class="calc-grid">
+            <div>
+              <label class="m-sub" style="display:block;font-weight:700;margin-bottom:3px;">Start Date</label>
+              <input id="calc-start" type="date" value="2027-01-01" min="2026-01-01" max="2099-12-31" style="width:100%;">
+            </div>
+            <div>
+              <label class="m-sub" style="display:block;font-weight:700;margin-bottom:3px;">End Date</label>
+              <input id="calc-end" type="date" value="2027-12-31" min="2026-01-01" max="2099-12-31" style="width:100%;">
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:14px; font-size:12px; margin-bottom:8px;">
+            <label><input id="calc-excl-exec" type="checkbox" checked> Exclude Executive Order Holidays</label>
+            <label><input id="calc-excl-local" type="checkbox" checked> Exclude Added DM Local Holidays</label>
+          </div>
+          <div id="calc-results" class="calc-res"></div>
+          <div id="calc-detail" class="m-sub"></div>
+        </div>
+
+        <!-- OFFICIAL LEGAL PORTALS VIEW -->
+        <div id="view-portals" class="card hidden">
+          <div style="font-size:16px; font-weight:800; color:var(--navy); margin-bottom:4px;">Integrated Official Legal &amp; Revenue Portals</div>
+          <p class="m-sub" style="margin:0 0 12px;">All three official government portals open full-screen inside the Android app with automatic mobile-screen fitting, a top <strong>&larr; Calendar / Rotate / Reload</strong> bar, and Android Back button support (requires internet).</p>
+
+          <div class="portal-card" style="border-left-color:var(--crimson);">
+            <h3>1. Vaad UP — UP Revenue Court Case Search (RCCMS)</h3>
+            <p>Search pending/disposed revenue court cases by party name, case number, village, or court across Commissioner's Court, Collectorate, SDO &amp; Tahsildar courts.</p>
+            <div class="portal-actions">
+              <a href="https://vaad.up.gov.in/Search_Party_Wise.aspx" class="btn btn-navy" style="text-decoration:none;">Open Party-Wise Search (vaad.up.gov.in)</a>
+              <a href="https://vaad.up.gov.in/" class="icon-btn" style="text-decoration:none;">RCCMS Home</a>
+            </div>
+          </div>
+
+          <div class="portal-card" style="border-left-color:var(--saffron);">
+            <h3>2. Board of Revenue, Uttar Pradesh (bor.up.gov.in)</h3>
+            <p>Official website of the Board of Revenue, Uttar Pradesh — access latest revenue circulars, Government Orders (GOs), U.P. Revenue Code amendments, cause lists, and administrative notifications.</p>
+            <div class="portal-actions">
+              <a href="https://bor.up.gov.in/" class="btn btn-navy" style="text-decoration:none;">Open Board of Revenue UP (bor.up.gov.in)</a>
+            </div>
+          </div>
+
+          <div class="portal-card" style="border-left-color:var(--local);">
+            <h3>3. India Code — Official Bare Acts Repository (indiacode.gov.in)</h3>
+            <p>Official Ministry of Law &amp; Justice digital repository of all Central &amp; State Acts in force — search and read complete verbatim sections of CPC 1908, Limitation Act 1963, and Uttar Pradesh State Acts.</p>
+            <div class="portal-actions">
+              <a href="https://indiacode.gov.in/" class="btn btn-navy" style="text-decoration:none;">Open India Code (indiacode.gov.in)</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- UPDATE APP VIEW -->
+        <div id="view-update" class="card hidden">
+          <div style="font-size:16px; font-weight:800; color:var(--navy); margin-bottom:4px;">App Updates (Direct In-App Installer)</div>
+          <p class="m-sub" style="margin:0 0 12px;">Check for newer versions published by <strong>Adv. Rahul Sharma, Commissioner's Court, Varanasi</strong> and install updates directly while keeping all your Case Diary entries and notes intact.</p>
+
+          <div class="entry-box" style="background:var(--navy-light); border-color:var(--navy); padding:12px; margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--muted);">Installed Version</div>
+                <div id="upd-current-ver" style="font-size:16px; font-weight:800; color:var(--navy);">v7.2.0 (Build 9)</div>
+              </div>
+              <button id="btn-check-update" type="button" class="btn btn-navy">Check for Updates</button>
+            </div>
+          </div>
+
+          <div id="upd-status-box" class="entry-box hidden" style="margin-bottom:12px;"></div>
+
+          <div class="entry-box" style="padding:12px;">
+            <div style="font-size:12.5px; font-weight:800; color:var(--navy); margin-bottom:4px;">GitHub Update Source Repository</div>
+            <p class="m-sub" style="margin:0 0 8px;">Enter your GitHub <code>username/repository-name</code> (e.g., <code>rahulsharma/ccv-calendar-2027-app</code>) once so the app checks your public GitHub Releases automatically.</p>
+            <div class="search-row" style="margin-bottom:0;">
+              <input id="upd-repo-input" type="text" class="grow" placeholder="username/ccv-calendar-2027-app">
+              <button id="btn-save-repo" type="button" class="icon-btn">Save Source</button>
+            </div>
+          </div>
+
+          <p class="m-sub" style="margin:10px 0 0;">
+            <strong>How updates work:</strong> Whenever a new version is pushed to GitHub, GitHub Actions automatically builds and publishes the new <code>.apk</code> under <strong>Releases</strong>. Users simply open this tab, tap <strong>Check for Updates</strong>, and tap <strong>Download &amp; Install Update</strong>.
+          </p>
+        </div>
+      </section>
+
+      <!-- INSPECTOR SIDEBAR -->
+      <aside class="card no-print">
+        <div class="insp-head">
+          <div>
+            <div id="insp-weekday" style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);">Thursday</div>
+            <h2 id="insp-date" class="insp-date">14 January 2027</h2>
+          </div>
+          <span id="insp-pill" class="pill p-pub">Public Holiday</span>
+        </div>
+
+        <div id="insp-panchang" class="panchang-box"></div>
+
+        <div style="margin-bottom:12px;">
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--muted);margin-bottom:5px;">Official Holiday Status</div>
+          <div id="insp-official"></div>
+        </div>
+
+        <div style="border-top:1px solid var(--border-soft); padding-top:10px; margin-bottom:12px;">
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--muted);margin-bottom:5px;">Diary Notes &amp; DM Local Holidays</div>
+          <div id="insp-custom"></div>
+        </div>
+
+        <form id="custom-form" style="border-top:1px solid var(--border-soft); padding-top:10px;">
+          <div style="font-size:12px;font-weight:800;color:var(--navy);margin-bottom:6px;">Add Entry on Selected Date</div>
+          <select id="entry-type" style="width:100%; margin-bottom:6px;">
+            <option value="note">Hearing / Case Diary Note</option>
+            <option value="local">DM Varanasi Local Holiday (Max 3/yr)</option>
+          </select>
+          <input id="entry-text" type="text" maxlength="100" required placeholder="e.g., Sec. 210 Revision hearing / Local Holiday" style="width:100%; margin-bottom:8px;">
+          <button type="submit" class="btn btn-navy" style="width:100%; justify-content:center;">Save to Offline Storage</button>
+        </form>
+
+        <div class="goodwill-card">
+          <div class="gw-tag">Developed as a Goodwill Initiative</div>
+          <div class="gw-name">Adv. Rahul Sharma</div>
+          <p class="gw-sub">Commissioner's Court, Varanasi</p>
+          <p class="gw-note">Created and shared freely as a goodwill utility for fellow advocates, litigants, and court staff of Varanasi Division.</p>
+        </div>
+
+        <div style="margin-top:12px; padding:9px; background:#fffbeb; border:1px solid #fde68a; border-radius:9px; font-size:11px; color:#92400e;">
+          <strong>Para 3 &amp; 4 Note:</strong> District Magistrate may declare up to 3 local holidays/year (Para 247(c), Manual of Govt. Orders). For years other than 2027, fixed national/state holidays are pre-marked while variable lunar holidays should be checked against that year's UP Gazette.
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>Built for Goodwill by Adv. Rahul Sharma, Commissioner's Court, Varanasi.</strong> &bull; <strong>Source:</strong> UP Shasan Notification No. 705/Three-2026-39(2)/2016 (2027 Gazette) &bull; Perpetual Gregorian &amp; Varanasi Hindu Panchang (2026–2099) &bull; Integrated with Vaad UP, Board of Revenue UP &amp; India Code.
+    </div>
+  </footer>
+
+  
+  <button id="btn-fab-case" type="button" class="m3-fab no-print" aria-label="Add New Case">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    <span>Case</span>
+  </button>
+
+  <nav class="m3-bottom-nav no-print" aria-label="Primary Navigation">
+    <button type="button" class="m3-nav-btn active" data-m3-tab="month">
+      <span class="m3-nav-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      </span>
+      <span class="m3-nav-lbl">Calendar</span>
+    </button>
+    <button type="button" class="m3-nav-btn" data-m3-tab="diary">
+      <span class="m3-nav-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </span>
+      <span class="m3-nav-lbl">Diary</span>
+    </button>
+    <button type="button" class="m3-nav-btn" data-m3-tab="legal">
+      <span class="m3-nav-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 21h12M4 7h16M5 7l-2 6h6l-2-6M17 7l-2 6h6l-2-6"/></svg>
+      </span>
+      <span class="m3-nav-lbl">Bare Acts</span>
+    </button>
+    <button type="button" class="m3-nav-btn" data-m3-tab="calc">
+      <span class="m3-nav-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>
+      </span>
+      <span class="m3-nav-lbl">Calc</span>
+    </button>
+    <button type="button" class="m3-nav-btn" data-m3-tab="portals">
+      <span class="m3-nav-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </span>
+      <span class="m3-nav-lbl">Portals</span>
+    </button>
+  </nav>
+
+  <div id="toast-wrap" class="toast-wrap no-print"></div>
+
+  <script>
+    const HOLIDAYS_2027 = [{"date": "2027-01-14", "eng": "Makar Sankranti", "hi": "मकर संक्रान्ति", "type": "public", "sub": "NI Act, 1881", "saka": "Pausha 24, 1948", "vikram": "Pausha Shukla 06, 2083", "saka_hi": "पौष 24, 1948", "vikram_hi": "पौष शुक्ल 06, 2083"}, {"date": "2027-01-26", "eng": "Republic Day", "hi": "गणतंत्र दिवस", "type": "public", "sub": "NI Act, 1881", "saka": "Magha 06, 1948", "vikram": "Magha Krishna 05, 2083", "saka_hi": "माघ 6, 1948", "vikram_hi": "माघ कृष्ण 5, 2083"}, {"date": "2027-02-20", "eng": "Sant Ravidas Jayanti", "hi": "संत रविदास जयंती", "type": "public", "sub": "NI Act, 1881", "saka": "Phalguna 01, 1948", "vikram": "Magha Shukla 14, 2083", "saka_hi": "फाल्गुन 01, 1948", "vikram_hi": "माघ शुक्ल 14, 2083"}, {"date": "2027-03-06", "eng": "Mahashivratri", "hi": "महाशिवरात्रि", "type": "public", "sub": "NI Act, 1881", "saka": "Phalguna 15, 1948", "vikram": "Phalguna Krishna 13, 2083", "saka_hi": "फाल्गुन 15, 1948", "vikram_hi": "फाल्गुन कृष्ण 13, 2083"}, {"date": "2027-03-10", "eng": "*Id-ul-Fitr", "hi": "*ईद-उल-फितर", "type": "public", "sub": "NI Act, 1881 (Moon sighting)", "saka": "Phalguna 19, 1948", "vikram": "Phalguna Shukla 02, 2083", "saka_hi": "फाल्गुन 19, 1948", "vikram_hi": "फाल्गुन शुक्ल 2, 2083"}, {"date": "2027-03-22", "eng": "Holika Dahan", "hi": "होलिका दहन", "type": "public", "sub": "NI Act, 1881", "saka": "Chaitra 01, 1949", "vikram": "Phalguna Shukla 15, 2083", "saka_hi": "चैत्र 01, 1949", "vikram_hi": "फाल्गुन शुक्ल 15, 2083"}, {"date": "2027-03-23", "eng": "Holi", "hi": "होली", "type": "public", "sub": "NI Act, 1881", "saka": "Chaitra 02, 1949", "vikram": "Chaitra Krishna 01, 2083", "saka_hi": "चैत्र 02, 1949", "vikram_hi": "चैत्र कृष्ण 01, 2083"}, {"date": "2027-03-26", "eng": "Good Friday", "hi": "गुड फ्राईडे", "type": "public", "sub": "NI Act, 1881", "saka": "Chaitra 05, 1949", "vikram": "Chaitra Krishna 04, 2083", "saka_hi": "चैत्र 05, 1949", "vikram_hi": "चैत्र कृष्ण 4, 2083"}, {"date": "2027-04-14", "eng": "Dr. Bhimrao Ambedkar's Birthday", "hi": "डा० भीमराव अम्बेडकर जी का जन्म दिवस", "type": "public", "sub": "NI Act, 1881", "saka": "Chaitra 24, 1949", "vikram": "Chaitra Shukla 08, 2084", "saka_hi": "चैत्र 24, 1949", "vikram_hi": "चैत्र शुक्ल 8, 2084"}, {"date": "2027-04-15", "eng": "Ram Navami", "hi": "राम नवमी", "type": "public", "sub": "NI Act, 1881", "saka": "Chaitra 25, 1949", "vikram": "Chaitra Shukla 09, 2084", "saka_hi": "चैत्र 25, 1949", "vikram_hi": "चैत्र शुक्ल 9, 2084"}, {"date": "2027-04-19", "eng": "Mahavir Jayanti", "hi": "महावीर जयन्ती", "type": "public", "sub": "NI Act, 1881", "saka": "Chaitra 29, 1949", "vikram": "Chaitra Shukla 13, 2084", "saka_hi": "चैत्र 29, 1949", "vikram_hi": "चैत्र शुक्ल 13, 2084"}, {"date": "2027-05-17", "eng": "*Id-uz-Zuha (Bakrid)", "hi": "*ईदुज्जुहा (बकरीद)", "type": "public", "sub": "NI Act, 1881 (Moon sighting)", "saka": "Vaishakha 27, 1949", "vikram": "Vaishakha Shukla 12, 2084", "saka_hi": "वैशाख 27, 1949", "vikram_hi": "वैशाख शुक्ल 12, 2084"}, {"date": "2027-05-20", "eng": "Buddha Purnima", "hi": "बुद्ध पूर्णिमा", "type": "public", "sub": "NI Act, 1881", "saka": "Vaishakha 30, 1949", "vikram": "Vaishakha Shukla 15, 2084", "saka_hi": "वैशाख 30, 1949", "vikram_hi": "वैशाख शुक्ल 15, 2084"}, {"date": "2027-06-16", "eng": "*Moharram", "hi": "*मोहर्रम", "type": "public", "sub": "NI Act, 1881 (Moon sighting)", "saka": "Jyeshtha 26, 1949", "vikram": "Jyeshtha Shukla 13, 2084", "saka_hi": "ज्येष्ठ 26, 1949", "vikram_hi": "ज्येष्ठ शुक्ल 13, 2084"}, {"date": "2027-08-15", "eng": "Independence Day / *Id-e-Milad / Barawafat", "hi": "स्वतंत्रता दिवस / *ईद-ए-मिलाद / बारावफात", "type": "public", "sub": "NI Act, 1881", "saka": "Shravana 24, 1949", "vikram": "Shravana Shukla 13, 2084", "saka_hi": "श्रावण 24, 1949", "vikram_hi": "श्रावण शुक्ल 13, 2084"}, {"date": "2027-08-17", "eng": "Raksha Bandhan", "hi": "रक्षा बन्धन", "type": "public", "sub": "NI Act, 1881", "saka": "Shravana 26, 1949", "vikram": "Shravana Shukla 15, 2084", "saka_hi": "श्रावण 26, 1949", "vikram_hi": "श्रावण शुक्ल 15, 2084"}, {"date": "2027-08-24", "eng": "Janmashtami", "hi": "जन्माष्टमी", "type": "public", "sub": "NI Act, 1881", "saka": "Bhadrapada 02, 1949", "vikram": "Bhadrapada Krishna 07, 2084", "saka_hi": "भाद्रपद 2, 1949", "vikram_hi": "भाद्रपद कृष्ण 07, 2084"}, {"date": "2027-10-02", "eng": "Mahatma Gandhi Jayanti", "hi": "महात्मा गांधी जयन्ती", "type": "public", "sub": "NI Act, 1881", "saka": "Ashwina 10, 1949", "vikram": "Ashwina Shukla 03, 2084", "saka_hi": "आश्विन 10, 1949", "vikram_hi": "आश्विन शुक्ल 03, 2084"}, {"date": "2027-10-08", "eng": "Dussehra (Mahanavami)", "hi": "दशहरा महानवमी", "type": "public", "sub": "NI Act, 1881", "saka": "Ashwina 16, 1949", "vikram": "Ashwina Shukla 08, 2084", "saka_hi": "आश्विन 16, 1949", "vikram_hi": "आश्विन शुक्ल 08, 2084"}, {"date": "2027-10-09", "eng": "Vijayadashami", "hi": "विजयदशमी", "type": "public", "sub": "NI Act, 1881", "saka": "Ashwina 17, 1949", "vikram": "Ashwina Shukla 09, 2084", "saka_hi": "आश्विन 17, 1949", "vikram_hi": "आश्विन शुक्ल 09, 2084"}, {"date": "2027-10-29", "eng": "Deepawali", "hi": "दीपावली", "type": "public", "sub": "NI Act, 1881", "saka": "Kartika 07, 1949", "vikram": "Kartika Krishna 30, 2084", "saka_hi": "कार्तिक 07, 1949", "vikram_hi": "कार्तिक कृष्ण 30, 2084"}, {"date": "2027-10-30", "eng": "Govardhan Puja", "hi": "गोवर्दन पूजा", "type": "public", "sub": "NI Act, 1881", "saka": "Kartika 08, 1949", "vikram": "Kartika Shukla 01, 2084", "saka_hi": "कार्तिक 08, 1949", "vikram_hi": "कार्तिक शुक्ल 01, 2084"}, {"date": "2027-10-31", "eng": "Bhaiya Dooj / Chitragupta Jayanti", "hi": "भैयादूज / चित्रगुप्त जयन्ती", "type": "public", "sub": "NI Act, 1881", "saka": "Kartika 09, 1949", "vikram": "Kartika Shukla 02, 2084", "saka_hi": "कार्तिक 09, 1949", "vikram_hi": "कार्तिक शुक्ल 02, 2084"}, {"date": "2027-11-14", "eng": "Guru Nanak Jayanti / Kartik Purnima", "hi": "गुरू नानक जयंती / कार्तिक पूर्णिमा", "type": "public", "sub": "NI Act, 1881", "saka": "Kartika 23, 1949", "vikram": "Kartika Shukla 15, 2084", "saka_hi": "कार्तिक 23, 1949", "vikram_hi": "कार्तिक शुक्ल 15, 2084"}, {"date": "2027-12-12", "eng": "*Hazrat Ali's Birthday", "hi": "*हजरत अली का जन्म दिवस", "type": "public", "sub": "NI Act, 1881 (Moon sighting)", "saka": "Agrahayana 21, 1949", "vikram": "Margashirsha Shukla 14, 2084", "saka_hi": "अग्रहायण 21, 1949", "vikram_hi": "मार्गशीर्ष शुक्ल 14, 2084"}, {"date": "2027-12-25", "eng": "Christmas Day", "hi": "क्रिसमस-डे", "type": "public", "sub": "NI Act, 1881", "saka": "Pausha 04, 1949", "vikram": "Pausha Krishna 13, 2084", "saka_hi": "पौष 04, 1949", "vikram_hi": "पौष कृष्ण 13, 2084"}, {"date": "2027-10-15", "eng": "Maharshi Valmiki Jayanti", "hi": "महर्षि बाल्मीकि जयंती", "type": "public", "sub": "Public Holiday (Non-NI Act)", "saka": "Ashwina 23, 1949", "vikram": "Ashwina Shukla 15, 2084", "saka_hi": "आश्विन 23, 1949", "vikram_hi": "आश्विन शुक्ल 15, 2084"}, {"date": "2027-01-15", "eng": "Guru Gobind Singh Jayanti", "hi": "गुरू गोविन्द सिंह जयंती", "type": "exec", "sub": "Executive Order Holiday (Sec. v)", "saka": "Pausha 25, 1948", "vikram": "Pausha Shukla 07, 2083", "saka_hi": "पौष 25, 1948", "vikram_hi": "पौष शुक्ल 07, 2083"}, {"date": "2027-11-24", "eng": "Guru Teg Bahadur Shaheed Diwas", "hi": "गुरू तेग बहादुर शहीद दिवस", "type": "exec", "sub": "Executive Order Holiday (Sec. v)", "saka": "Agrahayana 03, 1949", "vikram": "Margashirsha Krishna 11, 2084", "saka_hi": "अग्रहायण 03, 1948*", "vikram_hi": "मार्गशीर्ष कृष्ण 11, 2084"}, {"date": "2027-04-01", "eng": "**Annual Closing of Commercial Banks", "hi": "**वाणिज्यिक बैंकों की वार्षिक लेखाबंदी", "type": "bank", "sub": "Banks / Treasuries / Sub-Treasuries Only", "saka": "Chaitra 11, 1949", "vikram": "Chaitra Krishna 10, 2083", "saka_hi": "चैत्र 11, 1949", "vikram_hi": "चैत्र कृष्ण 10, 2083"}, {"date": "2027-01-01", "eng": "New Year's Day", "hi": "नव वर्ष दिवस", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Pausha 11, 1948", "vikram": "Pausha Krishna 09, 2083", "saka_hi": "पौष 11, 1948", "vikram_hi": "पौष कृष्ण 09, 2083"}, {"date": "2027-01-24", "eng": "*Shab-e-Barat / Jananayak Karpoori Thakur Birthday", "hi": "*शबे बरात / जननायक कर्पूरी ठाकुर जन्म दिवस", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Magha 04, 1948", "vikram": "Magha Krishna 02, 2083", "saka_hi": "माघ 04, 1948", "vikram_hi": "माघ कृष्ण 02, 2083"}, {"date": "2027-02-11", "eng": "Basant Panchami", "hi": "बसंत पंचमी", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Magha 22, 1948", "vikram": "Magha Shukla 05, 2083", "saka_hi": "माघ 22, 1948", "vikram_hi": "माघ शुक्ल 05, 2083"}, {"date": "2027-03-05", "eng": "*Jamat-ul-Vida (Alvida) / Last Friday of Ramzan", "hi": "*जमात-उल-विदा (अलविदा) / रमज़ान का अंतिम शुक्रवार", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Phalguna 14, 1948", "vikram": "Phalguna Krishna 12, 2083", "saka_hi": "फाल्गुन 14, 1948", "vikram_hi": "फाल्गुन कृष्ण 12, 2083"}, {"date": "2027-03-11", "eng": "*Id-ul-Fitr", "hi": "*ईद-उल-फितर", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Phalguna 20, 1948", "vikram": "Phalguna Shukla 03, 2083", "saka_hi": "फाल्गुन 20, 2048*", "vikram_hi": "फाल्गुन शुक्ल 03, 2083"}, {"date": "2027-03-24", "eng": "Holi", "hi": "होली", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Chaitra 03, 1949", "vikram": "Chaitra Krishna 02, 2083", "saka_hi": "चैत्र 03, 1949", "vikram_hi": "चैत्र कृष्ण 2, 2083"}, {"date": "2027-03-27", "eng": "Easter Saturday", "hi": "ईस्टर सैटरडे", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Chaitra 06, 1949", "vikram": "Chaitra Krishna 05, 2083", "saka_hi": "चैत्र 06, 1949", "vikram_hi": "चैत्र कृष्ण 05, 2083"}, {"date": "2027-03-29", "eng": "Easter Monday", "hi": "ईस्टर मन्डे", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Chaitra 08, 1949", "vikram": "Chaitra Krishna 07, 2083", "saka_hi": "चैत्र 08, 1949", "vikram_hi": "चैत्र कृष्ण 07, 2083"}, {"date": "2027-04-05", "eng": "Maharshi Kashyap & Maharaja Nishad Raj Guhya Jayanti", "hi": "महर्षि कश्यप एवं महाराजा निषाद राज गुह्य जयन्ती", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Chaitra 15, 1949", "vikram": "Chaitra Krishna 14, 2083", "saka_hi": "चैत्र 15, 1949", "vikram_hi": "चैत्र कृष्ण 14, 2083"}, {"date": "2027-04-07", "eng": "Cheti Chand", "hi": "चेटी चन्द", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Chaitra 17, 1949", "vikram": "Chaitra Shukla 01, 2084", "saka_hi": "चैत्र 17, 1949", "vikram_hi": "चैत्र शुक्ल 01, 2084"}, {"date": "2027-04-17", "eng": "Chandrashekhar Jayanti", "hi": "चन्द्रशेखर जयंती", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Chaitra 27, 1949", "vikram": "Chaitra Shukla 11, 2084", "saka_hi": "चैत्र 27, 1949", "vikram_hi": "चैत्र शुक्ल 11, 2084"}, {"date": "2027-05-08", "eng": "Parshuram Jayanti", "hi": "परशुराम जयन्ती", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Vaishakha 18, 1949", "vikram": "Vaishakha Shukla 02, 2084", "saka_hi": "वैशाख 18, 1949", "vikram_hi": "वैशाख शुक्ल 02, 2084"}, {"date": "2027-05-09", "eng": "Lok Nayak Maharana Pratap Jayanti", "hi": "लोक नायक महाराणा प्रताप जयंती", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Vaishakha 19, 1949", "vikram": "Vaishakha Shukla 03, 2084", "saka_hi": "वैशाख 19, 1949", "vikram_hi": "वैशाख शुक्ल 03, 2084"}, {"date": "2027-05-18", "eng": "*Id-uz-Zuha (Bakrid)", "hi": "*ईदुज्जुहा (बकरीद)", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Vaishakha 28, 1949", "vikram": "Vaishakha Shukla 13, 2084", "saka_hi": "वैशाख 28, 1949", "vikram_hi": "वैशाख शुक्ल 13, 2084"}, {"date": "2027-06-15", "eng": "*Moharram", "hi": "*मोहर्रम", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Jyeshtha 25, 1949", "vikram": "Jyeshtha Shukla 12, 2084", "saka_hi": "ज्येष्ठ 25, 1949", "vikram_hi": "ज्येष्ठ शुक्ल 12, 2084"}, {"date": "2027-07-25", "eng": "*Chehallum", "hi": "*चेहल्लुम", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Shravana 03, 1949", "vikram": "Shravana Krishna 06, 2084", "saka_hi": "श्रावण 03, 1949", "vikram_hi": "श्रावण कृष्ण 06, 2084"}, {"date": "2027-09-14", "eng": "Anant Chaturdashi", "hi": "अनन्त चतुर्दशी", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Bhadrapada 23, 1949", "vikram": "Bhadrapada Shukla 14, 2084", "saka_hi": "भाद्रपद 23, 1949", "vikram_hi": "भाद्रपद शुक्ल 14, 2084"}, {"date": "2027-09-17", "eng": "Vishwakarma Puja", "hi": "विश्वकर्मा पूजा", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Bhadrapada 26, 1949", "vikram": "Ashwina Krishna 01, 2084", "saka_hi": "भाद्रपद 26, 1949", "vikram_hi": "आश्विन कृष्ण 01, 2084"}, {"date": "2027-09-30", "eng": "Maharaja Agrasen Jayanti", "hi": "महाराजा अग्रसेन जयन्ती", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Ashwina 08, 1949", "vikram": "Ashwina Krishna 30, 2084", "saka_hi": "आश्विन 08, 1949", "vikram_hi": "आश्विन कृष्ण 30, 2084"}, {"date": "2027-10-07", "eng": "Dussehra (Maha Ashtami)", "hi": "दशहरा (महाष्टमी)", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Ashwina 15, 1949", "vikram": "Ashwina Shukla 08, 2084", "saka_hi": "आश्विन 15, 1949", "vikram_hi": "आश्विन शुक्ल 08, 2084"}, {"date": "2027-10-28", "eng": "Narak Chaturdashi", "hi": "नरक चतुर्दशी", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Kartika 06, 1949", "vikram": "Kartika Krishna 14, 2084", "saka_hi": "कार्तिक 06, 1949", "vikram_hi": "कार्तिक कृष्ण 14, 2084"}, {"date": "2027-10-31", "eng": "Sardar Vallabhbhai Patel & Acharya Narendra Dev Jayanti", "hi": "सरदार बल्लभ भाई पटेल एवं आचार्य नरेन्द्र देव जयंती", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Kartika 09, 1949", "vikram": "Kartika Shukla 02, 2084", "saka_hi": "कार्तिक 09, 1949", "vikram_hi": "कार्तिक शुक्ल 02, 2084"}, {"date": "2027-11-04", "eng": "Chhath Puja", "hi": "छठ पूजा पर्व", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Kartika 13, 1949", "vikram": "Kartika Shukla 06, 2084", "saka_hi": "कार्तिक 13, 1949", "vikram_hi": "कार्तिक शुक्ल 06, 2084"}, {"date": "2027-11-16", "eng": "Veerangana Uda Devi Shaheed Diwas", "hi": "वीरांगना ऊदा देवी शहीद दिवस", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Kartika 25, 1949", "vikram": "Margashirsha Krishna 03, 2084", "saka_hi": "कार्तिक 25, 1949", "vikram_hi": "मार्गशीर्ष कृष्ण 03, 2084"}, {"date": "2027-12-05", "eng": "*Urs of Hazrat Khwaja Moinuddin Chishti (R.A.)", "hi": "*हजरत ख्वाजा मुईनुद्दीन चिश्ती अजमेरी गरीब नवाज रह० का उर्स", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Agrahayana 14, 1949", "vikram": "Margashirsha Shukla 07, 2084", "saka_hi": "अग्रहायण 14, 1949", "vikram_hi": "मार्गशीर्ष शुक्ल 07, 2084"}, {"date": "2027-12-23", "eng": "Chaudhary Charan Singh's Birthday", "hi": "चौधरी चरण सिंह का जन्म दिवस", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Pausha 02, 1949", "vikram": "Pausha Krishna 11, 2084", "saka_hi": "पौष 02, 1949", "vikram_hi": "पौष कृष्ण 11, 2084"}, {"date": "2027-12-24", "eng": "Christmas Eve", "hi": "क्रिसमस ईव", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Pausha 03, 1949", "vikram": "Pausha Krishna 12, 2084", "saka_hi": "पौष 03, 1949", "vikram_hi": "पौष कृष्ण 12, 2084"}];
+    const LEGAL_DATA = {"uprc": [{"ref": "Ch. I (Secs. 1–4)", "title": "Short Title, Extent, Commencement & Definitions", "cat": "Ch. I–II", "desc": "Applies to whole of Uttar Pradesh (enforced 11 Feb 2016). Sec. 4 defines Agricultural Year (1 July–30 June), Board, Charitable Institution, Collector, Commissioner, Family, Gaon Fund, Gram Panchayat, Gram Sabha, Grove Land, Holding, Improvement, Khatauni, Land, Lease, Revenue Court, Revenue Officer, Sub-Divisional Officer, Tahsildar, and Village."}, {"ref": "Ch. II (Secs. 5–6)", "title": "Revenue Divisions, Districts, Tahsils & Villages", "cat": "Ch. I–II", "desc": "Sec. 5 divides State into Revenue Areas (Divisions, Districts, Tahsils, Parganas, Villages). Sec. 6 empowers State Government to alter limits, create, or abolish divisions, districts, tahsils, and villages by notification."}, {"ref": "Ch. III (Secs. 7–19)", "title": "Board of Revenue & Revenue Officers", "cat": "Ch. III", "desc": "Sec. 7–8: Constitution, jurisdiction & powers of Board of Revenue (highest revenue court). Sec. 9–10: Distribution of business & review benches. Sec. 11: Commissioners & Addl. Commissioners. Sec. 12: Collectors & Addl. Collectors. Sec. 13: SDOs & Addl. SDOs. Sec. 14: Tahsildars. Sec. 15: Naib-Tahsildars. Sec. 16: Revenue Inspectors & Lekhpals. Sec. 17–19: Combinations of offices, seals & subordination."}, {"ref": "Ch. IV (Secs. 20–23)", "title": "Fixation & Maintenance of Boundary Marks", "cat": "Ch. IV Boundaries", "desc": "Sec. 20: Fixation and demarcation of village & survey number boundaries. Sec. 21: Obligation of tenure-holders to maintain boundary marks. Sec. 22: Destruction or removal of boundary marks—liability to repair & penalty. Sec. 23: Power of Revenue Officer to require erection/repair of boundary marks."}, {"ref": "Sec. 24", "title": "Disputes Regarding Boundaries (Demarcation)", "cat": "Ch. IV Boundaries", "desc": "SDO decides boundary disputes by summary inquiry based on existing survey map; may put dispossessed party back into possession (Sec. 24(2)(a)). First Appeal lies to Commissioner within 30 days (Sec. 24(4)); Commissioner's order is final (subject to Revision u/s 210 / Writ)."}, {"ref": "Secs. 25–28", "title": "Rights of Way, Obstacles & Revision of Maps", "cat": "Ch. IV Boundaries", "desc": "Sec. 25: Tahsildar decides disputes regarding rights of way/easements over chak-roads/water channels. Sec. 26: Removal of obstacles from public roads/paths with fine/cost. Sec. 27–28: Revisional powers & correction of village maps."}, {"ref": "Ch. V (Secs. 29–32)", "title": "Maintenance of Village Records (Khasra, Khatauni, Kisan Bahi)", "cat": "Ch. V Records", "desc": "Sec. 29: List of villages. Sec. 30: Maintenance of village map & Field Book (Khasra). Sec. 31: Record of Rights (Khatauni) revised every 6 years (12 fasli years) showing tenure-holders, shares, land revenue & encumbrances. Sec. 32: Correction of records & Kisan Bahi."}, {"ref": "Secs. 33–35", "title": "Mutation — Succession (Pa-Ka 11) & Transfer", "cat": "Ch. V Records", "desc": "Sec. 33: Report of succession to Revenue Inspector; undisputed succession entered directly in Khatauni (Pa-Ka 11), disputed forwarded to Tahsildar. Sec. 34: Duty of transferee (sale/gift/exchange/mortgage with possession) to report to Tahsildar. Sec. 35: Proclamation, inquiry & mutation order by Tahsildar; appeal to SDO within 30 days (Sec. 35(2))."}, {"ref": "Secs. 36–42", "title": "Intimation of Transfers, Correction of Errors & Presumption", "cat": "Ch. V Records", "desc": "Sec. 36: Auto-intimation by Sub-Registrar of registered deeds. Sec. 37: Bar against certain suits without mutation report. Sec. 38: Correction of clerical/arithmetical errors or omissions in map (Collector) or Khatauni/Khasra (SDO); appeal to Commissioner within 30 days. Sec. 39: Rights of persons not parties. Sec. 40: Presumption of correctness of Khatauni entries. Sec. 41–42: Kisan Bahi & duty to furnish information."}, {"ref": "Ch. VI (Secs. 43–53)", "title": "Revision of Village Records (Survey & Record Operations)", "cat": "Ch. VI Survey", "desc": "Notification of survey/record operations (Sec. 43), appointment of Record Officer & Assistant Record Officer (Sec. 44–45), revision of map & khasra (Sec. 46–47), preparation of new Khatauni (Sec. 48), decision of disputes during record operations (Sec. 49), and finality of entries (Sec. 50–53)."}, {"ref": "Ch. VII (Secs. 54–58)", "title": "Ownership of Land & Other Properties (State Vesting)", "cat": "Ch. VII–VIII", "desc": "Sec. 54: Title of State in all lands, public roads, paths, bridges, rivers, tanks, ponds & minerals not belonging to private persons. Sec. 55: Mines and minerals reserved to State. Sec. 56–58: Rights in trees, fruit-bearing trees, and disputes regarding State property decided by Collector."}, {"ref": "Ch. VIII (Secs. 59–66)", "title": "Management of Land by Gram Panchayat & LMC", "cat": "Ch. VII–VIII", "desc": "Sec. 59: Entrustment of land/tanks/abadi to Gram Panchayat. Sec. 60: Superintendence by Bhumi Prabandhak Samiti (LMC). Sec. 61: Management of village tanks. Sec. 62: Conduct of suits/proceedings. Sec. 63–65: Allotment of land for housing sites (preferential order). Sec. 66: Inquiry & cancellation of irregular allotment by Collector (within 5 years)."}, {"ref": "Secs. 67 & 67A", "title": "Ejectment from Gram Panchayat Land & House Site Settlement", "cat": "Ch. VII–VIII", "desc": "Sec. 67: Assistant Collector (Tahsildar) prevents damage, misappropriation & illegal occupation of Gram Panchayat land; orders ejectment & damages. Appeal to Collector within 30 days (Sec. 67(5)). Sec. 67A: Settlement of certain existing house sites built before 29 Nov 2012 (up to 200 sq.m.) with SC/ST/OBC/landless labourers."}, {"ref": "Secs. 68–73", "title": "Gaon Fund, Consolidated Gaon Fund & Panel Lawyers", "cat": "Ch. VII–VIII", "desc": "Sec. 68–70: Gaon Fund & Consolidated Gaon Fund custody and utilization. Sec. 71: Orders/directions of State Govt to LMC. Sec. 72–73: Standing Counsel & Panel Lawyers for Gram Panchayat / State in Revenue Courts."}, {"ref": "Ch. IX (Secs. 74–78)", "title": "Classes of Tenure-Holders & Public Utility Land", "cat": "Ch. IX Tenures", "desc": "Sec. 74: Four classes — (a) Bhumidhar with transferable rights (BTR), (b) Bhumidhar with non-transferable rights (BNTR), (c) Asami, (d) Government Lessee. Sec. 75–76: Rights of BTR & automatic conferment of BTR status on BNTR after 5 years. Sec. 77: Public utility land (pond, pasture, khalihan, road, etc.) where bhumidhari rights NEVER accrue. Sec. 78: Asami rights."}, {"ref": "Secs. 79–87", "title": "Use of Holding & Non-Agricultural Declaration (Sec. 80)", "cat": "Ch. IX Tenures", "desc": "Sec. 79: Right of BTR to exclusive possession & agricultural use. Sec. 80: Declaration by SDO that holding is used for industrial, commercial, or residential purpose (80(1)) or proposed project (80(2), valid 5 yrs); consequences (Sec. 81) & cancellation (Sec. 82). Sec. 83–87: Recording declaration, rights of BNTR/Asami & improvement."}, {"ref": "Secs. 88–106", "title": "Transfers, Restrictions, SC Permission (Sec. 98), Exchange & Void Transfers", "cat": "Ch. IX Tenures", "desc": "Sec. 88: Interest of BTR transferable. Sec. 89: Ceiling of 5.0586 ha (12.5 acres) per family. Sec. 90: Restriction on non-Indian citizens. Sec. 91–97: Restrictions on mortgage, lease & letting (exemptions for disabled persons u/s 95). Sec. 98: Restriction on transfer by SC bhumidhar to non-SC without prior Collector permission. Sec. 99: ST restriction. Sec. 101–102: Exchange of land (SDO permission). Sec. 104–105: Transfers contravening Code are VOID and land vests in State free from encumbrances. Sec. 106: Relinquishment."}, {"ref": "Secs. 107–115", "title": "Bequest by Will & Order of Succession", "cat": "Ch. IX Tenures", "desc": "Sec. 107: BTR may bequeath holding by registered Will (registration mandatory). Sec. 108: General order of succession to male bhumidhar/asami (widow, unmarried/married daughters, sons, mother, etc.). Sec. 109–110: Succession to female tenure-holder inheriting as female or acquiring self-acquired land. Sec. 111–115: Savings of personal law for certain holdings, survivorship & escheat to Gram Panchayat (Sec. 115)."}, {"ref": "Secs. 116–124", "title": "Division of Holding (Partition), Surrender & Abandonment", "cat": "Ch. IX Tenures", "desc": "Sec. 116: Suit by bhumidhar for division of holding before SDO (preliminary decree → Kurra/lots → final decree). Sec. 117: Duty of court in division. Sec. 118–121: Surrender by BNTR/Asami. Sec. 122–124: Abandonment by bhumidhar & lease of abandoned land."}, {"ref": "Secs. 125–138", "title": "Allotment of Gram Panchayat Land & Ejectment Suits", "cat": "Ch. IX Tenures", "desc": "Sec. 125–128: Admission to vacant Gram Panchayat land, order of preference, and cancellation of irregular allotment by Collector (Sec. 128 — 5 yrs). Sec. 129–130: Restoration of possession to allottees. Sec. 131–133: Ejectment of Asami & suit for injunction/damages. Sec. 134–138: Ejectment of trespasser occupying bhumidhari land without title (before SDO with damages)."}, {"ref": "Secs. 139–146", "title": "Rent, Declaratory Suits (Sec. 144) & Temporary Injunction", "cat": "Ch. IX Tenures", "desc": "Sec. 139–143: Rent payable by Asami & recovery. Sec. 144: Declaratory suit by tenure-holder for declaration of rights (State & Gram Panchayat mandatory parties). Sec. 145: Declaratory suit by Gram Panchayat. Sec. 146: Power of SDO to grant temporary injunction to prevent waste, damage, or alienation."}, {"ref": "Ch. X (Secs. 147–152)", "title": "Government Lessees", "cat": "Ch. X–XII", "desc": "Definition of Government Lessee (Sec. 147), right to hold land on lease terms (Sec. 148), grounds & procedure for ejectment of Government Lessee (Sec. 149), and applicability of Code provisions (Sec. 150–152)."}, {"ref": "Ch. XI (Secs. 153–162)", "title": "Assessment of Land Revenue", "cat": "Ch. X–XII", "desc": "Liability of all bhumidhars to pay land revenue (Sec. 153), joint & several liability (Sec. 154), variation/remission/suspension in agricultural calamities (Sec. 157–158), and exemption of small holdings up to 1.26 ha (3.125 acres)."}, {"ref": "Ch. XII (Secs. 163–205)", "title": "Collection & Recovery of Land Revenue Arrears", "cat": "Ch. X–XII", "desc": "Sec. 163–169: Instalments, arrears & certified statement of account. Sec. 170: Processes for recovery — (a) Writ of Demand, (b) Arrest & detention up to 15 days (Sec. 171), (c) Attachment & sale of movable property (Sec. 172), (d) Attachment of bank account/locker (Sec. 173), (e) Attachment/lease/sale of holding or other immovable property (Secs. 174–195). Sec. 192–194: Setting aside sale on deposit or material irregularity."}, {"ref": "Ch. XIII (Secs. 206–217)", "title": "Jurisdiction, Appeals, Revision, Review & Transfer", "cat": "Ch. XIII Appeals", "desc": "Sec. 206: Bar of Civil Court jurisdiction (Second Schedule) & exclusive Revenue Court jurisdiction (Third Schedule). Sec. 207: First Appeal (30 days). Sec. 208: Second Appeal to Board on substantial question of law (90 days). Sec. 209: Bar against appeals from consent/ex-parte/default orders; restoration application in 30 days. Sec. 210: Revision by Board or Commissioner where no appeal lies (60 days). Sec. 211: Board's Review. Sec. 212: Transfer of cases. Sec. 213: Fee & costs. Sec. 214: CPC 1908 & Limitation Act 1963 apply unless excluded. Sec. 215–217: Technical irregularities & inherent powers."}, {"ref": "Ch. XIV–XVI (Secs. 218–234)", "title": "Miscellaneous, Penalties, Repeal & Rule-Making Power", "cat": "Ch. XIV–XVI", "desc": "Sec. 218–224: Power to enter land, inspect records, issue commissions, and recovery of miscellaneous dues. Sec. 225A–225F: Summary disposal, court hours & computerized management (RCCMS). Sec. 226–229: Penalties & protection of officers acting in good faith. Sec. 230–231: Repeal of UPZA&LR Act 1950 & UP Land Revenue Act 1901 and savings of pending proceedings. Sec. 233–234: Power of State Govt to make Rules (UPRC Rules, 2016) and Regulations."}, {"ref": "Schedules I, II & III", "title": "Lists of Areas, Civil Court Bar & Appellate Forum Matrix", "cat": "Schedules", "desc": "First Schedule: Areas where Code applies with modifications. Second Schedule: Matters excluded from Civil Court jurisdiction u/s 206. Third Schedule Forum Map — Sec. 24: SDO → Commissioner (No 2nd Appeal) | Sec. 35: Tahsildar → SDO (Revision u/s 210) | Sec. 38: Collector/SDO → Commissioner | Sec. 67: Tahsildar → Collector | Sec. 116/134/144: SDO → Commissioner → Board."}], "uprc_rules": [{"ref": "Rules 1–10", "title": "Commencement, Definitions & Revenue Areas", "cat": "General", "desc": "Notified 10 Feb 2016 (effective 11 Feb 2016). Defines RC Forms, Circle Rate, Electronic Record, RCCMS portal, and procedure for altering village/tahsil/district boundaries."}, {"ref": "Rules 11–21", "title": "Revenue Officers, Powers & Boundary Marks", "cat": "Boundaries", "desc": "Conduct of business of Board of Revenue, powers of Commissioners/Collectors/SDOs/Tahsildars, erection & inspection of permanent village boundary pillars (Chanda/Sihadda) and recovery of repair costs."}, {"ref": "Rule 22", "title": "Procedure for Boundary Demarcation (Sec. 24)", "cat": "Boundaries", "desc": "Application in RC Form-20 with certified Khatauni & village map + Rs. 1,000 fee per plot. Notice to adjoining tenure-holders; Lekhpal/RI measurement & field book report; SDO decides objections & passes order within 3 months; stone pillars fixed within 1 week of confirmation."}, {"ref": "Rules 23–24", "title": "Rights of Way & Removal of Obstacles (Secs. 25–26)", "cat": "Boundaries", "desc": "Summary spot inspection by RI/Lekhpal, notice to encroacher, and Tahsildar order removing obstruction from chak-road/public path within 90 days with police assistance if needed."}, {"ref": "Rules 25–28", "title": "Maintenance of Village Map, Khasra & Khatauni", "cat": "Records", "desc": "Annual Khasra inspection (three crop seasons: Kharif, Rabi, Zaid — RC Form-4), Khatauni preparation (RC Form-7), computerized updation on Bhulekh, and issuance of Kisan Bahi."}, {"ref": "Rules 29–35", "title": "Mutation on Succession (Pa-Ka 11) & Transfer", "cat": "Mutation", "desc": "Rule 29–32: Succession report (RC Form-9), RI local inquiry & Pa-Ka 11 order within 45 days. Rule 33–35: Transfer report (RC Form-11) & Sub-Registrar online intimation (RC Form-13); 30-day proclamation (RC Form-12); Tahsildar target disposal: 45 days (undisputed) / 90 days (contested) under Rule 34(7)."}, {"ref": "Rule 36", "title": "Correction of Errors in Map & Khatauni (Sec. 38)", "cat": "Records", "desc": "Application before Collector (map correction) or SDO (Khatauni/Khasra correction) with certified copies. Tahsildar submits inquiry report within 15 days; final decision within 45 days."}, {"ref": "Rules 37–54", "title": "Survey & Record Operations (Ch. VI)", "cat": "Records", "desc": "Procedure for map revision, field-to-field partal, publication of draft Khatauni, filing & hearing of objections before Assistant Record Officer, and final authentication."}, {"ref": "Rules 55–66", "title": "Management of Gram Panchayat Land & Abadi Allotment", "cat": "Gram Sabha", "desc": "Management of ponds/fisheries leases (Rule 57 — 10-year auction/allotment to fishing societies/castes), LMC registers, allotment of housing sites (Rules 61–64, RC Form-17/18), and Collector's cancellation inquiry (Rule 65)."}, {"ref": "Rule 67", "title": "Eviction from Gram Panchayat Land & Damages (Sec. 67)", "cat": "Gram Sabha", "desc": "Lekhpal report in RC Form-19 → Assistant Collector (Tahsildar) issues show-cause notice in RC Form-20 → summary inquiry & eviction order within 90 days. Damages assessed at 5% of market value (circle rate) per year of unauthorized occupation (Rule 67(4))."}, {"ref": "Rules 68–84", "title": "Gaon Fund, Panel Lawyers & Bhumidhari Rights", "cat": "Gram Sabha", "desc": "Operation of Gaon Fund accounts, appointment & fees of District Government Counsel (Revenue) and Gram Panchayat Panel Lawyers (Rules 72–76), and recording BNTR-to-BTR conversion after 5 years."}, {"ref": "Rules 85–88", "title": "Non-Agricultural Land Use Declaration (Sec. 80)", "cat": "Land Use", "desc": "Application in RC Form-25 with 1% declaration fee (based on circle rate) + Rs. 1,000 court fee. Tahsildar spot verification report on actual non-agricultural use; SDO passes order within 45 days; entry recorded in Khatauni."}, {"ref": "Rules 89–102", "title": "Transfers, SC Permission (Rule 99) & Exchange", "cat": "Transfers", "desc": "Rule 99: Application in RC Form-27 for Collector permission to transfer SC bhumidhari land (grounds: fatal disease, shifting residence, no heir, or remaining land ≥ 1.26 ha). Rules 101–102: Exchange of land (circle-rate valuation difference ≤ 10%). Rule 103: Inquiry into void transfers u/s 104–105."}, {"ref": "Rules 107–109", "title": "Partition / Division of Holding & Kurra Preparation (Sec. 116)", "cat": "Partition", "desc": "Plaint with Khatauni & map; preliminary decree fixing shares; Lekhpal prepares Kurra (lots) following Rule 109(5) principles (existing possession, compact plot, equal valuation, proportional road/irrigation frontage, minimum fragmentation); objections heard before Final Decree. Target: 6 months."}, {"ref": "Rules 110–130", "title": "Surrender, Abandonment, Allotment & Ejectment", "cat": "Suits", "desc": "Forms & inquiry for surrender/abandonment, allotment of agricultural land to landless labourers (Rules 119–124), delivery of possession to allottees, and procedure for declaratory & ejectment suits u/s 131–146."}, {"ref": "Rules 141–165", "title": "Recovery of Land Revenue Arrears & Auction Rules", "cat": "Recovery", "desc": "Demand register, Writ of Demand (RC Form-36), warrant of arrest (RC Form-38), attachment & auction sale of movable/immovable property (30-day proclamation, 25% deposit on fall of hammer, balance 75% within 15 days), confirmation & sale certificate."}, {"ref": "Rules 183–191", "title": "Appeals, Revisions, Review & Transfer Procedure", "cat": "Appeals & Procedure", "desc": "Rule 183: Memo of Appeal/Revision must attach certified copy of impugned order; appellate/revisional court (Commissioner/Board) to endeavour disposal within 6 months (Rule 183(4)). Rule 184–185: Stay orders & record requisition. Rule 186: Transfer applications. Rule 188–190: Certified copies & inspection."}, {"ref": "Rules 192–195 & RC Forms", "title": "Court Fees, Limitation & Standard RC Forms", "cat": "Appeals & Procedure", "desc": "Schedule of court fees for applications/appeals/revisions under the Code, RCCMS computerized cause-list & order upload norms, and official RC Forms (Form-4 Khasra, Form-7 Khatauni, Form-9 Succession, Form-11 Mutation, Form-19/20 Sec. 67, Form-25 Sec. 80, Form-27 Sec. 98)."}], "cpc": [{"ref": "Secs. 1–8", "title": "Preliminary & Definitions (Decree, Order, Mesne Profits)", "cat": "Sections", "desc": "Sec. 2(2): Decree (preliminary, final, deemed decrees like rejection of plaint u/O.7 R.11 & restitution u/s 144). Sec. 2(9): Judgment. Sec. 2(12): Mesne profits. Sec. 2(14): Order. Sec. 2(11): Legal Representative."}, {"ref": "Secs. 9–14", "title": "Jurisdiction, Res Sub Judice, Res Judicata & Foreign Judgments", "cat": "Sections", "desc": "Sec. 9: Civil courts try all civil suits unless expressly/impliedly barred (e.g., Sec. 206 UPRC). Sec. 10: Stay of subsequent suit (Res Sub Judice). Sec. 11: Res Judicata (including Constructive Res Judicata, Expl. IV). Sec. 12: Bar to further suit. Sec. 13–14: Foreign judgments."}, {"ref": "Secs. 15–25", "title": "Place of Suing, Objections & Transfer of Suits", "cat": "Sections", "desc": "Sec. 15: Lowest competent court. Secs. 16–18: Immovable property where situated. Sec. 19: Wrongs to person/movables. Sec. 20: Other suits (defendant residence / cause of action). Sec. 21: Objections to territorial/pecuniary jurisdiction must be taken at earliest opportunity. Sec. 24–25: Transfer of suits by High Court / District Court / Supreme Court."}, {"ref": "Secs. 26–35B", "title": "Institution, Summons, Judgment, Interest & Costs", "cat": "Sections", "desc": "Sec. 26: Institution by plaint + affidavit. Secs. 27–32: Summons to defendants/witnesses & penalty for default. Sec. 33: Judgment & decree. Sec. 34: Interest (pendente lite & future — 6% non-commercial). Sec. 35, 35A, 35B: General, compensatory & adjournment costs."}, {"ref": "Secs. 36–74", "title": "Execution of Decrees (General Provisions)", "cat": "Execution", "desc": "Secs. 38–42: Executing court & transfer of decrees. Sec. 47: All questions of execution/discharge/satisfaction determined by executing court, NOT by separate suit. Sec. 51: Modes of execution (delivery, attachment/sale, arrest, receiver). Sec. 60: Property liable/exempt from attachment. Sec. 64: Private alienation after attachment is void."}, {"ref": "Secs. 75–95", "title": "Commissions, Govt Suits (Sec. 80), ADR (Sec. 89) & Supplemental Proceedings", "cat": "Sections", "desc": "Secs. 75–78: Power to issue commissions. Secs. 79–80: Suits against Govt/public officer require 2-month prior written notice (dispensable for urgent relief u/s 80(2)). Sec. 89: Settlement outside court (Arbitration, Mediation, Lok Adalat). Sec. 91–92: Public nuisance & public trusts. Sec. 94–95: Supplemental orders & compensation for improper arrest/injunction."}, {"ref": "Secs. 96–112", "title": "Appeals (First Appeal, Second Appeal & Misc. Appeal)", "cat": "Appeals", "desc": "Sec. 96: First Appeal from original decree (bars consent decree; allows ex-parte decree). Sec. 99: No reversal for technical error not affecting merits. Sec. 100: Second Appeal to High Court only on substantial question of law. Sec. 104: Appealable orders. Sec. 107: Powers of appellate court. Sec. 109–112: Appeals to Supreme Court."}, {"ref": "Secs. 113–115", "title": "Reference, Review & Revision", "cat": "Appeals", "desc": "Sec. 113: Reference to High Court on validity of Act/Regulation. Sec. 114: Review before same court (new matter, error apparent, sufficient reason). Sec. 115: Revision on jurisdictional error or material irregularity (UP Amendment: District Judge revisional jurisdiction up to specified pecuniary limit)."}, {"ref": "Secs. 132–158", "title": "Exemptions, Restitution, Caveat & Inherent Powers", "cat": "Sections", "desc": "Sec. 132: Exemption of pardanashin women from personal appearance. Sec. 144: Restitution upon variation/reversal of decree. Sec. 148: Enlargement of time (up to 30 days). Sec. 148A: Caveat (valid 90 days). Sec. 149: Payment of deficit court fee. Sec. 151: Inherent powers for ends of justice. Sec. 152–153: Amendment of clerical errors."}, {"ref": "Orders 1–4", "title": "Parties, Frame of Suit, Recognized Agents & Institution", "cat": "Orders 1–10", "desc": "O.1: Joinder, non-joinder/misjoinder (R.9), representative suit (R.8), adding/striking parties (R.10(2)). O.2 R.2: Whole claim must be included or omitted relief is barred. O.3: Pleaders & Vakalatnama. O.4: Institution of suits & Register of Suits."}, {"ref": "Orders 5–6", "title": "Issue/Service of Summons & Pleadings Generally", "cat": "Orders 1–10", "desc": "O.5: Service of summons (personal, registered post, courier, electronic, substituted service by newspaper u/R.20). O.6: Material facts not evidence (R.2), verification (R.15), striking out pleadings (R.16), Amendment of pleadings (R.17 — proviso bars after trial starts unless due diligence shown)."}, {"ref": "Orders 7–8", "title": "Plaint (Return/Rejection) & Written Statement / Set-Off / Counter-Claim", "cat": "Orders 1–10", "desc": "O.7 R.10: Return of plaint for proper court. O.7 R.11: Mandatory rejection of plaint (no cause of action, undervalued, deficit stamp, barred by law e.g. Limitation/Sec. 206 UPRC). O.8 R.1: Written Statement within 30/90 days. O.8 R.6: Set-off. O.8 R.6A: Counter-claim."}, {"ref": "Orders 9–10", "title": "Appearance, Ex-Parte Proceedings & Examination of Parties", "cat": "Orders 1–10", "desc": "O.9 R.4/8/9: Dismissal for default & restoration (30 days). O.9 R.6: Ex-parte proceedings. O.9 R.13: Setting aside ex-parte decree (summons not served / sufficient cause — 30 days). O.10: First hearing examination & ADR referral (R.1A)."}, {"ref": "Orders 11–15", "title": "Discovery, Admissions, Documents, Issues & First Hearing Disposal", "cat": "Orders 11–20", "desc": "O.11: Interrogatories & inspection of documents. O.12 R.6: Judgment on admissions. O.13: Production & impounding of original documents. O.14: Framing of issues of fact & law (preliminary issue u/R.2). O.15: Disposal of suit at first hearing (UP R.5: Striking off defence for non-deposit of admitted rent)."}, {"ref": "Orders 16–20A", "title": "Witnesses, Adjournments, Trial, Affidavits & Judgment/Decree", "cat": "Orders 11–20", "desc": "O.16: Summoning witnesses. O.17: Adjournments (max 3 per party with costs). O.18: Right to begin, examination-in-chief on affidavit (R.4) & cross-examination. O.19: Affidavits. O.20: Pronouncement of judgment & drawing up of decree (preliminary/final decrees in partition, mesne profits, mortgage)."}, {"ref": "Order 21 (Rules 1–106)", "title": "Execution of Decrees & Orders (Complete Code)", "cat": "Execution", "desc": "Payment out of court (R.1–2), stay of execution (R.26), attachment of property (R.41–57), adjudication of third-party claims/objections (R.58), proclamation & court auction sale (R.64–96), and resistance/obstruction to delivery of immovable property (R.97–103 — decided like a decree)."}, {"ref": "Orders 22–25", "title": "Death/Substitution, Withdrawal/Compromise, Deposit & Security", "cat": "Orders 22–37", "desc": "O.22: Substitution of Legal Representatives within 90 days (R.3–4); abatement & setting aside abatement in 60 days (R.9). O.23 R.1: Withdrawal with liberty to file fresh suit. O.23 R.3 & 3A: Lawful written compromise decree (bar on separate suit). O.24–25: Payment into court & security for costs."}, {"ref": "Orders 26–32A", "title": "Commissions (Amin), Govt/Firm/Minor/Family Suits", "cat": "Orders 22–37", "desc": "O.26: Commissions for witness examination, local investigation / Amin survey (R.9), accounts, and partition (R.13). O.27–27A: Suits by/against Govt & constitutional questions. O.29–30: Corporations & partnership firms. O.32: Suits by/against minors & persons of unsound mind (next friend / guardian ad litem). O.32A: Family matters."}, {"ref": "Orders 33–37", "title": "Indigent Persons, Mortgages, Interpleader & Summary Suits", "cat": "Orders 22–37", "desc": "O.33: Suits by indigent (pauper) persons without court fee. O.34: Suits relating to mortgages of immovable property (foreclosure, sale, redemption). O.35: Interpleader suits. O.36: Special case. O.37: Summary procedure for bills of exchange, hundis, promissory notes & written liquidated debts."}, {"ref": "Orders 38–40", "title": "Arrest/Attachment Before Judgment, Injunctions & Receivers", "cat": "Interim Relief", "desc": "O.38: Arrest (R.1–4) & Attachment before judgment (R.5–13). O.39 R.1–2: Temporary injunctions (prima facie case, balance of convenience, irreparable injury); R.2A: Breach punishable by attachment/civil prison up to 3 months; R.3: Prior notice mandatory except urgent ex-parte. O.40: Appointment of Receivers."}, {"ref": "Orders 41–45", "title": "First Appeals, Second Appeals, Appealable Orders & SC Appeals", "cat": "Appeals", "desc": "O.41: Memo of appeal, Sec. 5 delay affidavit (R.3A), stay of execution (R.5), cross-objections within 30 days (R.22), remand (R.23/23A), additional evidence (R.27), decree in appeal. O.42: Second appeals. O.43 R.1: Complete list of appealable orders. O.44: Indigent appeals. O.45: Appeals to Supreme Court."}, {"ref": "Orders 46–51", "title": "Reference, Review, Miscellaneous & High Court Rules", "cat": "Appeals", "desc": "O.46: Reference to High Court. O.47: Review procedure (grounds, notice, rehearing). O.48–51: Process fees, Chartered High Courts, Provincial Small Cause Courts & Presidency Small Cause Courts."}], "limitation": [{"ref": "Secs. 1–2", "title": "Short Title, Extent & Definitions", "cat": "Sections", "desc": "Applies to whole of India. Sec. 2 defines Applicant, Application, Bond, Defendant, Easement, Good Faith (nothing done without due care & attention), Plaintiff, Period of Limitation, Prescribed Period, Suit (excludes appeal/application), and Tort."}, {"ref": "Sec. 3", "title": "Bar of Limitation (Mandatory Duty of Court)", "cat": "Sections", "desc": "Every suit, appeal, or application made after the prescribed period SHALL be dismissed, even if limitation is not set up as a defence (subject to Secs. 4–24). Set-off & counter-claim deemed separate suits."}, {"ref": "Sec. 4", "title": "Expiry of Prescribed Period When Court Is Closed", "cat": "Sections", "desc": "If the prescribed period expires on a day when the court is closed (Sunday, Gazetted or DM Local Holiday), the suit, appeal, or application may be instituted/made on the day the court re-opens."}, {"ref": "Sec. 5", "title": "Extension / Condonation of Delay", "cat": "Sections", "desc": "Any appeal or application (other than Order 21 CPC execution — and NEVER an original suit) may be admitted after the prescribed period if the party shows sufficient cause for not filing in time."}, {"ref": "Secs. 6–8", "title": "Legal Disability (Minority, Insanity, Idiocy)", "cat": "Sections", "desc": "Sec. 6: Person under disability when limitation starts may sue/apply within the same period after disability ceases. Sec. 7: Disability of one of several joint claimants. Sec. 8: Special exception — extension cannot exceed 3 years from cessation of disability (does not apply to pre-emption suits)."}, {"ref": "Secs. 9–11", "title": "Continuous Running of Time, Trusts & Foreign Contracts", "cat": "Sections", "desc": "Sec. 9: Once time begins to run, no subsequent disability or inability stops it. Sec. 10: No limitation bars suits against express trustees for trust property. Sec. 11: Suits on contracts entered into outside India governed by Indian limitation law."}, {"ref": "Secs. 12–13", "title": "Exclusion of Time in Legal Proceedings (Certified Copy) & Pauper", "cat": "Sections", "desc": "Sec. 12: Excludes (1) day from which period is reckoned, (2) day judgment was pronounced AND time requisite for obtaining certified copy of decree/order/judgment (for appeals, revisions, reviews). Sec. 13: Excludes time spent in good faith prosecuting application to sue/appeal as indigent person."}, {"ref": "Sec. 14", "title": "Exclusion of Time Spent in Wrong Court (Bona Fide)", "cat": "Sections", "desc": "Excludes time spent prosecuting with due diligence and good faith another civil proceeding on the same matter in a court lacking jurisdiction or unable to entertain it from defect of jurisdiction or like cause."}, {"ref": "Secs. 15–16", "title": "Exclusion for Injunction/Stay, Statutory Notice & Death Before Accrual", "cat": "Sections", "desc": "Sec. 15(1): Excludes period during which suit/execution was stayed by injunction or order. Sec. 15(2): Excludes statutory notice period (e.g., 2 months u/s 80 CPC). Sec. 15(5): Defendant's absence from India. Sec. 16: Effect of death on or before accrual of right to sue."}, {"ref": "Sec. 17", "title": "Effect of Fraud or Mistake", "cat": "Sections", "desc": "Where suit/application is based on fraud, concealed document/right, or mistake, limitation does not start until the plaintiff/applicant discovers the fraud/mistake (or could with reasonable diligence have discovered it)."}, {"ref": "Secs. 18–20", "title": "Acknowledgment in Writing & Part Payment of Debt", "cat": "Sections", "desc": "Sec. 18: Signed written acknowledgment of liability BEFORE expiry of limitation starts a fresh period from signing. Sec. 19: Payment on account of debt/interest BEFORE expiry starts a fresh period (evidenced in writing). Sec. 20: Effect of acknowledgment/payment by agent or joint contractor."}, {"ref": "Secs. 21–24", "title": "Adding New Party, Continuing Breaches, Special Damage & Gregorian Calendar", "cat": "Sections", "desc": "Sec. 21: Suit against newly added party deemed instituted on date of addition (proviso allows relation back for bona fide mistake). Sec. 22: Fresh period every moment for continuing breaches/torts. Sec. 23: Suits for compensation for acts not actionable without special damage. Sec. 24: All instruments deemed made with reference to Gregorian calendar."}, {"ref": "Secs. 25–27", "title": "Acquisition of Easements by Prescription & Extinguishment of Title", "cat": "Sections", "desc": "Sec. 25: Peaceable, open, uninterrupted enjoyment of right of way/light/air/water as of right for 20 years (30 years against Govt) confers absolute easement. Sec. 26: Exclusion in favour of reversioner. Sec. 27: Expiry of limitation for possession suit extinguishes the substantive right to property (adverse possession)."}, {"ref": "Secs. 29–32", "title": "Savings for Special & Local Laws (e.g., UPRC)", "cat": "Sections", "desc": "Sec. 29(2): Where any special or local law (such as U.P. Revenue Code, 2006) prescribes a different limitation period, Secs. 4 to 24 apply unless expressly excluded by that special/local law. Sec. 29(3): Marriage/divorce laws excluded."}, {"ref": "Arts. 1–55", "title": "Suits: Accounts, Contracts, Bills, Debts & Specific Performance", "cat": "Schedule: Suits", "desc": "Arts. 1–5: Accounts (3 yrs). Arts. 6–55: Contracts, wages, goods sold, money lent, promissory notes, rent, compensation for breach of contract — generally 3 years (Art. 54: Specific Performance of Contract — 3 yrs from fixed date or notice of refusal)."}, {"ref": "Arts. 56–60", "title": "Suits Relating to Declarations & Cancellation of Instruments/Decrees", "cat": "Schedule: Suits", "desc": "Art. 56: Declare forgery of registered instrument (3 yrs). Art. 57: Declare adoption invalid (3 yrs). Art. 58: Any other declaration (3 yrs from right to sue). Art. 59: Cancel/set aside instrument or decree (3 yrs from knowledge). Art. 60: Set aside transfer by guardian of ward's property (3 yrs from majority)."}, {"ref": "Arts. 61–67", "title": "Suits Relating to Immovable Property (Mortgage, Possession, Title)", "cat": "Schedule: Suits", "desc": "Art. 61(a): Redemption of mortgage (30 yrs). Art. 62: Enforce payment of money secured by mortgage (12 yrs). Art. 63: Foreclosure (30 yrs). Art. 64: Possession based on prior possession, not title (12 yrs from dispossession). Art. 65: Possession based on title / adverse possession (12 yrs from adverse possession). Art. 67: Landlord recovering from tenant (12 yrs)."}, {"ref": "Arts. 68–113", "title": "Suits: Movable Property, Torts, Trusts, Govt & Residuary", "cat": "Schedule: Suits", "desc": "Arts. 68–71: Movable property (3 yrs). Arts. 72–91: Torts — malicious prosecution, libel, slander, false imprisonment (1 yr); trespass to immovable property (3 yrs). Art. 97: Pre-emption (1 yr). Art. 109–110: Hindu joint family alienation/exclusion (12 yrs). Art. 112: Suits by Government (30 yrs). Art. 113: Residuary suit article (3 yrs)."}, {"ref": "Arts. 114–117", "title": "Appeals (Criminal, CPC First Appeal & Letters Patent)", "cat": "Schedule: Appeals", "desc": "Art. 114: Appeal from acquittal (90 days). Art. 115: Criminal appeals (30/60 days). Art. 116: Appeals under CPC — (a) to High Court: 90 days; (b) to any other court: 30 days. Art. 117: Intra-court High Court appeal: 30 days."}, {"ref": "Arts. 118–133", "title": "Applications: Summary Suit, Substitution, Abatement, Restoration, Review, Revision", "cat": "Schedule: Applications", "desc": "Art. 118: Leave to defend O.37 suit (10 days). Art. 120: Substitution of LRs u/O.22 (90 days from death). Art. 121: Set aside abatement (60 days). Art. 122: Restore suit/appeal dismissed for default (30 days). Art. 123: Set aside ex-parte decree u/O.9 R.13 (30 days). Art. 124: Review of judgment (30 days). Art. 127: Set aside execution sale (60 days). Art. 131: Revision u/CPC or CrPC (90 days)."}, {"ref": "Arts. 134–137", "title": "Applications: Delivery of Possession, Execution & Residuary", "cat": "Schedule: Applications", "desc": "Art. 134: Delivery of possession by auction purchaser (1 year from sale becoming absolute). Art. 135: Enforcement of decree granting mandatory injunction (3 years). Art. 136: Execution of any other Civil Court decree/order (12 years when enforceable). Art. 137: Residuary application article (3 years from right to apply)."}]};
+
+    const MIN_YEAR = 2026;
+    const MAX_YEAR = 2099;
+    const MONTHS_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    const MONTHS_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const MONTHS_HI = ["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितम्बर","अक्टूबर","नवम्बर","दिसम्बर"];
+    const WEEKDAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    const STORAGE_KEY = "ccv_2027_custom_v2";
+    const DIARY_KEY = "ccv_case_diary_v1";
+
+    const SAKA_MONTHS = [
+      ["Chaitra","चैत्र",30],["Vaishakha","वैशाख",31],["Jyeshtha","ज्येष्ठ",31],["Ashadha","आषाढ़",31],
+      ["Shravana","श्रावण",31],["Bhadrapada","भाद्रपद",31],["Ashwina","आश्विन",30],["Kartika","कार्तिक",30],
+      ["Agrahayana","अग्रहायण",30],["Pausha","पौष",30],["Magha","माघ",30],["Phalguna","फाल्गुन",30]
+    ];
+    const LUNAR_MONTHS_EN = ["Chaitra","Vaishakha","Jyeshtha","Ashadha","Shravana","Bhadrapada","Ashwina","Kartika","Margashirsha","Pausha","Magha","Phalguna"];
+    const LUNAR_MONTHS_HI = ["चैत्र","वैशाख","ज्येष्ठ","आषाढ़","श्रावण","भाद्रपद","आश्विन","कार्तिक","मार्गशीर्ष","पौष","माघ","फाल्गुन"];
+    const TITHI_EN = ["Pratipada","Dwitiya","Tritiya","Chaturthi","Panchami","Shashthi","Saptami","Ashtami","Navami","Dashami","Ekadashi","Dwadashi","Trayodashi","Chaturdashi","Purnima"];
+    const TITHI_HI = ["प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पंचमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी","पूर्णिमा"];
+
+    // Fixed annual public holidays for years != 2027
+    const FIXED_ANNUAL = [
+      ["01-26","Republic Day","गणतंत्र दिवस","public","National Holiday (Fixed)"],
+      ["04-01","**Annual Closing of Commercial Banks","**वाणिज्यिक बैंकों की वार्षिक लेखाबंदी","bank","Banks / Treasuries Only"],
+      ["04-14","Dr. Bhimrao Ambedkar's Birthday","डा० भीमराव अम्बेडकर जयंती","public","UP Public Holiday (Fixed)"],
+      ["08-15","Independence Day","स्वतंत्रता दिवस","public","National Holiday (Fixed)"],
+      ["10-02","Mahatma Gandhi Jayanti","महात्मा गांधी जयन्ती","public","National Holiday (Fixed)"],
+      ["12-25","Christmas Day","क्रिसमस-डे","public","Public Holiday (Fixed)"]
+    ];
+
+    const OFFICIAL_2027_MAP = {};
+    HOLIDAYS_2027.forEach(h => {
+      if (!OFFICIAL_2027_MAP[h.date]) OFFICIAL_2027_MAP[h.date] = [];
+      OFFICIAL_2027_MAP[h.date].push(h);
+    });
+
+    const state = {
+      view: "month",
+      year: 2027,
+      month: 0,
+      selectedDate: "2027-01-14",
+      filters: { public: true, exec: true, bank: true, rh: true, custom: true },
+      legalTab: "uprc",
+      legalCat: "All",
+      legalQuery: "",
+      hinduMode: "gazetted",
+      hinduYear: 2027,
+      hinduMonth: "01",
+      hinduQuery: "",
+      hinduCat: "all",
+      diaryFilter: "upcoming",
+      diaryQuery: "",
+      customEntries: loadEntries(),
+      diaryCases: loadDiary()
+    };
+
+    function loadEntries() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [];
+    }
+    function saveEntries() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.customEntries)); } catch (e) {}
+    }
+    function loadDiary() {
+      try {
+        const raw = localStorage.getItem(DIARY_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [];
+    }
+    function saveDiary() {
+      try { localStorage.setItem(DIARY_KEY, JSON.stringify(state.diaryCases)); } catch (e) {}
+    }
+    function getDiaryOnDate(iso) {
+      return state.diaryCases.filter(c => c.nextDate === iso);
+    }
+    function esc(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+    function pad2(n) { return n < 10 ? "0" + n : String(n); }
+    function isLeapYear(y) { return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0); }
+    function parseISO(iso) {
+      const p = iso.split("-").map(Number);
+      return new Date(p[0], p[1] - 1, p[2]);
+    }
+    function toISO(d) {
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    }
+    function fmtDate(iso) {
+      const d = parseISO(iso);
+      return `${pad2(d.getDate())} ${MONTHS_EN[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    // --- PERPETUAL SAKA SAMVAT (EXACT FOR 2026-2099) ---
+    function getSakaDate(y, m1, day) {
+      const leap = isLeapYear(y);
+      const c1 = new Date(y, 2, leap ? 21 : 22); // March 21 (leap) or March 22 (common)
+      const cur = new Date(y, m1 - 1, day);
+      let diff = Math.round((cur - c1) / 86400000);
+      let sakaYr = y - 78;
+      if (diff < 0) {
+        const prevLeap = isLeapYear(y - 1);
+        const prevC1 = new Date(y - 1, 2, prevLeap ? 21 : 22);
+        diff = Math.round((cur - prevC1) / 86400000);
+        sakaYr = y - 79;
+        const chDays = prevLeap ? 31 : 30;
+        let rem = diff;
+        for (let i = 0; i < 12; i++) {
+          const dlen = (i === 0) ? chDays : SAKA_MONTHS[i][2];
+          if (rem < dlen) {
+            return {
+              en: `${SAKA_MONTHS[i][0]} ${pad2(rem + 1)}, ${sakaYr}`,
+              hi: `${SAKA_MONTHS[i][1]} ${pad2(rem + 1)}, ${sakaYr}`
+            };
+          }
+          rem -= dlen;
+        }
+      } else {
+        const chDays = leap ? 31 : 30;
+        let rem = diff;
+        for (let i = 0; i < 12; i++) {
+          const dlen = (i === 0) ? chDays : SAKA_MONTHS[i][2];
+          if (rem < dlen) {
+            return {
+              en: `${SAKA_MONTHS[i][0]} ${pad2(rem + 1)}, ${sakaYr}`,
+              hi: `${SAKA_MONTHS[i][1]} ${pad2(rem + 1)}, ${sakaYr}`
+            };
+          }
+          rem -= dlen;
+        }
+      }
+      return { en: `Chaitra 01, ${sakaYr}`, hi: `चैत्र 01, ${sakaYr}` };
+    }
+
+    // --- PERPETUAL VARANASI SUNRISE PANCHANG (2026-2099) ---
+    function julianDay(y, m, d, hourUtc) {
+      let yy = y, mm = m;
+      if (mm <= 2) { yy -= 1; mm += 12; }
+      const A = Math.floor(yy / 100);
+      const B = 2 - A + Math.floor(A / 4);
+      return Math.floor(365.25 * (yy + 4716)) + Math.floor(30.6001 * (mm + 1)) + d + hourUtc / 24.0 + B - 1524.5;
+    }
+    function solarLunarLon(jd) {
+      const T = (jd - 2451545.0) / 36525.0;
+      const rad = Math.PI / 180.0;
+      const L0 = ((280.46646 + 36000.76983 * T + 0.0003032 * T * T) % 360 + 360) % 360;
+      const M = (((357.52911 + 35999.05029 * T - 0.0001537 * T * T) % 360 + 360) % 360) * rad;
+      const Csun = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M)
+                 + (0.019993 - 0.000101 * T) * Math.sin(2 * M)
+                 + 0.000289 * Math.sin(3 * M);
+      const sunLon = ((L0 + Csun) % 360 + 360) % 360;
+
+      const Lp = ((218.3164477 + 481267.88123421 * T - 0.0015786 * T * T) % 360 + 360) % 360;
+      const D = (((297.8501921 + 445267.1114034 * T - 0.0018819 * T * T) % 360 + 360) % 360) * rad;
+      const Mp = (((134.9633964 + 477198.8675055 * T + 0.0087414 * T * T) % 360 + 360) % 360) * rad;
+      const F = (((93.2720950 + 483202.0175233 * T - 0.0036539 * T * T) % 360 + 360) % 360) * rad;
+      const moonCorr = 6.288774 * Math.sin(Mp) + 1.274027 * Math.sin(2*D - Mp) + 0.658314 * Math.sin(2*D)
+                     + 0.213618 * Math.sin(2*Mp) - 0.185116 * Math.sin(M) - 0.114332 * Math.sin(2*F)
+                     + 0.058793 * Math.sin(2*D - 2*Mp) + 0.057066 * Math.sin(2*D - M - Mp)
+                     + 0.053322 * Math.sin(2*D + Mp) + 0.045758 * Math.sin(2*D - M)
+                     - 0.040923 * Math.sin(M - Mp) - 0.034720 * Math.sin(D)
+                     - 0.030383 * Math.sin(M + Mp) + 0.015327 * Math.sin(2*D - 2*F);
+      const moonLon = ((Lp + moonCorr) % 360 + 360) % 360;
+      return { sunLon, moonLon, elong: ((moonLon - sunLon) % 360 + 360) % 360 };
+    }
+
+    const PANCHANG_CACHE = {};
+    function getPanchang(iso) {
+      if (PANCHANG_CACHE[iso]) return PANCHANG_CACHE[iso];
+      // Exact UP Govt Notification 705/2026 verbatim for 2027 gazetted dates
+      if (OFFICIAL_2027_MAP[iso]) {
+        const h0 = OFFICIAL_2027_MAP[iso][0];
+        let sp = "";
+        if (h0.vikram.includes("Shukla 15")) sp = "Purnima";
+        else if (h0.vikram.includes("Krishna 30")) sp = "Amavasya";
+        else if (h0.vikram.includes(" 11,")) sp = "Ekadashi";
+        const res = { s: h0.saka, sh: h0.saka_hi, v: h0.vikram, vh: h0.vikram_hi, o: 1, sp };
+        PANCHANG_CACHE[iso] = res;
+        return res;
+      }
+
+      const p = iso.split("-").map(Number);
+      const y = p[0], m1 = p[1], day = p[2];
+      const saka = getSakaDate(y, m1, day);
+      const jd = julianDay(y, m1, day, 0.5); // ~06:00 IST Varanasi sunrise
+      const sl = solarLunarLon(jd);
+      const tithiIdx = Math.floor(sl.elong / 12.0) + 1; // 1..30
+
+      const isShukla = tithiIdx <= 15;
+      const tNum = isShukla ? tithiIdx : (tithiIdx - 15);
+      const pakshaEn = isShukla ? "Shukla" : "Krishna";
+      const pakshaHi = isShukla ? "शुक्ल" : "कृष्ण";
+      let tNameEn, tNameHi, tDisp, sp = "";
+      if (!isShukla && tNum === 15) {
+        tNameEn = "Amavasya"; tNameHi = "अमावस्या"; tDisp = "30"; sp = "Amavasya";
+      } else {
+        tNameEn = TITHI_EN[tNum - 1]; tNameHi = TITHI_HI[tNum - 1]; tDisp = pad2(tNum);
+        if (isShukla && tNum === 15) sp = "Purnima";
+        else if (tNum === 11) sp = "Ekadashi";
+      }
+
+      // Sidereal Lahiri solar longitude at last Amavasya (approx jd - elong/12.19075)
+      const daysSinceNewMoon = sl.elong / 12.190749;
+      const jdNewMoon = jd - daysSinceNewMoon;
+      const nmSun = solarLunarLon(jdNewMoon).sunLon;
+      const ayanamsha = 23.853 + 0.013969 * (y - 2000);
+      const nirayanaNm = ((nmSun - ayanamsha) % 360 + 360) % 360;
+      // Rashi 11 (Meena 330..360) -> Chaitra (index 0), Rashi 0 (Mesha 0..30) -> Vaishakha (index 1)...
+      const amantaIdx = (Math.floor(nirayanaNm / 30) + 1) % 12;
+      // Purnimanta (Varanasi / North India): Krishna paksha belongs to next lunar month
+      const purnimantaIdx = isShukla ? amantaIdx : (amantaIdx + 1) % 12;
+
+      // Vikram Samvat year changes at Chaitra Shukla Pratipada (approx March/April)
+      let vsYear = y + 56;
+      if (m1 > 4) vsYear = y + 57;
+      else if (m1 >= 3 && (purnimantaIdx === 0 ? isShukla : (purnimantaIdx >= 1 && purnimantaIdx <= 4))) vsYear = y + 57;
+
+      const res = {
+        s: saka.en,
+        sh: saka.hi,
+        v: `${LUNAR_MONTHS_EN[purnimantaIdx]} ${pakshaEn} ${tDisp} (${tNameEn}), ${vsYear}`,
+        vh: `${LUNAR_MONTHS_HI[purnimantaIdx]} ${pakshaHi} ${tDisp} (${tNameHi}), ${vsYear}`,
+        o: 0,
+        sp
+      };
+      PANCHANG_CACHE[iso] = res;
+      return res;
+    }
+
+    function getOfficial(iso) {
+      if (iso.startsWith("2027-")) return OFFICIAL_2027_MAP[iso] || [];
+      const mmdd = iso.slice(5);
+      const matches = FIXED_ANNUAL.filter(x => x[0] === mmdd);
+      if (!matches.length) return [];
+      const pan = getPanchang(iso);
+      return matches.map(x => ({
+        date: iso, eng: x[1], hi: x[2], type: x[3], sub: x[4],
+        saka: pan.s, vikram: pan.v, saka_hi: pan.sh, vikram_hi: pan.vh
+      }));
+    }
+    function getCustom(iso) { return state.customEntries.filter(c => c.date === iso); }
+
+    function shortTithi(iso) {
+      const p = getPanchang(iso);
+      const parts = p.v.split(",")[0].split(" ");
+      if (parts.length >= 3) return `${parts[1][0]}-${parts[2]}`;
+      return "";
+    }
+
+    function toast(msg, tone) {
+      const wrap = document.getElementById("toast-wrap");
+      const el = document.createElement("div");
+      el.className = "toast" + (tone === "err" ? " err" : tone === "ok" ? " ok" : "");
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    function pillHtml(type) {
+      if (type === "public") return '<span class="pill p-pub">Public</span>';
+      if (type === "exec") return '<span class="pill p-exec">Exec.</span>';
+      if (type === "bank") return '<span class="pill p-bank">Bank</span>';
+      if (type === "rh") return '<span class="pill p-rh">Restricted</span>';
+      if (type === "local") return '<span class="pill p-local">DM Local</span>';
+      return '<span class="pill p-note">Note</span>';
+    }
+
+    function updateKPIs() {
+      const yrPrefix = `${state.year}-`;
+      document.getElementById("kpi-local").textContent = `${state.customEntries.filter(e => e.kind === "local" && e.date.startsWith(yrPrefix)).length} / 3`;
+      const totalLegal = LEGAL_DATA.uprc.length + LEGAL_DATA.uprc_rules.length + LEGAL_DATA.cpc.length + LEGAL_DATA.limitation.length;
+      document.getElementById("kpi-legal").textContent = String(totalLegal);
+    }
+
+    function populateYearSelects() {
+      const opts = [];
+      for (let y = MIN_YEAR; y <= MAX_YEAR; y++) {
+        opts.push(`<option value="${y}">${y}${y === 2027 ? " (UP Gazette)" : ""}</option>`);
+      }
+      const htmlOpts = opts.join("");
+      ["month-year-select","year-view-select","hindu-year-select"].forEach(id => {
+        const el = document.getElementById(id);
+        el.innerHTML = htmlOpts;
+      });
+    }
+
+    function renderMonth() {
+      const y = state.year, m = state.month;
+      document.getElementById("month-year-select").value = String(y);
+      document.getElementById("month-title-en").textContent = `${MONTHS_EN[m]} ${y}`;
+      document.getElementById("month-title-hi").textContent = `${MONTHS_HI[m]} ${y}`;
+      document.getElementById("month-events-heading").textContent = `Holidays & Entries in ${MONTHS_EN[m]} ${y}`;
+
+      document.getElementById("month-pills").innerHTML = MONTHS_SHORT.map((s, i) =>
+        `<button type="button" data-jump-month="${i}" class="mpill ${i === m ? "active" : ""}">${s}</button>`
+      ).join("");
+
+      const firstDay = new Date(y, m, 1).getDay();
+      const dim = new Date(y, m + 1, 0).getDate();
+      const prefix = `${y}-${pad2(m + 1)}-`;
+
+      const mOff = [];
+      for (let day = 1; day <= dim; day++) {
+        const iso = `${prefix}${pad2(day)}`;
+        getOfficial(iso).forEach(h => mOff.push(h));
+      }
+      document.getElementById("month-summary-badge").textContent = y === 2027
+        ? `${mOff.filter(h => h.type === "public").length} Public • ${mOff.filter(h => h.type === "exec").length} Exec. • ${mOff.filter(h => h.type === "rh").length} Restricted`
+        : `${mOff.length} Fixed Holiday(s) • Perpetual Hindu Panchang`;
+
+      const cells = [];
+      for (let i = 0; i < firstDay; i++) cells.push('<div class="day-cell empty"></div>');
+      for (let day = 1; day <= dim; day++) {
+        const iso = `${prefix}${pad2(day)}`;
+        const isSun = ((firstDay + day - 1) % 7) === 0;
+        const off = getOfficial(iso).filter(h => state.filters[h.type]);
+        const cust = state.filters.custom ? getCustom(iso) : [];
+
+        let cls = "day-cell";
+        if (off.some(h => h.type === "public")) cls += " pub";
+        else if (off.some(h => h.type === "exec")) cls += " exec";
+        else if (cust.some(c => c.kind === "local")) cls += " local";
+        else if (off.some(h => h.type === "bank")) cls += " bank";
+        else if (isSun) cls += " sun";
+        if (iso === state.selectedDate) cls += " selected";
+
+        const badges = [];
+        off.forEach(h => {
+          const bc = h.type === "public" ? "b-pub" : h.type === "exec" ? "b-exec" : h.type === "bank" ? "b-bank" : "b-rh";
+          badges.push(`<span class="badge ${bc}">${esc(h.eng)}</span>`);
+        });
+        cust.forEach(c => {
+          badges.push(`<span class="badge ${c.kind === "local" ? "b-local" : "b-note"}">${esc(c.text)}</span>`);
+        });
+        if (state.filters.custom) {
+          getDiaryOnDate(iso).forEach(dc => {
+            badges.push(`<span class="badge b-note">⚖ ${esc(dc.caseNo)}</span>`);
+          });
+        }
+        const tLabel = shortTithi(iso);
+        cells.push(`<button type="button" data-select-date="${iso}" class="${cls}"><div class="day-top"><span class="day-num">${day}</span><span class="day-tithi">${esc(tLabel)}</span></div><div>${badges.slice(0,2).join("")}</div></button>`);
+      }
+      document.getElementById("month-grid").innerHTML = cells.join("");
+
+      const items = [
+        ...mOff.filter(h => state.filters[h.type]),
+        ...(state.filters.custom ? state.customEntries.filter(c => c.date.startsWith(prefix)).map(c => ({
+          date: c.date, eng: c.text, hi: c.kind === "local" ? "DM Local Holiday" : "Hearing Note", type: c.kind === "local" ? "local" : "note", vikram: ""
+        })) : []),
+        ...(state.filters.custom ? state.diaryCases.filter(dc => dc.nextDate && dc.nextDate.startsWith(prefix)).map(dc => ({
+          date: dc.nextDate, eng: `⚖ ${dc.caseNo} — ${dc.party}`, hi: `${dc.court || "Court"}${dc.stage ? " • " + dc.stage : ""}`, type: "note", vikram: dc.section || ""
+        })) : [])
+      ].sort((a, b) => a.date.localeCompare(b.date));
+
+      const listEl = document.getElementById("month-events-list");
+      listEl.innerHTML = items.length ? items.map(it => {
+        const d = parseISO(it.date);
+        return `<button type="button" data-select-date="${it.date}" class="row-item">
+          <div><div class="row-title">${esc(it.eng)}</div><div class="row-meta">${esc(it.hi)}${it.vikram ? " • " + esc(it.vikram) : ""}</div></div>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;"><span class="row-meta" style="font-weight:700;">${pad2(d.getDate())} ${MONTHS_SHORT[d.getMonth()]}</span>${pillHtml(it.type)}</div>
+        </button>`;
+      }).join("") : '<p class="m-sub">No matching entries for current filters.</p>';
+    }
+
+    function renderYear() {
+      const y = state.year;
+      document.getElementById("year-view-select").value = String(y);
+      document.getElementById("year-view-title").textContent = `Full Year ${y} At-a-Glance`;
+      const cards = [];
+      for (let m = 0; m < 12; m++) {
+        const firstDay = new Date(y, m, 1).getDay();
+        const dim = new Date(y, m + 1, 0).getDate();
+        let html = "";
+        for (let i = 0; i < firstDay; i++) html += "<div></div>";
+        for (let day = 1; day <= dim; day++) {
+          const iso = `${y}-${pad2(m + 1)}-${pad2(day)}`;
+          const isSun = ((firstDay + day - 1) % 7) === 0;
+          const off = getOfficial(iso).filter(h => state.filters[h.type]);
+          const cust = state.filters.custom ? getCustom(iso) : [];
+          let cls = "ym-d";
+          if (off.some(h => h.type === "public")) cls += " pub";
+          else if (off.some(h => h.type === "exec")) cls += " exec";
+          else if (cust.some(c => c.kind === "local")) cls += " local";
+          else if (off.some(h => h.type === "bank")) cls += " bank";
+          else if (off.some(h => h.type === "rh")) cls += " rh";
+          else if (isSun) cls += " sun";
+          if (iso === state.selectedDate) cls += " selected";
+          html += `<button type="button" data-select-date="${iso}" class="${cls}">${day}</button>`;
+        }
+        cards.push(`<div class="ym-card">
+          <button type="button" data-open-month="${m}" class="ym-head"><span>${MONTHS_EN[m]}</span><span>${MONTHS_HI[m]}</span></button>
+          <div class="ym-days">${html}</div>
+        </div>`);
+      }
+      document.getElementById("year-grid").innerHTML = cards.join("");
+    }
+
+    function renderHindu() {
+      const q = state.hinduQuery.trim().toLowerCase();
+      const isGaz = state.hinduMode === "gazetted";
+      document.getElementById("hindu-cat").classList.toggle("hidden", !isGaz);
+      document.getElementById("hindu-year-select").classList.toggle("hidden", isGaz);
+      document.getElementById("hindu-month-filter").classList.toggle("hidden", isGaz);
+      document.getElementById("hindu-year-select").value = String(state.hinduYear);
+
+      if (isGaz) {
+        let list = HOLIDAYS_2027.slice();
+        if (state.hinduCat !== "all") list = list.filter(h => h.type === state.hinduCat);
+        if (q) list = list.filter(h =>
+          h.eng.toLowerCase().includes(q) || h.hi.toLowerCase().includes(q) ||
+          h.saka.toLowerCase().includes(q) || h.vikram.toLowerCase().includes(q) ||
+          h.saka_hi.toLowerCase().includes(q) || h.vikram_hi.toLowerCase().includes(q) ||
+          h.date.includes(q)
+        );
+        document.getElementById("hindu-count").textContent = `Showing ${list.length} gazetted 2027 entries`;
+        document.getElementById("hindu-list").innerHTML = list.length ? list.map(h => `
+          <button type="button" data-select-date="${h.date}" class="row-item">
+            <div>
+              <div class="row-title">${esc(h.eng)} <span class="row-meta" style="font-weight:500;">(${esc(h.hi)})</span></div>
+              <div class="row-meta">
+                <span class="pill p-hindu">Saka: ${esc(h.saka)}</span>
+                <span class="pill p-hindu">Vikram: ${esc(h.vikram)}</span>
+              </div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <div style="font-size:12px;font-weight:700;color:var(--navy);">${fmtDate(h.date)}</div>
+              ${pillHtml(h.type)}
+            </div>
+          </button>`).join("") : '<p class="m-sub">No matching Hindu calendar entries.</p>';
+      } else {
+        const y = state.hinduYear;
+        const mFilter = state.hinduMonth;
+        const days = [];
+        const mStart = (mFilter === "all") ? 0 : Number(mFilter) - 1;
+        const mEnd = (mFilter === "all") ? 11 : mStart;
+        for (let m = mStart; m <= mEnd; m++) {
+          const dim = new Date(y, m + 1, 0).getDate();
+          for (let d = 1; d <= dim; d++) {
+            const iso = `${y}-${pad2(m + 1)}-${pad2(d)}`;
+            const p = getPanchang(iso);
+            if (state.hinduMode === "vrat" && !["Ekadashi","Purnima","Amavasya"].includes(p.sp)) continue;
+            if (q) {
+              const offTxt = getOfficial(iso).map(h => h.eng + " " + h.hi).join(" ");
+              if (!(iso + " " + p.s + " " + p.sh + " " + p.v + " " + p.vh + " " + p.sp + " " + offTxt).toLowerCase().includes(q)) continue;
+            }
+            days.push({ iso, p });
+          }
+        }
+        document.getElementById("hindu-count").textContent = `Showing ${days.length} day(s) in ${y}`;
+        document.getElementById("hindu-list").innerHTML = days.length ? days.map(({ iso, p }) => {
+          const d = parseISO(iso);
+          const off = getOfficial(iso);
+          const fest = off.length ? ` • ${off.map(h => h.eng).join(" / ")}` : "";
+          return `<button type="button" data-select-date="${iso}" class="row-item">
+            <div>
+              <div class="row-title">${fmtDate(iso)} <span class="row-meta">(${WEEKDAYS[d.getDay()]})</span>${fest ? `<span style="color:var(--crimson);font-size:12px;">${esc(fest)}</span>` : ""}</div>
+              <div class="row-meta">
+                <span class="pill p-hindu">Vikram: ${esc(p.v)}</span>
+                <span class="pill p-bank">Saka: ${esc(p.s)}</span>
+                ${p.sp ? `<span class="pill p-sp">${esc(p.sp)}</span>` : ""}
+              </div>
+              <div class="row-meta" style="margin-top:2px;">${esc(p.vh)} &bull; ${esc(p.sh)}</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              ${p.o ? '<span class="pill p-local">Gazette</span>' : '<span class="pill p-rh">Sunrise</span>'}
+            </div>
+          </button>`;
+        }).join("") : '<p class="m-sub">No matching days found.</p>';
+      }
+    }
+
+    function renderLegal() {
+      const allInTab = LEGAL_DATA[state.legalTab] || [];
+      const cats = ["All", ...Array.from(new Set(allInTab.map(it => it.cat)))];
+      if (!cats.includes(state.legalCat)) state.legalCat = "All";
+
+      document.getElementById("legal-cats").innerHTML = cats.map(c =>
+        `<button type="button" data-legal-cat="${esc(c)}" class="cat-btn ${state.legalCat === c ? "active" : ""}">${esc(c)}</button>`
+      ).join("");
+
+      const q = state.legalQuery.trim().toLowerCase();
+      let list = allInTab;
+      if (state.legalCat !== "All") list = list.filter(it => it.cat === state.legalCat);
+      if (q) list = list.filter(it =>
+        it.ref.toLowerCase().includes(q) || it.title.toLowerCase().includes(q) ||
+        it.cat.toLowerCase().includes(q) || it.desc.toLowerCase().includes(q)
+      );
+      document.getElementById("legal-count").textContent = `Showing ${list.length} of ${allInTab.length} modules`;
+      document.getElementById("legal-list").innerHTML = list.length ? list.map(it => `
+        <div class="legal-card">
+          <div class="legal-card-top">
+            <div><span class="legal-ref">${esc(it.ref)}</span> &mdash; <span class="legal-title">${esc(it.title)}</span></div>
+            <span class="pill p-rh">${esc(it.cat)}</span>
+          </div>
+          <p class="legal-desc">${esc(it.desc)}</p>
+        </div>`).join("") : '<p class="m-sub">No matching sections or rules found.</p>';
+    }
+
+    function isClosedDay(iso, exclExec, exclLocal) {
+      const d = parseISO(iso);
+      if (d.getDay() === 0) return "Sunday";
+      const off = getOfficial(iso);
+      const pub = off.find(h => h.type === "public");
+      if (pub) return pub.eng;
+      if (exclExec) {
+        const ex = off.find(h => h.type === "exec");
+        if (ex) return ex.eng + " (Exec.)";
+      }
+      if (exclLocal) {
+        const loc = getCustom(iso).find(c => c.kind === "local");
+        if (loc) return loc.text + " (DM Local)";
+      }
+      return null;
+    }
+
+    function renderCalc() {
+      const exclExec = document.getElementById("calc-excl-exec").checked;
+      const exclLocal = document.getElementById("calc-excl-local").checked;
+
+      const ordStr = document.getElementById("lim-order-date").value;
+      const daysToAdd = Number(document.getElementById("lim-type").value);
+      const copyDays = Math.max(0, Number(document.getElementById("lim-copy-days").value) || 0);
+      const limBox = document.getElementById("lim-result");
+      if (ordStr) {
+        const dt = parseISO(ordStr);
+        dt.setDate(dt.getDate() + daysToAdd + copyDays);
+        const rawISO = toISO(dt);
+        let adj = new Date(dt);
+        const skipped = [];
+        let guard = 0;
+        while (adj.getFullYear() <= MAX_YEAR && guard < 14) {
+          const reason = isClosedDay(toISO(adj), exclExec, exclLocal);
+          if (!reason) break;
+          skipped.push(`${fmtDate(toISO(adj))} (${reason})`);
+          adj.setDate(adj.getDate() + 1);
+          guard++;
+        }
+        const adjISO = toISO(adj);
+        const copyNote = copyDays > 0 ? ` (+ ${copyDays} days excluded under Sec. 12 for certified copy)` : "";
+        limBox.innerHTML = `<div style="font-size:13.5px;font-weight:800;color:var(--navy);">Last Date to File: ${fmtDate(adjISO)} (${WEEKDAYS[adj.getDay()]})</div>` +
+          (skipped.length
+            ? `<div class="m-sub" style="margin-top:3px;color:var(--crimson);">Raw expiry ${fmtDate(rawISO)}${copyNote} fell on a closed day. Under <strong>Sec. 4, Limitation Act, 1963</strong>, extended past: ${esc(skipped.join(", "))}.</div>`
+            : `<div class="m-sub" style="margin-top:3px;">Court is scheduled open on the ${daysToAdd}-day expiry date${copyNote}.</div>`);
+      }
+
+      const sStr = document.getElementById("calc-start").value;
+      const eStr = document.getElementById("calc-end").value;
+      const resEl = document.getElementById("calc-results");
+      const detEl = document.getElementById("calc-detail");
+      if (!sStr || !eStr || sStr > eStr) {
+        resEl.innerHTML = '<div style="grid-column:1/-1;color:var(--crimson);font-size:12px;font-weight:700;">Select a valid date range (2026–2099).</div>';
+        detEl.innerHTML = "";
+        return;
+      }
+      const s = parseISO(sStr), e = parseISO(eStr);
+      const spanDays = Math.round((e - s) / 86400000) + 1;
+      if (spanDays > 3660) {
+        resEl.innerHTML = '<div style="grid-column:1/-1;color:var(--crimson);font-size:12px;font-weight:700;">Please select a range of up to 10 years at a time.</div>';
+        detEl.innerHTML = "";
+        return;
+      }
+      let total = 0, suns = 0, holWk = 0;
+      const holList = [];
+      for (let c = new Date(s); c <= e; c.setDate(c.getDate() + 1)) {
+        total++;
+        const iso = toISO(c);
+        const isSun = c.getDay() === 0;
+        if (isSun) suns++;
+        const reason = isClosedDay(iso, exclExec, exclLocal);
+        if (reason && reason !== "Sunday") {
+          if (holList.length < 60) holList.push(`${pad2(c.getDate())} ${MONTHS_SHORT[c.getMonth()]} ${c.getFullYear()} — ${reason}`);
+          if (!isSun) holWk++;
+        }
+      }
+      resEl.innerHTML = `
+        <div class="stat-box"><div class="stat-lbl">Total Days</div><div class="stat-val">${total}</div></div>
+        <div class="stat-box"><div class="stat-lbl">Sundays</div><div class="stat-val" style="color:var(--crimson);">${suns}</div></div>
+        <div class="stat-box"><div class="stat-lbl">Weekday Holidays</div><div class="stat-val" style="color:var(--amber);">${holWk}</div></div>
+        <div class="stat-box navy"><div class="stat-lbl">Est. Working Days</div><div class="stat-val">${total - suns - holWk}</div></div>`;
+      detEl.innerHTML = holList.length ? `<strong>Holidays in range (${holList.length}${holList.length===60?"+":""}):</strong> ${esc(holList.join(" • "))}` : "No notified holidays in this range.";
+    }
+
+    function renderInspector() {
+      const iso = state.selectedDate;
+      const d = parseISO(iso);
+      const isSun = d.getDay() === 0;
+      const off = getOfficial(iso);
+      const cust = getCustom(iso);
+      const pan = getPanchang(iso);
+
+      document.getElementById("insp-weekday").textContent = WEEKDAYS[d.getDay()];
+      document.getElementById("insp-date").textContent = fmtDate(iso);
+
+      const pill = document.getElementById("insp-pill");
+      if (off.some(h => h.type === "public")) { pill.className = "pill p-pub"; pill.textContent = "Public Holiday"; }
+      else if (off.some(h => h.type === "exec")) { pill.className = "pill p-exec"; pill.textContent = "Executive Order"; }
+      else if (cust.some(c => c.kind === "local")) { pill.className = "pill p-local"; pill.textContent = "DM Local Holiday"; }
+      else if (isSun) { pill.className = "pill p-pub"; pill.textContent = "Sunday (Off)"; }
+      else if (off.some(h => h.type === "bank")) { pill.className = "pill p-bank"; pill.textContent = "Bank Closing"; }
+      else if (off.some(h => h.type === "rh")) { pill.className = "pill p-rh"; pill.textContent = "Restricted"; }
+      else { pill.className = "pill p-local"; pill.textContent = "Working Day"; }
+
+      document.getElementById("insp-panchang").innerHTML = pan ? `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+          <strong style="font-size:11px;text-transform:uppercase;color:var(--saffron);">Hindu Panchang (Varanasi)</strong>
+          ${pan.sp ? `<span class="pill p-sp">${esc(pan.sp)}</span>` : `<span style="font-size:10px;color:var(--muted);">${pan.o ? "UP Gazette" : "Sunrise"}</span>`}
+        </div>
+        <div style="font-size:12px;font-weight:700;color:var(--text);">Vikram: ${esc(pan.v)}</div>
+        <div style="font-size:11.5px;color:var(--muted);">${esc(pan.vh)}</div>
+        <div style="font-size:11.5px;font-weight:600;color:var(--navy);margin-top:3px;">Saka: ${esc(pan.s)} (${esc(pan.sh)})</div>
+      ` : "";
+
+      document.getElementById("insp-official").innerHTML = off.length ? off.map(h => `
+        <div class="entry-box">
+          <div style="display:flex;justify-content:space-between;gap:6px;align-items:start;">
+            <strong style="font-size:13px;">${esc(h.eng)}</strong>${pillHtml(h.type)}
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin:2px 0;">${esc(h.hi)}</div>
+          <div style="font-size:10.5px;color:var(--muted);">${esc(h.sub)}</div>
+        </div>`).join("") : `<p class="m-sub">${isSun ? "Weekly Sunday off." : "No notified holiday preloaded on this date."}</p>`;
+
+      const dCases = getDiaryOnDate(iso);
+      const diaryHtml = dCases.map(dc => `
+        <div class="entry-box" style="background:#eef2ff;border-color:#c7d2fe;">
+          <div style="display:flex;justify-content:space-between;align-items:start;gap:6px;">
+            <strong style="font-size:12px;color:var(--navy);">⚖ ${esc(dc.caseNo)}</strong>
+            <span class="pill p-note">Case Diary</span>
+          </div>
+          <div style="font-size:11.5px;font-weight:700;margin-top:2px;">${esc(dc.party)}</div>
+          <div style="font-size:10.5px;color:var(--muted);">${esc(dc.court || "")}${dc.stage ? " • " + esc(dc.stage) : ""}</div>
+        </div>`).join("");
+      document.getElementById("insp-custom").innerHTML = diaryHtml + (cust.length ? cust.map(c => `
+        <div class="entry-box" style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:${c.kind === "local" ? "var(--local-soft)" : "#eef2ff"};">
+          <div>
+            <div style="font-size:12px;font-weight:700;">${esc(c.text)}</div>
+            <div style="font-size:10px;color:var(--muted);">${c.kind === "local" ? "DM Varanasi Local Holiday" : "Hearing / Case Note"}</div>
+          </div>
+          <button type="button" data-delete-id="${c.id}" class="icon-btn" style="padding:3px 7px;font-size:11px;color:var(--crimson);">Del</button>
+        </div>`).join("") : (dCases.length ? "" : '<p class="m-sub">No personal note, case hearing, or DM local holiday added.</p>'));
+    }
+
+    function exportICS() {
+      const y = state.year;
+      const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Commissioners Court Varanasi//EN",`X-WR-CALNAME:Commissioner's Court Varanasi ${y}`];
+      const baseItems = (y === 2027)
+        ? HOLIDAYS_2027.filter(h => h.type === "public" || h.type === "exec")
+        : FIXED_ANNUAL.filter(x => x[3] === "public").map(x => ({ date: `${y}-${x[0]}`, eng: x[1], sub: x[4] }));
+      const items = [
+        ...baseItems,
+        ...state.customEntries.filter(c => c.date.startsWith(`${y}-`)).map(c => ({ date: c.date, eng: (c.kind === "local" ? "[DM Local] " : "[Note] ") + c.text, sub: c.kind }))
+      ];
+      items.forEach((it, idx) => {
+        const s = it.date.replace(/-/g, "");
+        const d = parseISO(it.date); d.setDate(d.getDate() + 1);
+        const e = `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}`;
+        lines.push("BEGIN:VEVENT", `UID:ccv-${y}-${idx}-${s}@varanasi.local`, `DTSTART;VALUE=DATE:${s}`, `DTEND;VALUE=DATE:${e}`, `SUMMARY:${it.eng.replace(/[,;]/g," ")}`, `DESCRIPTION:${(it.vikram || it.sub || "").replace(/[,;]/g," ")}`, "END:VEVENT");
+      });
+      lines.push("END:VCALENDAR");
+      const icsContent = lines.join("\r\n");
+      const icsName = `Rajaswa_Mitra_Calendar_${y}.ics`;
+      if (window.AndroidBridge && typeof window.AndroidBridge.exportTextFile === "function") {
+        window.AndroidBridge.exportTextFile(icsName, "text/calendar", icsContent);
+        toast(`Ready to save/share ${y} .ics calendar`, "ok");
+        return;
+      }
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = icsName;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+      toast(`Exported ${y} .ics calendar file`, "ok");
+    }
+
+
+    function todayISO() {
+      const n = new Date();
+      return `${n.getFullYear()}-${pad2(n.getMonth() + 1)}-${pad2(n.getDate())}`;
+    }
+
+    function renderDiary() {
+      const q = state.diaryQuery.trim().toLowerCase();
+      const today = todayISO();
+      let list = state.diaryCases.slice().sort((a, b) => (a.nextDate || "9999-12-31").localeCompare(b.nextDate || "9999-12-31"));
+      if (state.diaryFilter === "today") list = list.filter(c => c.nextDate === today);
+      else if (state.diaryFilter === "upcoming") list = list.filter(c => !c.nextDate || c.nextDate >= today);
+      if (q) {
+        list = list.filter(c =>
+          (c.caseNo + " " + c.party + " " + (c.court || "") + " " + (c.section || "") + " " + (c.stage || "") + " " + (c.notes || "") + " " + (c.nextDate || "")).toLowerCase().includes(q)
+        );
+      }
+      document.getElementById("diary-count").textContent = `Showing ${list.length} of ${state.diaryCases.length} case(s)`;
+      document.getElementById("diary-list").innerHTML = list.length ? list.map(c => {
+        let badgeCls = "p-note", badgeTxt = c.nextDate ? fmtDate(c.nextDate) : "No Date", cardCls = "diary-card";
+        if (c.nextDate === today) { badgeCls = "p-pub"; badgeTxt = "TODAY • " + fmtDate(c.nextDate); cardCls += " today"; }
+        else if (c.nextDate && c.nextDate < today) { badgeCls = "p-exec"; badgeTxt = "Past • " + fmtDate(c.nextDate); cardCls += " overdue"; }
+        const prev = (c.prevDates && c.prevDates.length) ? `<div class="diary-meta">Previous dates: ${esc(c.prevDates.slice(-3).map(fmtDate).join(", "))}</div>` : "";
+        return `<div class="${cardCls}">
+          <div class="diary-top">
+            <div>
+              <div class="diary-title">${esc(c.caseNo)} &mdash; ${esc(c.party)}</div>
+              <div class="diary-meta">${esc(c.court || "Court")}${c.section ? " &bull; " + esc(c.section) : ""}${c.stage ? " &bull; Stage: " + esc(c.stage) : ""}</div>
+              ${c.notes ? `<div class="diary-meta">Note: ${esc(c.notes)}</div>` : ""}
+              ${prev}
+            </div>
+            <span class="pill ${badgeCls}" style="flex-shrink:0;">${esc(badgeTxt)}</span>
+          </div>
+          <div class="diary-actions">
+            <button type="button" class="btn-sync" data-vaad-sync="${esc(c.id)}">&#8635; Sync Date from Vaad UP</button>
+            <button type="button" class="icon-btn" style="font-size:11px;padding:4px 8px;" data-diary-edit="${esc(c.id)}">Edit</button>
+            ${c.nextDate ? `<button type="button" class="icon-btn" style="font-size:11px;padding:4px 8px;" data-select-date="${esc(c.nextDate)}">View on Calendar</button>` : ""}
+            <button type="button" class="icon-btn" style="font-size:11px;padding:4px 8px;color:var(--crimson);" data-diary-del="${esc(c.id)}">Delete</button>
+          </div>
+        </div>`;
+      }).join("") : '<p class="m-sub">No cases in this view yet. Tap <strong>+ Add New Case</strong> above to start your advocate case diary.</p>';
+    }
+
+    function openDiaryForm(existing) {
+      const form = document.getElementById("diary-form");
+      form.classList.remove("hidden");
+      document.getElementById("df-heading").textContent = existing ? "Edit Case Details" : "Add Case to Diary";
+      document.getElementById("df-id").value = existing ? existing.id : "";
+      document.getElementById("df-caseno").value = existing ? existing.caseNo : "";
+      document.getElementById("df-party").value = existing ? existing.party : "";
+      document.getElementById("df-court").value = existing ? (existing.court || "") : "Commissioner's Court, Varanasi";
+      document.getElementById("df-section").value = existing ? (existing.section || "") : "";
+      document.getElementById("df-nextdate").value = existing ? (existing.nextDate || state.selectedDate) : state.selectedDate;
+      document.getElementById("df-stage").value = existing ? (existing.stage || "") : "";
+      document.getElementById("df-notes").value = existing ? (existing.notes || "") : "";
+      form.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function syncCaseFromVaad(caseId) {
+      const c = state.diaryCases.find(x => x.id === caseId);
+      if (!c) return;
+      if (window.AndroidBridge && typeof window.AndroidBridge.openVaadForCase === "function") {
+        window.AndroidBridge.openVaadForCase(c.id, c.caseNo || "", c.party || "");
+      } else {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(c.party || c.caseNo || "").catch(() => {});
+        }
+        window.open("https://vaad.up.gov.in/Search_Party_Wise.aspx", "_blank", "noopener,noreferrer");
+        openDiaryForm(c);
+        toast("Opened Vaad UP in new tab. Update Next Date below & Save.", "ok");
+      }
+    }
+
+    // Called automatically by Android MainActivity when user taps "Capture Date to Diary" on Vaad UP
+    window.applyVaadSync = function(caseId, newIsoDate, stageText) {
+      const c = state.diaryCases.find(x => x.id === caseId);
+      if (!c) return;
+      if (newIsoDate && /^\d{4}-\d{2}-\d{2}$/.test(newIsoDate)) {
+        if (c.nextDate && c.nextDate !== newIsoDate) {
+          c.prevDates = c.prevDates || [];
+          if (!c.prevDates.includes(c.nextDate)) c.prevDates.push(c.nextDate);
+        }
+        c.nextDate = newIsoDate;
+        state.selectedDate = newIsoDate;
+        const d = parseISO(newIsoDate);
+        state.year = d.getFullYear();
+        state.month = d.getMonth();
+      }
+      if (stageText && stageText.trim()) {
+        c.stage = stageText.trim().slice(0, 80);
+      }
+      saveDiary();
+      setView("diary", true);
+      toast(`Synced ${c.caseNo} → ${newIsoDate ? fmtDate(newIsoDate) : "Updated"}`, "ok");
+    };
+
+    function exportDiaryCSV() {
+      if (!state.diaryCases.length) { toast("No cases to export yet.", "err"); return; }
+      const rows = [["Case No","Party Name","Court","Act/Section","Next Hearing Date","Stage","Notes"]];
+      state.diaryCases.forEach(c => rows.push([c.caseNo, c.party, c.court || "", c.section || "", c.nextDate || "", c.stage || "", c.notes || ""]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+      const csvName = "Rajaswa_Mitra_Case_Diary.csv";
+      if (window.AndroidBridge && typeof window.AndroidBridge.exportTextFile === "function") {
+        window.AndroidBridge.exportTextFile(csvName, "text/csv", csv);
+        toast("Ready to save/share Case Diary CSV", "ok");
+        return;
+      }
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = csvName;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+      toast("Exported Case Diary CSV", "ok");
+    }
+
+
+    const APP_VERSION_DEFAULT = "8.1.0";
+    const APP_BUILD_DEFAULT = 12;
+    const REPO_KEY = "ccv_update_repo_v1";
+    // Tip for developer: you can replace the empty string below with your "username/repo-name" before building so all users have it pre-filled!
+    const DEFAULT_GITHUB_REPO = "Rahulspiky/-up-revenue-court-calendar-law-2027";
+
+    function getConfiguredRepo() {
+      try {
+        const saved = localStorage.getItem(REPO_KEY);
+        if (saved && saved.trim()) return saved.trim();
+      } catch (e) {}
+      return DEFAULT_GITHUB_REPO;
+    }
+
+    function getInstalledVersion() {
+      if (window.AndroidBridge && typeof window.AndroidBridge.getAppVersion === "function") {
+        try {
+          const info = JSON.parse(window.AndroidBridge.getAppVersion());
+          if (info && info.versionName) return info;
+        } catch (e) {}
+      }
+      return { versionName: APP_VERSION_DEFAULT, versionCode: APP_BUILD_DEFAULT };
+    }
+
+    function compareSemver(a, b) {
+      const pa = String(a).replace(/^v/i, "").split(".").map(n => parseInt(n, 10) || 0);
+      const pb = String(b).replace(/^v/i, "").split(".").map(n => parseInt(n, 10) || 0);
+      for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+        const x = pa[i] || 0, y = pb[i] || 0;
+        if (x > y) return 1;
+        if (x < y) return -1;
+      }
+      return 0;
+    }
+
+    function renderUpdateTab() {
+      const v = getInstalledVersion();
+      document.getElementById("upd-current-ver").textContent = `v${v.versionName} (Build ${v.versionCode})`;
+      const inp = document.getElementById("upd-repo-input");
+      if (inp && !inp.value) inp.value = getConfiguredRepo();
+    }
+
+    async function checkForAppUpdate() {
+      const repo = (document.getElementById("upd-repo-input").value || getConfiguredRepo()).trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/+$/, "").replace(/\.git$/i, "");
+      const box = document.getElementById("upd-status-box");
+      box.classList.remove("hidden");
+      if (!repo || !repo.includes("/")) {
+        box.style.borderLeft = "4px solid var(--amber)";
+        box.innerHTML = `<div style="font-size:12.5px;font-weight:700;color:var(--amber);">Set GitHub Repository First</div>
+          <div class="m-sub" style="margin-top:3px;">Enter your GitHub <code>username/repo-name</code> below and tap <strong>Save Source</strong>, then tap <strong>Check for Updates</strong>.</div>`;
+        return;
+      }
+      try { localStorage.setItem(REPO_KEY, repo); } catch (e) {}
+      box.style.borderLeft = "4px solid var(--navy)";
+      box.innerHTML = `<div style="font-size:12.5px;font-weight:700;color:var(--navy);">Checking GitHub Releases for ${esc(repo)}...</div>`;
+
+      try {
+        const resp = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: { "Accept": "application/vnd.github+json" } });
+        if (!resp.ok) {
+          throw new Error(resp.status === 404 ? "No published release found yet on this repository." : `GitHub returned HTTP ${resp.status}`);
+        }
+        const rel = await resp.json();
+        const latestTag = (rel.tag_name || "").replace(/^v/i, "");
+        const cur = getInstalledVersion();
+        const apkAsset = (rel.assets || []).find(a => a.name && a.name.toLowerCase().endsWith(".apk"));
+        const dlUrl = apkAsset ? apkAsset.browser_download_url : (rel.html_url || `https://github.com/${repo}/releases/latest`);
+        const isNewer = latestTag && compareSemver(latestTag, cur.versionName) > 0;
+
+        if (isNewer) {
+          box.style.borderLeft = "4px solid var(--local)";
+          box.innerHTML = `
+            <div style="font-size:13.5px;font-weight:800;color:var(--local);">Update Available: v${esc(latestTag)}</div>
+            <div class="m-sub" style="margin:4px 0 8px;">${esc(rel.name || "New Release")}${rel.body ? " — " + esc(rel.body.slice(0, 220)) : ""}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" id="btn-install-apk" class="btn-sync" data-apk-url="${esc(dlUrl)}">&#11015; Download &amp; Install Update (.apk)</button>
+              <a href="${esc(rel.html_url || dlUrl)}" target="_blank" rel="noopener noreferrer" class="icon-btn" style="text-decoration:none;font-size:11.5px;">View Release Notes</a>
+            </div>`;
+        } else {
+          box.style.borderLeft = "4px solid var(--local)";
+          box.innerHTML = `
+            <div style="font-size:13px;font-weight:800;color:var(--local);">&#10003; You are on the latest version (v${esc(cur.versionName)})</div>
+            <div class="m-sub" style="margin-top:3px;">Latest published release on GitHub: v${esc(latestTag || cur.versionName)}.</div>
+            ${apkAsset ? `<div style="margin-top:8px;"><button type="button" id="btn-install-apk" class="icon-btn" style="font-size:11.5px;" data-apk-url="${esc(dlUrl)}">Re-download APK</button></div>` : ""}`;
+        }
+      } catch (err) {
+        box.style.borderLeft = "4px solid var(--crimson)";
+        box.innerHTML = `<div style="font-size:12.5px;font-weight:700;color:var(--crimson);">Could not check for updates</div>
+          <div class="m-sub" style="margin-top:3px;">${esc(err.message || "Check your internet connection and repository name.")}</div>`;
+      }
+    }
+
+    function triggerApkInstall(url) {
+      if (window.AndroidBridge && typeof window.AndroidBridge.downloadAndInstallApk === "function") {
+        window.AndroidBridge.downloadAndInstallApk(url);
+        toast("Downloading update APK... Installer will open automatically.", "ok");
+      } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+        toast("Opening APK download link...", "ok");
+      }
+    }
+
+    function setView(v, fromPop) {
+      state.view = v;
+      ["month","year","diary","hindu","legal","calc","portals","update"].forEach(k => {
+        document.getElementById(`view-${k}`).classList.toggle("hidden", k !== v);
+        document.getElementById(`tab-${k}`).classList.toggle("active", k === v);
+      });
+      document.querySelectorAll("[data-m3-tab]").forEach(btn => {
+        const t = btn.dataset.m3Tab;
+        const match = (t === v) || (t === "month" && (v === "year" || v === "hindu"));
+        btn.classList.toggle("active", match);
+      });
+      if (!fromPop && window.history && window.history.pushState) {
+        try { window.history.pushState({ view: v }, "", "#" + v); } catch (e) {}
+      }
+      renderAll();
+      window.scrollTo(0, 0);
+    }
+
+    window.addEventListener("popstate", (e) => {
+      const v = (e.state && e.state.view) || (location.hash ? location.hash.slice(1) : "month");
+      if (["month","year","diary","hindu","legal","calc","portals","update"].includes(v)) {
+        setView(v, true);
+      }
+    });
+
+    function renderAll() {
+      updateKPIs();
+      if (state.view === "month") renderMonth();
+      else if (state.view === "year") renderYear();
+      else if (state.view === "diary") renderDiary();
+      else if (state.view === "hindu") renderHindu();
+      else if (state.view === "legal") renderLegal();
+      else if (state.view === "calc") renderCalc();
+      else if (state.view === "update") renderUpdateTab();
+      renderInspector();
+    }
+
+    const THEME_KEY = "rajaswa_mitra_theme_v8";
+    function applyTheme(theme) {
+      const isDark = theme === "dark";
+      document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+      const btn = document.getElementById("btn-theme-toggle");
+      if (btn) btn.innerHTML = isDark ? "&#9728; Light" : "&#9790; Dark";
+      if (window.AndroidBridge && typeof window.AndroidBridge.setThemeMode === "function") {
+        try { window.AndroidBridge.setThemeMode(isDark); } catch (e) {}
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      const iosBanner = document.getElementById('ios-install-banner');
+      if (isIOS && !isStandalone && iosBanner && !localStorage.getItem('rm_ios_banner_dismissed')) {
+        iosBanner.style.display = 'flex';
+      }
+      const iosDismiss = document.getElementById('btn-ios-dismiss');
+      if (iosDismiss && iosBanner) {
+        iosDismiss.addEventListener('click', () => {
+          iosBanner.style.display = 'none';
+          try { localStorage.setItem('rm_ios_banner_dismissed', '1'); } catch (e) {}
+        });
+      }
+
+      try { applyTheme(localStorage.getItem(THEME_KEY) || "light"); } catch (e) {}
+      const themeBtn = document.getElementById("btn-theme-toggle");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+          applyTheme(next);
+        });
+      }
+      document.querySelectorAll("[data-m3-tab]").forEach(btn => {
+        btn.addEventListener("click", () => setView(btn.dataset.m3Tab));
+      });
+      const fab = document.getElementById("btn-fab-case");
+      if (fab) {
+        fab.addEventListener("click", () => {
+          setView("diary");
+          openDiaryForm(null);
+        });
+      }
+      populateYearSelects();
+      document.getElementById("btn-check-update").addEventListener("click", checkForAppUpdate);
+      document.getElementById("btn-save-repo").addEventListener("click", () => {
+        const val = document.getElementById("upd-repo-input").value.trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/+$/, "").replace(/\.git$/i, "");
+        try { localStorage.setItem(REPO_KEY, val); } catch (e) {}
+        toast("Update source saved", "ok");
+      });
+
+      document.getElementById("btn-diary-toggle-form").addEventListener("click", () => openDiaryForm(null));
+      document.getElementById("btn-diary-cancel").addEventListener("click", () => document.getElementById("diary-form").classList.add("hidden"));
+      document.getElementById("btn-diary-export").addEventListener("click", exportDiaryCSV);
+      document.getElementById("diary-search").addEventListener("input", e => { state.diaryQuery = e.target.value; renderDiary(); });
+      document.querySelectorAll("[data-diary-filter]").forEach(b => b.addEventListener("click", () => {
+        state.diaryFilter = b.dataset.diaryFilter;
+        document.querySelectorAll("[data-diary-filter]").forEach(x => x.classList.toggle("active", x === b));
+        renderDiary();
+      }));
+      document.getElementById("diary-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const id = document.getElementById("df-id").value;
+        const nextDate = document.getElementById("df-nextdate").value;
+        const payload = {
+          caseNo: document.getElementById("df-caseno").value.trim(),
+          party: document.getElementById("df-party").value.trim(),
+          court: document.getElementById("df-court").value.trim(),
+          section: document.getElementById("df-section").value.trim(),
+          nextDate,
+          stage: document.getElementById("df-stage").value.trim(),
+          notes: document.getElementById("df-notes").value.trim()
+        };
+        if (!payload.caseNo || !payload.party) return;
+        if (id) {
+          const ex = state.diaryCases.find(c => c.id === id);
+          if (ex) {
+            if (ex.nextDate && nextDate && ex.nextDate !== nextDate) {
+              ex.prevDates = ex.prevDates || [];
+              if (!ex.prevDates.includes(ex.nextDate)) ex.prevDates.push(ex.nextDate);
+            }
+            Object.assign(ex, payload);
+          }
+        } else {
+          state.diaryCases.push({ id: "c_" + Date.now(), ...payload, prevDates: [] });
+        }
+        saveDiary();
+        document.getElementById("diary-form").classList.add("hidden");
+        renderAll();
+        toast(id ? "Case updated" : "Case added to diary", "ok");
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+      document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+        const k = b.dataset.filter; state.filters[k] = !state.filters[k];
+        b.classList.toggle("off", !state.filters[k]); renderAll();
+      }));
+      document.querySelectorAll("[data-legal-tab]").forEach(b => b.addEventListener("click", () => {
+        state.legalTab = b.dataset.legalTab;
+        state.legalCat = "All";
+        document.querySelectorAll("[data-legal-tab]").forEach(x => x.classList.toggle("active", x === b));
+        renderLegal();
+      }));
+      document.querySelectorAll("[data-hindu-mode]").forEach(b => b.addEventListener("click", () => {
+        state.hinduMode = b.dataset.hinduMode;
+        document.querySelectorAll("[data-hindu-mode]").forEach(x => x.classList.toggle("active", x === b));
+        renderHindu();
+      }));
+
+      document.getElementById("btn-prev-month").addEventListener("click", () => {
+        if (state.month === 0) {
+          if (state.year > MIN_YEAR) { state.year--; state.month = 11; }
+        } else { state.month--; }
+        renderAll();
+      });
+      document.getElementById("btn-next-month").addEventListener("click", () => {
+        if (state.month === 11) {
+          if (state.year < MAX_YEAR) { state.year++; state.month = 0; }
+        } else { state.month++; }
+        renderAll();
+      });
+      document.getElementById("month-year-select").addEventListener("change", e => {
+        state.year = Number(e.target.value);
+        state.selectedDate = `${state.year}-${pad2(state.month + 1)}-01`;
+        renderAll();
+      });
+      document.getElementById("year-view-select").addEventListener("change", e => {
+        state.year = Number(e.target.value);
+        renderAll();
+      });
+      document.getElementById("btn-prev-year").addEventListener("click", () => {
+        if (state.year > MIN_YEAR) { state.year--; renderAll(); }
+      });
+      document.getElementById("btn-next-year").addEventListener("click", () => {
+        if (state.year < MAX_YEAR) { state.year++; renderAll(); }
+      });
+      document.getElementById("hindu-year-select").addEventListener("change", e => {
+        state.hinduYear = Number(e.target.value);
+        renderHindu();
+      });
+      document.getElementById("btn-export-ics").addEventListener("click", exportICS);
+      document.getElementById("btn-print").addEventListener("click", () => window.print());
+      document.getElementById("hindu-search").addEventListener("input", e => { state.hinduQuery = e.target.value; renderHindu(); });
+      document.getElementById("hindu-cat").addEventListener("change", e => { state.hinduCat = e.target.value; renderHindu(); });
+      document.getElementById("hindu-month-filter").addEventListener("change", e => { state.hinduMonth = e.target.value; renderHindu(); });
+      document.getElementById("legal-search").addEventListener("input", e => { state.legalQuery = e.target.value; renderLegal(); });
+      ["lim-order-date","lim-type","lim-copy-days","calc-start","calc-end","calc-excl-exec","calc-excl-local"].forEach(id => {
+        document.getElementById(id).addEventListener("change", renderCalc);
+        if (id === "lim-copy-days") document.getElementById(id).addEventListener("input", renderCalc);
+      });
+
+      document.body.addEventListener("click", e => {
+        const cb = e.target.closest("[data-legal-cat]");
+        if (cb) { state.legalCat = cb.dataset.legalCat; renderLegal(); return; }
+        const db = e.target.closest("[data-select-date]");
+        if (db) {
+          state.selectedDate = db.dataset.selectDate;
+          const d = parseISO(state.selectedDate);
+          state.year = d.getFullYear();
+          state.month = d.getMonth();
+          renderAll();
+          return;
+        }
+        const jb = e.target.closest("[data-jump-month]");
+        if (jb) { state.month = Number(jb.dataset.jumpMonth); renderMonth(); return; }
+        const ob = e.target.closest("[data-open-month]");
+        if (ob) { state.month = Number(ob.dataset.openMonth); setView("month"); return; }
+        const vs = e.target.closest("[data-vaad-sync]");
+        if (vs) { syncCaseFromVaad(vs.dataset.vaadSync); return; }
+        const de = e.target.closest("[data-diary-edit]");
+        if (de) { const c = state.diaryCases.find(x => x.id === de.dataset.diaryEdit); if (c) openDiaryForm(c); return; }
+        const dd = e.target.closest("[data-diary-del]");
+        if (dd) { state.diaryCases = state.diaryCases.filter(x => x.id !== dd.dataset.diaryDel); saveDiary(); renderAll(); toast("Case removed from diary"); return; }
+        const apkBtn = e.target.closest("[data-apk-url]");
+        if (apkBtn) { triggerApkInstall(apkBtn.dataset.apkUrl); return; }
+        const del = e.target.closest("[data-delete-id]");
+        if (del) { state.customEntries = state.customEntries.filter(c => c.id !== del.dataset.deleteId); saveEntries(); renderAll(); toast("Entry removed"); }
+      });
+
+      document.getElementById("custom-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const kind = document.getElementById("entry-type").value;
+        const inp = document.getElementById("entry-text");
+        const text = inp.value.trim();
+        if (!text) return;
+        const selYr = state.selectedDate.slice(0, 5);
+        if (kind === "local" && state.customEntries.filter(c => c.kind === "local" && c.date.startsWith(selYr)).length >= 3) {
+          toast("Maximum 3 DM Local Holidays allowed per year under Para 3.", "err"); return;
+        }
+        state.customEntries.push({ id: "e_" + Date.now(), date: state.selectedDate, kind, text });
+        saveEntries(); inp.value = ""; renderAll();
+        toast(kind === "local" ? "DM Local Holiday added" : "Hearing note saved", "ok");
+      });
+
+      try { window.history.replaceState({ view: "month" }, "", "#month"); } catch (e) {}
+      renderAll();
+      if (window.AndroidBridge && typeof window.AndroidBridge.consumePendingSync === "function") {
+        try {
+          const raw = window.AndroidBridge.consumePendingSync();
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && p.caseId) window.applyVaadSync(p.caseId, p.date || "", p.stage || "");
+          }
+        } catch (e) {}
+      }
+    });
+  </script>
+</body>
+</html>

@@ -577,11 +577,11 @@ class MainActivity : ComponentActivity() {
                 val pi = packageManager.getPackageInfo(packageName, 0)
                 val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
                 JSONObject().apply {
-                    put("versionName", pi.versionName ?: "8.0.0")
+                    put("versionName", pi.versionName ?: "8.1.0")
                     put("versionCode", code)
                 }.toString()
             } catch (_: Exception) {
-                """{"versionName":"8.0.0","versionCode":11}"""
+                """{"versionName":"8.1.0","versionCode":12}"""
             }
         }
 
