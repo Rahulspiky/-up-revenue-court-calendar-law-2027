@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1b365d">
+  <title>Commissioner's Court Varanasi 2027 — Calendar, Hindu Panchang &amp; Bare Acts</title>
+  <style>
+    :root {
+      --navy: #1b365d;
+      --navy-dark: #122644;
+      --navy-light: #e8eef6;
+      --crimson: #9b2c2c;
+      --crimson-soft: #fdf2f2;
+      --amber: #9a3412;
+      --amber-soft: #fff7ed;
+      --saffron: #b45309;
+      --saffron-soft: #fef3c7;
+      --rh: #1d4ed8;
+      --rh-soft: #eff6ff;
+      --bank: #334155;
+      --bank-soft: #f1f5f9;
+      --local: #047857;
+      --local-soft: #ecfdf5;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #fff;
+      padding: 14px 16px 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; width: 100%; }
+    .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #fcd34d; margin: 0; }
+    h1 { font-size: 20px; margin: 2px 0; font-family: Georgia, 'Noto Serif Devanagari', serif; line-height: 1.2; }
+    .sub { font-size: 12px; color: #cbd5e1; margin: 0; }
+    .head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: rgba(255,255,255,0.22); }
+    .btn-white { background: #fff; color: var(--navy); border-color: #fff; }
+    .btn-white:hover { background: #f1f5f9; }
+    .btn-navy { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn-navy:hover { background: var(--navy-dark); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+    .kpi { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; padding: 6px 10px; }
+    .kpi-lbl { font-size: 10px; color: #cbd5e1; }
+    .kpi-val { font-size: 16px; font-weight: 700; color: #fff; }
+    .kpi-val.gold { color: #fcd34d; }
+    .kpi-val.green { color: #6ee7b7; }
+    .kpi-val.sky { color: #bae6fd; }
+
+    .toolbar { background: #fff; border-bottom: 1px solid var(--border-soft); position: sticky; top: 0; z-index: 20; padding: 8px 16px; }
+    .tool-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 4px; background: #f1f5f9; padding: 3px; border-radius: 10px; }
+    .tab-btn {
+      border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600;
+      padding: 6px 11px; border-radius: 7px; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--navy); color: #fff; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip {
+      border: 1px solid var(--border); background: #fff; border-radius: 999px;
+      padding: 4px 9px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .chip.off { opacity: 0.42; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    main { flex: 1; padding: 14px 16px 28px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
+    .card { background: var(--card); border: 1px solid var(--border-soft); border-radius: 14px; padding: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .hidden { display: none !important; }
+
+    .month-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .m-nav { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      border: 1px solid var(--border); background: #fff; border-radius: 8px; padding: 5px 10px;
+      font-size: 13px; font-weight: 700; cursor: pointer; color: var(--navy);
+    }
+    .icon-btn:hover { background: #f1f5f9; }
+    .m-title { font-size: 19px; font-weight: 800; color: var(--navy); font-family: Georgia, serif; }
+    .m-sub { font-size: 12px; color: var(--muted); }
+    .month-pills { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-bottom: 10px; }
+    .mpill {
+      border: 1px solid var(--border-soft); background: #f8fafc; border-radius: 6px; padding: 4px 2px;
+      font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer; text-align: center;
+    }
+    .mpill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .dow { text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding: 4px 0; text-transform: uppercase; }
+    .dow.sun { color: var(--crimson); }
+    .day-cell {
+      min-height: 82px; border: 1px solid var(--border-soft); border-radius: 9px; background: #fff;
+      padding: 5px; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.08s ease;
+    }
+    .day-cell:hover { border-color: var(--navy); }
+    .day-cell.empty { background: #f8fafc; border-style: dashed; cursor: default; }
+    .day-cell.sun { background: #fffafa; border-color: #fecaca; }
+    .day-cell.pub { background: var(--crimson-soft); border-color: #fca5a5; }
+    .day-cell.exec { background: var(--amber-soft); border-color: #fdba74; }
+    .day-cell.local { background: var(--local-soft); border-color: #6ee7b7; }
+    .day-cell.bank { background: var(--bank-soft); border-color: #cbd5e1; }
+    .day-cell.selected { outline: 2.5px solid var(--navy); outline-offset: -1px; }
+    .day-top { display: flex; justify-content: space-between; align-items: baseline; gap: 2px; width: 100%; }
+    .day-num { font-size: 13px; font-weight: 800; color: var(--text); }
+    .day-cell.sun .day-num, .day-cell.pub .day-num { color: var(--crimson); }
+    .day-tithi { font-size: 8.5px; color: var(--saffron); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 68%; text-align: right; }
+    .badge {
+      display: block; font-size: 9.5px; font-weight: 700; padding: 1px 4px; border-radius: 4px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px;
+    }
+    .b-pub { background: var(--crimson); color: #fff; }
+    .b-exec { background: var(--amber); color: #fff; }
+    .b-rh { background: var(--rh-soft); color: var(--rh); border: 1px solid #bfdbfe; }
+    .b-bank { background: var(--bank); color: #fff; }
+    .b-local { background: var(--local); color: #fff; }
+    .b-note { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
+
+    .year-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .ym-card { border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px; background: #fff; }
+    .ym-head {
+      width: 100%; border: 0; background: var(--navy-light); color: var(--navy); font-weight: 800; font-size: 12px;
+      padding: 5px 8px; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; margin-bottom: 6px;
+    }
+    .ym-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+    .ym-d {
+      border: 0; background: transparent; border-radius: 4px; font-size: 10.5px; font-weight: 600;
+      padding: 3px 0; cursor: pointer; color: var(--text);
+    }
+    .ym-d.sun { color: var(--crimson); }
+    .ym-d.pub { background: var(--crimson); color: #fff; }
+    .ym-d.exec { background: var(--amber); color: #fff; }
+    .ym-d.local { background: var(--local); color: #fff; }
+    .ym-d.rh { background: #dbeafe; color: var(--rh); }
+    .ym-d.bank { background: var(--bank); color: #fff; }
+    .ym-d.selected { outline: 2px solid var(--navy); }
+
+    .pill { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .p-pub { background: var(--crimson-soft); color: var(--crimson); }
+    .p-exec { background: var(--amber-soft); color: var(--amber); }
+    .p-rh { background: var(--rh-soft); color: var(--rh); }
+    .p-bank { background: var(--bank-soft); color: var(--bank); }
+    .p-local { background: var(--local-soft); color: var(--local); }
+    .p-note { background: #eef2ff; color: #3730a3; }
+    .p-hindu { background: var(--saffron-soft); color: var(--saffron); }
+    .p-sp { background: #fae8ff; color: #86198f; }
+
+    .row-item {
+      width: 100%; text-align: left; border: 1px solid var(--border-soft); background: #fff; border-radius: 9px;
+      padding: 8px 10px; margin-bottom: 6px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .row-item:hover { border-color: var(--navy); background: #f8fafc; }
+    .row-title { font-size: 13px; font-weight: 700; color: var(--text); }
+    .row-meta { font-size: 11px; color: var(--muted); }
+
+    .search-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    input[type="text"], input[type="date"], input[type="number"], select {
+      border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 12.5px; font-family: inherit;
+      background: #fff; color: var(--text);
+    }
+    .grow { flex: 1; min-width: 170px; }
+
+    .legal-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .l-tab {
+      border: 1px solid var(--border); background: #f8fafc; color: var(--navy); border-radius: 8px;
+      padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .l-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .cat-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+    .cat-btn {
+      border: 1px solid var(--border-soft); background: #f8fafc; color: var(--muted); border-radius: 999px;
+      padding: 3px 9px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .cat-btn.active { background: var(--navy-light); color: var(--navy); border-color: var(--navy); }
+    .legal-card {
+      border: 1px solid var(--border-soft); border-left: 4px solid var(--navy); border-radius: 9px;
+      padding: 10px 12px; margin-bottom: 8px; background: #fff;
+    }
+    .legal-card-top { display: flex; justify-content: space-between; align-items: start; gap: 8px; margin-bottom: 4px; }
+    .legal-ref { font-size: 12px; font-weight: 800; color: var(--crimson); }
+    .legal-title { font-size: 13.5px; font-weight: 700; color: var(--navy); }
+    .legal-desc { font-size: 12px; color: #334155; margin: 0; }
+
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .calc-grid-3 { display: grid; grid-template-columns: 1fr 1fr 130px; gap: 10px; margin-bottom: 10px; }
+    .calc-res { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+    .stat-box { border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px; text-align: center; background: #f8fafc; }
+    .stat-box.navy { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .stat-lbl { font-size: 10.5px; font-weight: 700; opacity: 0.8; }
+    .stat-val { font-size: 20px; font-weight: 800; }
+
+    .insp-head { display: flex; justify-content: space-between; align-items: start; border-bottom: 1px solid var(--border-soft); padding-bottom: 10px; margin-bottom: 10px; }
+    .insp-date { font-size: 19px; font-weight: 800; color: var(--navy); font-family: Georgia, serif; margin: 0; }
+    .entry-box { border: 1px solid var(--border-soft); border-radius: 9px; padding: 8px 10px; margin-bottom: 7px; background: #f8fafc; }
+    .panchang-box { border: 1px solid #fcd34d; background: #fffbeb; border-radius: 9px; padding: 8px 10px; margin-bottom: 10px; }
+    .toast-wrap { position: fixed; right: 14px; bottom: 14px; z-index: 60; display: flex; flex-direction: column; gap: 6px; }
+    .toast { background: var(--navy); color: #fff; padding: 9px 13px; border-radius: 9px; font-size: 12px; font-weight: 600; box-shadow: 0 6px 18px rgba(0,0,0,0.2); }
+    .toast.err { background: var(--crimson); }
+    .toast.ok { background: var(--local); }
+
+
+    .goodwill-pill {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
+      background: rgba(252, 211, 77, 0.16); border: 1px solid rgba(252, 211, 77, 0.45);
+      color: #fef3c7; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    }
+    .goodwill-card {
+      margin-top: 12px; padding: 11px 12px; border-radius: 10px;
+      background: linear-gradient(135deg, #122644, #1b365d); color: #fff;
+      border: 1px solid #1b365d;
+    }
+    .goodwill-card .gw-tag { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #fcd34d; }
+    .goodwill-card .gw-name { font-size: 14px; font-weight: 800; font-family: Georgia, serif; margin: 2px 0; }
+    .goodwill-card .gw-sub { font-size: 11.5px; color: #e2e8f0; margin: 0 0 5px; }
+    .goodwill-card .gw-note { font-size: 10.5px; color: #cbd5e1; margin: 0; line-height: 1.4; }
+    .vaad-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 12px; background: var(--navy-light); border: 1px solid var(--border);
+      border-radius: 10px; margin-bottom: 10px;
+    }
+    .vaad-frame-wrap {
+      border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff;
+      height: 620px; position: relative;
+    }
+    .vaad-frame { width: 100%; height: 100%; border: 0; display: block; }
+
+    footer { background: #fff; border-top: 1px solid var(--border-soft); padding: 12px 16px; font-size: 11px; color: var(--muted); }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .year-grid { grid-template-columns: repeat(2, 1fr); }
+      .month-pills { grid-template-columns: repeat(6, 1fr); }
+      .calc-res { grid-template-columns: repeat(2, 1fr); }
+      .calc-grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .year-grid { grid-template-columns: 1fr; }
+      .calc-grid { grid-template-columns: 1fr; }
+      .day-cell { min-height: 64px; padding: 3px; }
+      .day-tithi { display: none; }
+    }
+    @media print {
+      .toolbar, .head-actions, .no-print { display: none !important; }
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <p class="kicker">Government of Uttar Pradesh &bull; Notification No. 705/Three-2026-39(2)/2016 (17 Nov 2026)</p>
+          <h1>Commissioner's Court, Varanasi &mdash; 2027 Calendar, Panchang &amp; Bare Acts</h1>
+          <p class="sub">न्यायालय आयुक्त, वाराणसी मंडल &bull; 365-Day Hindu Panchang (Saka 1948–49 / Vikram 2083–84) &bull; UPRC 2006 &amp; Rules 2016, CPC 1908, Limitation Act 1963</p>
+          <div class="goodwill-pill">&#9878; Goodwill Initiative by Adv. Rahul Sharma, Commissioner's Court, Varanasi</div>
+        </div>
+        <div class="head-actions no-print">
+          <button id="btn-export-ics" type="button" class="btn btn-white">Export .ICS</button>
+          <button id="btn-print" type="button" class="btn">Print / PDF</button>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-lbl">Public Holidays (Sec. i &amp; ii)</div><div class="kpi-val">27</div></div>
+        <div class="kpi"><div class="kpi-lbl">Executive Order (Sec. v)</div><div class="kpi-val gold">2</div></div>
+        <div class="kpi"><div class="kpi-lbl">Restricted Holidays (Sec. iii)</div><div class="kpi-val sky">27</div></div>
+        <div class="kpi"><div class="kpi-lbl">DM Varanasi Local (Max 3)</div><div id="kpi-local" class="kpi-val green">0 / 3</div></div>
+        <div class="kpi"><div class="kpi-lbl">Bare Act Provisions</div><div id="kpi-legal" class="kpi-val">96</div></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toolbar no-print">
+    <div class="wrap tool-row">
+      <div class="tabs" role="tablist">
+        <button id="tab-month" type="button" data-view="month" class="tab-btn active">Month</button>
+        <button id="tab-year" type="button" data-view="year" class="tab-btn">Year 2027</button>
+        <button id="tab-hindu" type="button" data-view="hindu" class="tab-btn">Hindu Panchang (365d)</button>
+        <button id="tab-legal" type="button" data-view="legal" class="tab-btn">UPRC / CPC / Limitation</button>
+        <button id="tab-calc" type="button" data-view="calc" class="tab-btn">Limitation &amp; Working Days</button>
+        <button id="tab-vaad" type="button" data-view="vaad" class="tab-btn">Vaad UP (Case Search)</button>
+      </div>
+      <div class="chips">
+        <button type="button" data-filter="public" class="chip"><span class="dot" style="background:var(--crimson)"></span>Public</button>
+        <button type="button" data-filter="exec" class="chip"><span class="dot" style="background:var(--amber)"></span>Exec.</button>
+        <button type="button" data-filter="bank" class="chip"><span class="dot" style="background:var(--bank)"></span>Bank</button>
+        <button type="button" data-filter="rh" class="chip"><span class="dot" style="background:var(--rh)"></span>Restricted</button>
+        <button type="button" data-filter="custom" class="chip"><span class="dot" style="background:var(--local)"></span>Local/Notes</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="wrap layout">
+      <section>
+        <!-- MONTH VIEW -->
+        <div id="view-month" class="card">
+          <div class="month-bar">
+            <div class="m-nav">
+              <button id="btn-prev-month" type="button" class="icon-btn" aria-label="Previous month">&lsaquo;</button>
+              <div>
+                <div id="month-title-en" class="m-title">January 2027</div>
+                <div id="month-title-hi" class="m-sub">जनवरी 2027</div>
+              </div>
+              <button id="btn-next-month" type="button" class="icon-btn" aria-label="Next month">&rsaquo;</button>
+            </div>
+            <div id="month-summary-badge" class="m-sub" style="font-weight:700;"></div>
+          </div>
+          <div id="month-pills" class="month-pills no-print"></div>
+          <div class="cal-grid">
+            <div class="dow sun">Sun</div><div class="dow">Mon</div><div class="dow">Tue</div><div class="dow">Wed</div><div class="dow">Thu</div><div class="dow">Fri</div><div class="dow">Sat</div>
+          </div>
+          <div id="month-grid" class="cal-grid" style="margin-top:5px;"></div>
+          <div style="margin-top:14px; border-top:1px solid var(--border-soft); padding-top:10px;">
+            <div id="month-events-heading" style="font-size:13px; font-weight:800; color:var(--navy); margin-bottom:8px;">Holidays &amp; Entries in January 2027</div>
+            <div id="month-events-list"></div>
+          </div>
+        </div>
+
+        <!-- YEAR VIEW -->
+        <div id="view-year" class="card hidden">
+          <div style="font-size:16px; font-weight:800; color:var(--navy); margin-bottom:4px;">Full Year 2027 At-a-Glance</div>
+          <p class="m-sub" style="margin:0 0 10px;">Tap any date to inspect Hindu Panchang &amp; holiday details, or tap a month title to open full month view.</p>
+          <div id="year-grid" class="year-grid"></div>
+        </div>
+
+        <!-- HINDU CALENDAR / PANCHANG VIEW -->
+        <div id="view-hindu" class="card hidden">
+          <div style="font-size:16px; font-weight:800; color:var(--navy); margin-bottom:4px;">Hindu Calendar &amp; Daily 2027 Panchang (Varanasi)</div>
+          <p class="m-sub" style="margin:0 0 10px;">Saka Samvat 1948–1949 &amp; Purnimanta Vikram Samvat 2083–2084. Gazetted holiday dates match UP Govt. Notification No. 705/2026 verbatim; non-holiday dates show Varanasi sunrise Panchang.</p>
+          <div class="legal-tabs">
+            <button type="button" data-hindu-mode="gazetted" class="l-tab active">Gazetted Holidays (57)</button>
+            <button type="button" data-hindu-mode="daily" class="l-tab">Daily 365-Day Panchang</button>
+            <button type="button" data-hindu-mode="vrat" class="l-tab">Ekadashi / Purnima / Amavasya</button>
+          </div>
+          <div class="search-row">
+            <input id="hindu-search" type="text" class="grow" placeholder="Search festival, tithi, Ekadashi, Chaitra, Kartika, 2027-04...">
+            <select id="hindu-month-filter" class="hidden">
+              <option value="all">All Months (2027)</option>
+              <option value="01">January 2027</option><option value="02">February 2027</option><option value="03">March 2027</option>
+              <option value="04">April 2027</option><option value="05">May 2027</option><option value="06">June 2027</option>
+              <option value="07">July 2027</option><option value="08">August 2027</option><option value="09">September 2027</option>
+              <option value="10">October 2027</option><option value="11">November 2027</option><option value="12">December 2027</option>
+            </select>
+            <select id="hindu-cat">
+              <option value="all">All Categories</option>
+              <option value="public">Public Holidays</option>
+              <option value="exec">Executive Order</option>
+              <option value="rh">Restricted Holidays</option>
+              <option value="bank">Bank Closing</option>
+            </select>
+          </div>
+          <div id="hindu-count" class="m-sub" style="margin-bottom:6px;">Showing 57 entries</div>
+          <div id="hindu-list" style="max-height:560px; overflow-y:auto;"></div>
+        </div>
+
+        <!-- LEGAL REFERENCE VIEW -->
+        <div id="view-legal" class="card hidden">
+          <div style="font-size:16px; font-weight:800; color:var(--navy); margin-bottom:4px;">Revenue &amp; Civil Court Quick Bare Act Reference</div>
+          <p class="m-sub" style="margin:0 0 10px;">Expanded offline reference for Commissioner's Court, Collectorate, SDO, Tahsildar &amp; Civil Courts — U.P. Revenue Code 2006 &amp; Rules 2016, CPC 1908, and Limitation Act 1963.</p>
+          <div class="legal-tabs">
+            <button type="button" data-legal-tab="uprc" class="l-tab active">UP Revenue Code &amp; Rules</button>
+            <button type="button" data-legal-tab="cpc" class="l-tab">CPC, 1908</button>
+            <button type="button" data-legal-tab="limitation" class="l-tab">Limitation Act, 1963</button>
+          </div>
+          <div id="legal-cats" class="cat-bar"></div>
+          <div class="search-row">
+            <input id="legal-search" type="text" class="grow" placeholder="Search section, rule, order, article, appeal, mutation, demarcation, Sec. 210...">
+          </div>
+          <div id="legal-count" class="m-sub" style="margin-bottom:6px;"></div>
+          <div id="legal-list" style="max-height:540px; overflow-y:auto;"></div>
+        </div>
+
+        <!-- CALCULATOR VIEW -->
+        <div id="view-calc" class="card hidden">
+          <div style="font-size:16px; font-weight:800; color:var(--navy); margin-bottom:4px;">Limitation Deadline (Sec. 4 &amp; Sec. 12) &amp; Working Days</div>
+          <p class="m-sub" style="margin:0 0 12px;">Computes filing deadlines under U.P. Revenue Code, CPC &amp; Limitation Act with Sec. 12 certified-copy exclusion and automatic Sec. 4 extension past closed court days.</p>
+
+          <div style="font-size:13px; font-weight:800; color:var(--crimson); margin-bottom:6px;">1. Limitation Filing Deadline Calculator</div>
+          <div class="calc-grid-3">
+            <div>
+              <label class="m-sub" style="display:block;font-weight:700;margin-bottom:3px;">Date of Order / Decree / Event</label>
+              <input id="lim-order-date" type="date" value="2027-01-15" min="2027-01-01" max="2027-12-31" style="width:100%;">
+            </div>
+            <div>
+              <label class="m-sub" style="display:block;font-weight:700;margin-bottom:3px;">Proceeding &amp; Prescribed Period</label>
+              <select id="lim-type" style="width:100%;">
+                <option value="30">UPRC Sec. 207 / 24 / 35 / 38 / 67 First Appeal (30 Days)</option>
+                <option value="60">UPRC Sec. 210 Revision — Commissioner / Board (60 Days)</option>
+                <option value="90">UPRC Sec. 208 Second Appeal — Board of Revenue (90 Days)</option>
+                <option value="30">UPRC Sec. 209 / Art. 122–123 Restoration / Ex-Parte (30 Days)</option>
+                <option value="30">CPC First Appeal — District Court / Art. 116(b) (30 Days)</option>
+                <option value="90">CPC First Appeal — High Court / Art. 116(a) (90 Days)</option>
+                <option value="30">CPC Review — Art. 124 (30 Days)</option>
+                <option value="90">CPC Revision — Art. 131 (90 Days)</option>
+                <option value="90">CPC O.22 Substitution of LRs — Art. 120 (90 Days)</option>
+                <option value="60">CPC O.22 R.9 Set Aside Abatement — Art. 121 (60 Days)</option>
+              </select>
+            </div>
+            <div>
+              <label class="m-sub" style="display:block;font-weight:700;margin-bottom:3px;">Sec. 12 Copy Days</label>
+              <input id="lim-copy-days" type="number" min="0" max="180" value="0" style="width:100%;" title="Days spent obtaining certified copy (excluded under Sec. 12, Limitation Act)">
+            </div>
+          </div>
+          <div id="lim-result" class="entry-box" style="margin-bottom:16px; border-left:4px solid var(--crimson);"></div>
+
+          <div style="font-size:13px; font-weight:800; color:var(--navy); margin-bottom:6px;">2. Court Working Days Counter (2027)</div>
+          <div class="calc-grid">
+            <div>
+              <label class="m-sub" style="display:block;font-weight:700;margin-bottom:3px;">Start Date</label>
+              <input id="calc-start" type="date" value="2027-01-01" min="2027-01-01" max="2027-12-31" style="width:100%;">
+            </div>
+            <div>
+              <label class="m-sub" style="display:block;font-weight:700;margin-bottom:3px;">End Date</label>
+              <input id="calc-end" type="date" value="2027-12-31" min="2027-01-01" max="2027-12-31" style="width:100%;">
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:14px; font-size:12px; margin-bottom:8px;">
+            <label><input id="calc-excl-exec" type="checkbox" checked> Exclude Executive Order Holidays (2)</label>
+            <label><input id="calc-excl-local" type="checkbox" checked> Exclude Added DM Local Holidays</label>
+          </div>
+          <div id="calc-results" class="calc-res"></div>
+          <div id="calc-detail" class="m-sub"></div>
+        </div>
+
+        <!-- VAAD UP / RCCMS CASE SEARCH VIEW -->
+        <div id="view-vaad" class="card hidden">
+          <div style="font-size:16px; font-weight:800; color:var(--navy); margin-bottom:4px;">UP Revenue Court Case Search (RCCMS &mdash; Vaad UP)</div>
+          <p class="m-sub" style="margin:0 0 10px;">Official Uttar Pradesh Revenue Court Party-Wise Case Search portal (<code>vaad.up.gov.in</code>). Requires an active internet connection (Calendar, Panchang &amp; Bare Acts work 100% offline).</p>
+          <div class="vaad-bar">
+            <div style="font-size:12px; font-weight:700; color:var(--navy);">
+              Portal: <a href="https://vaad.up.gov.in/Search_Party_Wise.aspx" target="_blank" rel="noopener noreferrer" style="color:var(--crimson);">https://vaad.up.gov.in/Search_Party_Wise.aspx</a>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <a href="https://vaad.up.gov.in/Search_Party_Wise.aspx" class="btn btn-navy" style="text-decoration:none;">Open Full-Screen in App</a>
+              <a href="https://vaad.up.gov.in/Search_Party_Wise.aspx" target="_blank" rel="noopener noreferrer" class="icon-btn" style="text-decoration:none;">Open in Browser</a>
+              <button id="btn-vaad-reload" type="button" class="icon-btn">Reload</button>
+            </div>
+          </div>
+          <div class="vaad-frame-wrap">
+            <iframe id="vaad-iframe" class="vaad-frame" title="UP Revenue Court Party-Wise Case Search (vaad.up.gov.in)" data-src="https://vaad.up.gov.in/Search_Party_Wise.aspx" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <p class="m-sub" style="margin:8px 0 0;">If the government portal restricts embedded frames on your device or shows a blank box, tap <strong>Open Full-Screen in App</strong> above (press Android Back to return to this calendar).</p>
+        </div>
+
+      </section>
+
+      <!-- INSPECTOR SIDEBAR -->
+      <aside class="card no-print">
+        <div class="insp-head">
+          <div>
+            <div id="insp-weekday" style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);">Thursday</div>
+            <h2 id="insp-date" class="insp-date">14 January 2027</h2>
+          </div>
+          <span id="insp-pill" class="pill p-pub">Public Holiday</span>
+        </div>
+
+        <div id="insp-panchang" class="panchang-box"></div>
+
+        <div style="margin-bottom:12px;">
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--muted);margin-bottom:5px;">Official Gazette Status</div>
+          <div id="insp-official"></div>
+        </div>
+
+        <div style="border-top:1px solid var(--border-soft); padding-top:10px; margin-bottom:12px;">
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--muted);margin-bottom:5px;">Diary Notes &amp; DM Local Holidays</div>
+          <div id="insp-custom"></div>
+        </div>
+
+        <form id="custom-form" style="border-top:1px solid var(--border-soft); padding-top:10px;">
+          <div style="font-size:12px;font-weight:800;color:var(--navy);margin-bottom:6px;">Add Entry on Selected Date</div>
+          <select id="entry-type" style="width:100%; margin-bottom:6px;">
+            <option value="note">Hearing / Case Diary Note</option>
+            <option value="local">DM Varanasi Local Holiday (Max 3/yr)</option>
+          </select>
+          <input id="entry-text" type="text" maxlength="100" required placeholder="e.g., Sec. 210 Revision hearing / Local Holiday" style="width:100%; margin-bottom:8px;">
+          <button type="submit" class="btn btn-navy" style="width:100%; justify-content:center;">Save to Offline Storage</button>
+        </form>
+
+        <div class="goodwill-card">
+          <div class="gw-tag">Developed as a Goodwill Initiative</div>
+          <div class="gw-name">Adv. Rahul Sharma</div>
+          <p class="gw-sub">Commissioner's Court, Varanasi</p>
+          <p class="gw-note">Created and shared freely as a goodwill utility for fellow advocates, litigants, and court staff of Varanasi Division.</p>
+        </div>
+
+        <div style="margin-top:12px; padding:9px; background:#fffbeb; border:1px solid #fde68a; border-radius:9px; font-size:11px; color:#92400e;">
+          <strong>Para 3 &amp; 4 Note:</strong> District Magistrate may declare up to 3 local holidays/year (Para 247(c), Manual of Govt. Orders). 5-day-week offices do not observe Executive Order or DM local holidays.
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>Built for Goodwill by Adv. Rahul Sharma, Commissioner's Court, Varanasi.</strong> &bull; <strong>Source:</strong> Uttar Pradesh Shasan, Samanya Prashasan Anubhag, Notification No. 705/Three-2026-39(2)/2016 dated 17 November 2026. Bare Act summaries are quick courtroom aids — verify current statutory text and Board of Revenue circulars for judicial filings. Daily non-holiday Panchang uses Varanasi sunrise astronomical calculation.
+    </div>
+  </footer>
+
+  <div id="toast-wrap" class="toast-wrap no-print"></div>
+
+  <script>
+    const HOLIDAYS = [{"date": "2027-01-14", "eng": "Makar Sankranti", "hi": "मकर संक्रान्ति", "type": "public", "sub": "NI Act, 1881", "saka": "Pausha 24, 1948", "vikram": "Pausha Shukla 06, 2083", "saka_hi": "पौष 24, 1948", "vikram_hi": "पौष शुक्ल 06, 2083"}, {"date": "2027-01-26", "eng": "Republic Day", "hi": "गणतंत्र दिवस", "type": "public", "sub": "NI Act, 1881", "saka": "Magha 06, 1948", "vikram": "Magha Krishna 05, 2083", "saka_hi": "माघ 6, 1948", "vikram_hi": "माघ कृष्ण 5, 2083"}, {"date": "2027-02-20", "eng": "Sant Ravidas Jayanti", "hi": "संत रविदास जयंती", "type": "public", "sub": "NI Act, 1881", "saka": "Phalguna 01, 1948", "vikram": "Magha Shukla 14, 2083", "saka_hi": "फाल्गुन 01, 1948", "vikram_hi": "माघ शुक्ल 14, 2083"}, {"date": "2027-03-06", "eng": "Mahashivratri", "hi": "महाशिवरात्रि", "type": "public", "sub": "NI Act, 1881", "saka": "Phalguna 15, 1948", "vikram": "Phalguna Krishna 13, 2083", "saka_hi": "फाल्गुन 15, 1948", "vikram_hi": "फाल्गुन कृष्ण 13, 2083"}, {"date": "2027-03-10", "eng": "*Id-ul-Fitr", "hi": "*ईद-उल-फितर", "type": "public", "sub": "NI Act, 1881 (Moon sighting)", "saka": "Phalguna 19, 1948", "vikram": "Phalguna Shukla 02, 2083", "saka_hi": "फाल्गुन 19, 1948", "vikram_hi": "फाल्गुन शुक्ल 2, 2083"}, {"date": "2027-03-22", "eng": "Holika Dahan", "hi": "होलिका दहन", "type": "public", "sub": "NI Act, 1881", "saka": "Chaitra 01, 1949", "vikram": "Phalguna Shukla 15, 2083", "saka_hi": "चैत्र 01, 1949", "vikram_hi": "फाल्गुन शुक्ल 15, 2083"}, {"date": "2027-03-23", "eng": "Holi", "hi": "होली", "type": "public", "sub": "NI Act, 1881", "saka": "Chaitra 02, 1949", "vikram": "Chaitra Krishna 01, 2083", "saka_hi": "चैत्र 02, 1949", "vikram_hi": "चैत्र कृष्ण 01, 2083"}, {"date": "2027-03-26", "eng": "Good Friday", "hi": "गुड फ्राईडे", "type": "public", "sub": "NI Act, 1881", "saka": "Chaitra 05, 1949", "vikram": "Chaitra Krishna 04, 2083", "saka_hi": "चैत्र 05, 1949", "vikram_hi": "चैत्र कृष्ण 4, 2083"}, {"date": "2027-04-14", "eng": "Dr. Bhimrao Ambedkar's Birthday", "hi": "डा० भीमराव अम्बेडकर जी का जन्म दिवस", "type": "public", "sub": "NI Act, 1881", "saka": "Chaitra 24, 1949", "vikram": "Chaitra Shukla 08, 2084", "saka_hi": "चैत्र 24, 1949", "vikram_hi": "चैत्र शुक्ल 8, 2084"}, {"date": "2027-04-15", "eng": "Ram Navami", "hi": "राम नवमी", "type": "public", "sub": "NI Act, 1881", "saka": "Chaitra 25, 1949", "vikram": "Chaitra Shukla 09, 2084", "saka_hi": "चैत्र 25, 1949", "vikram_hi": "चैत्र शुक्ल 9, 2084"}, {"date": "2027-04-19", "eng": "Mahavir Jayanti", "hi": "महावीर जयन्ती", "type": "public", "sub": "NI Act, 1881", "saka": "Chaitra 29, 1949", "vikram": "Chaitra Shukla 13, 2084", "saka_hi": "चैत्र 29, 1949", "vikram_hi": "चैत्र शुक्ल 13, 2084"}, {"date": "2027-05-17", "eng": "*Id-uz-Zuha (Bakrid)", "hi": "*ईदुज्जुहा (बकरीद)", "type": "public", "sub": "NI Act, 1881 (Moon sighting)", "saka": "Vaishakha 27, 1949", "vikram": "Vaishakha Shukla 12, 2084", "saka_hi": "वैशाख 27, 1949", "vikram_hi": "वैशाख शुक्ल 12, 2084"}, {"date": "2027-05-20", "eng": "Buddha Purnima", "hi": "बुद्ध पूर्णिमा", "type": "public", "sub": "NI Act, 1881", "saka": "Vaishakha 30, 1949", "vikram": "Vaishakha Shukla 15, 2084", "saka_hi": "वैशाख 30, 1949", "vikram_hi": "वैशाख शुक्ल 15, 2084"}, {"date": "2027-06-16", "eng": "*Moharram", "hi": "*मोहर्रम", "type": "public", "sub": "NI Act, 1881 (Moon sighting)", "saka": "Jyeshtha 26, 1949", "vikram": "Jyeshtha Shukla 13, 2084", "saka_hi": "ज्येष्ठ 26, 1949", "vikram_hi": "ज्येष्ठ शुक्ल 13, 2084"}, {"date": "2027-08-15", "eng": "Independence Day / *Id-e-Milad / Barawafat", "hi": "स्वतंत्रता दिवस / *ईद-ए-मिलाद / बारावफात", "type": "public", "sub": "NI Act, 1881", "saka": "Shravana 24, 1949", "vikram": "Shravana Shukla 13, 2084", "saka_hi": "श्रावण 24, 1949", "vikram_hi": "श्रावण शुक्ल 13, 2084"}, {"date": "2027-08-17", "eng": "Raksha Bandhan", "hi": "रक्षा बन्धन", "type": "public", "sub": "NI Act, 1881", "saka": "Shravana 26, 1949", "vikram": "Shravana Shukla 15, 2084", "saka_hi": "श्रावण 26, 1949", "vikram_hi": "श्रावण शुक्ल 15, 2084"}, {"date": "2027-08-24", "eng": "Janmashtami", "hi": "जन्माष्टमी", "type": "public", "sub": "NI Act, 1881", "saka": "Bhadrapada 02, 1949", "vikram": "Bhadrapada Krishna 07, 2084", "saka_hi": "भाद्रपद 2, 1949", "vikram_hi": "भाद्रपद कृष्ण 07, 2084"}, {"date": "2027-10-02", "eng": "Mahatma Gandhi Jayanti", "hi": "महात्मा गांधी जयन्ती", "type": "public", "sub": "NI Act, 1881", "saka": "Ashwina 10, 1949", "vikram": "Ashwina Shukla 03, 2084", "saka_hi": "आश्विन 10, 1949", "vikram_hi": "आश्विन शुक्ल 03, 2084"}, {"date": "2027-10-08", "eng": "Dussehra (Mahanavami)", "hi": "दशहरा महानवमी", "type": "public", "sub": "NI Act, 1881", "saka": "Ashwina 16, 1949", "vikram": "Ashwina Shukla 08, 2084", "saka_hi": "आश्विन 16, 1949", "vikram_hi": "आश्विन शुक्ल 08, 2084"}, {"date": "2027-10-09", "eng": "Vijayadashami", "hi": "विजयदशमी", "type": "public", "sub": "NI Act, 1881", "saka": "Ashwina 17, 1949", "vikram": "Ashwina Shukla 09, 2084", "saka_hi": "आश्विन 17, 1949", "vikram_hi": "आश्विन शुक्ल 09, 2084"}, {"date": "2027-10-29", "eng": "Deepawali", "hi": "दीपावली", "type": "public", "sub": "NI Act, 1881", "saka": "Kartika 07, 1949", "vikram": "Kartika Krishna 30, 2084", "saka_hi": "कार्तिक 07, 1949", "vikram_hi": "कार्तिक कृष्ण 30, 2084"}, {"date": "2027-10-30", "eng": "Govardhan Puja", "hi": "गोवर्दन पूजा", "type": "public", "sub": "NI Act, 1881", "saka": "Kartika 08, 1949", "vikram": "Kartika Shukla 01, 2084", "saka_hi": "कार्तिक 08, 1949", "vikram_hi": "कार्तिक शुक्ल 01, 2084"}, {"date": "2027-10-31", "eng": "Bhaiya Dooj / Chitragupta Jayanti", "hi": "भैयादूज / चित्रगुप्त जयन्ती", "type": "public", "sub": "NI Act, 1881", "saka": "Kartika 09, 1949", "vikram": "Kartika Shukla 02, 2084", "saka_hi": "कार्तिक 09, 1949", "vikram_hi": "कार्तिक शुक्ल 02, 2084"}, {"date": "2027-11-14", "eng": "Guru Nanak Jayanti / Kartik Purnima", "hi": "गुरू नानक जयंती / कार्तिक पूर्णिमा", "type": "public", "sub": "NI Act, 1881", "saka": "Kartika 23, 1949", "vikram": "Kartika Shukla 15, 2084", "saka_hi": "कार्तिक 23, 1949", "vikram_hi": "कार्तिक शुक्ल 15, 2084"}, {"date": "2027-12-12", "eng": "*Hazrat Ali's Birthday", "hi": "*हजरत अली का जन्म दिवस", "type": "public", "sub": "NI Act, 1881 (Moon sighting)", "saka": "Agrahayana 21, 1949", "vikram": "Margashirsha Shukla 14, 2084", "saka_hi": "अग्रहायण 21, 1949", "vikram_hi": "मार्गशीर्ष शुक्ल 14, 2084"}, {"date": "2027-12-25", "eng": "Christmas Day", "hi": "क्रिसमस-डे", "type": "public", "sub": "NI Act, 1881", "saka": "Pausha 04, 1949", "vikram": "Pausha Krishna 13, 2084", "saka_hi": "पौष 04, 1949", "vikram_hi": "पौष कृष्ण 13, 2084"}, {"date": "2027-10-15", "eng": "Maharshi Valmiki Jayanti", "hi": "महर्षि बाल्मीकि जयंती", "type": "public", "sub": "Public Holiday (Non-NI Act)", "saka": "Ashwina 23, 1949", "vikram": "Ashwina Shukla 15, 2084", "saka_hi": "आश्विन 23, 1949", "vikram_hi": "आश्विन शुक्ल 15, 2084"}, {"date": "2027-01-15", "eng": "Guru Gobind Singh Jayanti", "hi": "गुरू गोविन्द सिंह जयंती", "type": "exec", "sub": "Executive Order Holiday (Sec. v)", "saka": "Pausha 25, 1948", "vikram": "Pausha Shukla 07, 2083", "saka_hi": "पौष 25, 1948", "vikram_hi": "पौष शुक्ल 07, 2083"}, {"date": "2027-11-24", "eng": "Guru Teg Bahadur Shaheed Diwas", "hi": "गुरू तेग बहादुर शहीद दिवस", "type": "exec", "sub": "Executive Order Holiday (Sec. v)", "saka": "Agrahayana 03, 1949", "vikram": "Margashirsha Krishna 11, 2084", "saka_hi": "अग्रहायण 03, 1948*", "vikram_hi": "मार्गशीर्ष कृष्ण 11, 2084"}, {"date": "2027-04-01", "eng": "**Annual Closing of Commercial Banks", "hi": "**वाणिज्यिक बैंकों की वार्षिक लेखाबंदी", "type": "bank", "sub": "Banks / Treasuries / Sub-Treasuries Only", "saka": "Chaitra 11, 1949", "vikram": "Chaitra Krishna 10, 2083", "saka_hi": "चैत्र 11, 1949", "vikram_hi": "चैत्र कृष्ण 10, 2083"}, {"date": "2027-01-01", "eng": "New Year's Day", "hi": "नव वर्ष दिवस", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Pausha 11, 1948", "vikram": "Pausha Krishna 09, 2083", "saka_hi": "पौष 11, 1948", "vikram_hi": "पौष कृष्ण 09, 2083"}, {"date": "2027-01-24", "eng": "*Shab-e-Barat / Jananayak Karpoori Thakur Birthday", "hi": "*शबे बरात / जननायक कर्पूरी ठाकुर जन्म दिवस", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Magha 04, 1948", "vikram": "Magha Krishna 02, 2083", "saka_hi": "माघ 04, 1948", "vikram_hi": "माघ कृष्ण 02, 2083"}, {"date": "2027-02-11", "eng": "Basant Panchami", "hi": "बसंत पंचमी", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Magha 22, 1948", "vikram": "Magha Shukla 05, 2083", "saka_hi": "माघ 22, 1948", "vikram_hi": "माघ शुक्ल 05, 2083"}, {"date": "2027-03-05", "eng": "*Jamat-ul-Vida (Alvida) / Last Friday of Ramzan", "hi": "*जमात-उल-विदा (अलविदा) / रमज़ान का अंतिम शुक्रवार", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Phalguna 14, 1948", "vikram": "Phalguna Krishna 12, 2083", "saka_hi": "फाल्गुन 14, 1948", "vikram_hi": "फाल्गुन कृष्ण 12, 2083"}, {"date": "2027-03-11", "eng": "*Id-ul-Fitr", "hi": "*ईद-उल-फितर", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Phalguna 20, 1948", "vikram": "Phalguna Shukla 03, 2083", "saka_hi": "फाल्गुन 20, 2048*", "vikram_hi": "फाल्गुन शुक्ल 03, 2083"}, {"date": "2027-03-24", "eng": "Holi", "hi": "होली", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Chaitra 03, 1949", "vikram": "Chaitra Krishna 02, 2083", "saka_hi": "चैत्र 03, 1949", "vikram_hi": "चैत्र कृष्ण 2, 2083"}, {"date": "2027-03-27", "eng": "Easter Saturday", "hi": "ईस्टर सैटरडे", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Chaitra 06, 1949", "vikram": "Chaitra Krishna 05, 2083", "saka_hi": "चैत्र 06, 1949", "vikram_hi": "चैत्र कृष्ण 05, 2083"}, {"date": "2027-03-29", "eng": "Easter Monday", "hi": "ईस्टर मन्डे", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Chaitra 08, 1949", "vikram": "Chaitra Krishna 07, 2083", "saka_hi": "चैत्र 08, 1949", "vikram_hi": "चैत्र कृष्ण 07, 2083"}, {"date": "2027-04-05", "eng": "Maharshi Kashyap & Maharaja Nishad Raj Guhya Jayanti", "hi": "महर्षि कश्यप एवं महाराजा निषाद राज गुह्य जयन्ती", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Chaitra 15, 1949", "vikram": "Chaitra Krishna 14, 2083", "saka_hi": "चैत्र 15, 1949", "vikram_hi": "चैत्र कृष्ण 14, 2083"}, {"date": "2027-04-07", "eng": "Cheti Chand", "hi": "चेटी चन्द", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Chaitra 17, 1949", "vikram": "Chaitra Shukla 01, 2084", "saka_hi": "चैत्र 17, 1949", "vikram_hi": "चैत्र शुक्ल 01, 2084"}, {"date": "2027-04-17", "eng": "Chandrashekhar Jayanti", "hi": "चन्द्रशेखर जयंती", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Chaitra 27, 1949", "vikram": "Chaitra Shukla 11, 2084", "saka_hi": "चैत्र 27, 1949", "vikram_hi": "चैत्र शुक्ल 11, 2084"}, {"date": "2027-05-08", "eng": "Parshuram Jayanti", "hi": "परशुराम जयन्ती", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Vaishakha 18, 1949", "vikram": "Vaishakha Shukla 02, 2084", "saka_hi": "वैशाख 18, 1949", "vikram_hi": "वैशाख शुक्ल 02, 2084"}, {"date": "2027-05-09", "eng": "Lok Nayak Maharana Pratap Jayanti", "hi": "लोक नायक महाराणा प्रताप जयंती", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Vaishakha 19, 1949", "vikram": "Vaishakha Shukla 03, 2084", "saka_hi": "वैशाख 19, 1949", "vikram_hi": "वैशाख शुक्ल 03, 2084"}, {"date": "2027-05-18", "eng": "*Id-uz-Zuha (Bakrid)", "hi": "*ईदुज्जुहा (बकरीद)", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Vaishakha 28, 1949", "vikram": "Vaishakha Shukla 13, 2084", "saka_hi": "वैशाख 28, 1949", "vikram_hi": "वैशाख शुक्ल 13, 2084"}, {"date": "2027-06-15", "eng": "*Moharram", "hi": "*मोहर्रम", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Jyeshtha 25, 1949", "vikram": "Jyeshtha Shukla 12, 2084", "saka_hi": "ज्येष्ठ 25, 1949", "vikram_hi": "ज्येष्ठ शुक्ल 12, 2084"}, {"date": "2027-07-25", "eng": "*Chehallum", "hi": "*चेहल्लुम", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Shravana 03, 1949", "vikram": "Shravana Krishna 06, 2084", "saka_hi": "श्रावण 03, 1949", "vikram_hi": "श्रावण कृष्ण 06, 2084"}, {"date": "2027-09-14", "eng": "Anant Chaturdashi", "hi": "अनन्त चतुर्दशी", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Bhadrapada 23, 1949", "vikram": "Bhadrapada Shukla 14, 2084", "saka_hi": "भाद्रपद 23, 1949", "vikram_hi": "भाद्रपद शुक्ल 14, 2084"}, {"date": "2027-09-17", "eng": "Vishwakarma Puja", "hi": "विश्वकर्मा पूजा", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Bhadrapada 26, 1949", "vikram": "Ashwina Krishna 01, 2084", "saka_hi": "भाद्रपद 26, 1949", "vikram_hi": "आश्विन कृष्ण 01, 2084"}, {"date": "2027-09-30", "eng": "Maharaja Agrasen Jayanti", "hi": "महाराजा अग्रसेन जयन्ती", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Ashwina 08, 1949", "vikram": "Ashwina Krishna 30, 2084", "saka_hi": "आश्विन 08, 1949", "vikram_hi": "आश्विन कृष्ण 30, 2084"}, {"date": "2027-10-07", "eng": "Dussehra (Maha Ashtami)", "hi": "दशहरा (महाष्टमी)", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Ashwina 15, 1949", "vikram": "Ashwina Shukla 08, 2084", "saka_hi": "आश्विन 15, 1949", "vikram_hi": "आश्विन शुक्ल 08, 2084"}, {"date": "2027-10-28", "eng": "Narak Chaturdashi", "hi": "नरक चतुर्दशी", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Kartika 06, 1949", "vikram": "Kartika Krishna 14, 2084", "saka_hi": "कार्तिक 06, 1949", "vikram_hi": "कार्तिक कृष्ण 14, 2084"}, {"date": "2027-10-31", "eng": "Sardar Vallabhbhai Patel & Acharya Narendra Dev Jayanti", "hi": "सरदार बल्लभ भाई पटेल एवं आचार्य नरेन्द्र देव जयंती", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Kartika 09, 1949", "vikram": "Kartika Shukla 02, 2084", "saka_hi": "कार्तिक 09, 1949", "vikram_hi": "कार्तिक शुक्ल 02, 2084"}, {"date": "2027-11-04", "eng": "Chhath Puja", "hi": "छठ पूजा पर्व", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Kartika 13, 1949", "vikram": "Kartika Shukla 06, 2084", "saka_hi": "कार्तिक 13, 1949", "vikram_hi": "कार्तिक शुक्ल 06, 2084"}, {"date": "2027-11-16", "eng": "Veerangana Uda Devi Shaheed Diwas", "hi": "वीरांगना ऊदा देवी शहीद दिवस", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Kartika 25, 1949", "vikram": "Margashirsha Krishna 03, 2084", "saka_hi": "कार्तिक 25, 1949", "vikram_hi": "मार्गशीर्ष कृष्ण 03, 2084"}, {"date": "2027-12-05", "eng": "*Urs of Hazrat Khwaja Moinuddin Chishti (R.A.)", "hi": "*हजरत ख्वाजा मुईनुद्दीन चिश्ती अजमेरी गरीब नवाज रह० का उर्स", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Agrahayana 14, 1949", "vikram": "Margashirsha Shukla 07, 2084", "saka_hi": "अग्रहायण 14, 1949", "vikram_hi": "मार्गशीर्ष शुक्ल 07, 2084"}, {"date": "2027-12-23", "eng": "Chaudhary Charan Singh's Birthday", "hi": "चौधरी चरण सिंह का जन्म दिवस", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Pausha 02, 1949", "vikram": "Pausha Krishna 11, 2084", "saka_hi": "पौष 02, 1949", "vikram_hi": "पौष कृष्ण 11, 2084"}, {"date": "2027-12-24", "eng": "Christmas Eve", "hi": "क्रिसमस ईव", "type": "rh", "sub": "Restricted Holiday (Sec. iii)", "saka": "Pausha 03, 1949", "vikram": "Pausha Krishna 12, 2084", "saka_hi": "पौष 03, 1949", "vikram_hi": "पौष कृष्ण 12, 2084"}];
+    const PANCHANG_2027 = {"2027-01-01": {"s": "Pausha 11, 1948", "sh": "पौष 11, 1948", "v": "Pausha Krishna 09, 2083", "vh": "पौष कृष्ण 09, 2083", "o": 1, "sp": ""}, "2027-01-02": {"s": "Pausha 12, 1948", "sh": "पौष 12, 1948", "v": "Pausha Shukla 15 (Purnima), 2083", "vh": "पौष शुक्ल 15 (पूर्णिमा), 2083", "o": 0, "sp": "Purnima"}, "2027-01-03": {"s": "Pausha 13, 1948", "sh": "पौष 13, 1948", "v": "Pausha Krishna 01 (Pratipada), 2083", "vh": "पौष कृष्ण 01 (प्रतिपदा), 2083", "o": 0, "sp": ""}, "2027-01-04": {"s": "Pausha 14, 1948", "sh": "पौष 14, 1948", "v": "Pausha Krishna 02 (Dwitiya), 2083", "vh": "पौष कृष्ण 02 (द्वितीया), 2083", "o": 0, "sp": ""}, "2027-01-05": {"s": "Pausha 15, 1948", "sh": "पौष 15, 1948", "v": "Pausha Krishna 02 (Dwitiya), 2083", "vh": "पौष कृष्ण 02 (द्वितीया), 2083", "o": 0, "sp": ""}, "2027-01-06": {"s": "Pausha 16, 1948", "sh": "पौष 16, 1948", "v": "Pausha Krishna 03 (Tritiya), 2083", "vh": "पौष कृष्ण 03 (तृतीया), 2083", "o": 0, "sp": ""}, "2027-01-07": {"s": "Pausha 17, 1948", "sh": "पौष 17, 1948", "v": "Pausha Krishna 04 (Chaturthi), 2083", "vh": "पौष कृष्ण 04 (चतुर्थी), 2083", "o": 0, "sp": ""}, "2027-01-08": {"s": "Pausha 18, 1948", "sh": "पौष 18, 1948", "v": "Pausha Krishna 05 (Panchami), 2083", "vh": "पौष कृष्ण 05 (पंचमी), 2083", "o": 0, "sp": ""}, "2027-01-09": {"s": "Pausha 19, 1948", "sh": "पौष 19, 1948", "v": "Pausha Krishna 06 (Shashthi), 2083", "vh": "पौष कृष्ण 06 (षष्ठी), 2083", "o": 0, "sp": ""}, "2027-01-10": {"s": "Pausha 20, 1948", "sh": "पौष 20, 1948", "v": "Pausha Krishna 07 (Saptami), 2083", "vh": "पौष कृष्ण 07 (सप्तमी), 2083", "o": 0, "sp": ""}, "2027-01-11": {"s": "Pausha 21, 1948", "sh": "पौष 21, 1948", "v": "Pausha Krishna 08 (Ashtami), 2083", "vh": "पौष कृष्ण 08 (अष्टमी), 2083", "o": 0, "sp": ""}, "2027-01-12": {"s": "Pausha 22, 1948", "sh": "पौष 22, 1948", "v": "Pausha Krishna 09 (Navami), 2083", "vh": "पौष कृष्ण 09 (नवमी), 2083", "o": 0, "sp": ""}, "2027-01-13": {"s": "Pausha 23, 1948", "sh": "पौष 23, 1948", "v": "Pausha Krishna 10 (Dashami), 2083", "vh": "पौष कृष्ण 10 (दशमी), 2083", "o": 0, "sp": ""}, "2027-01-14": {"s": "Pausha 24, 1948", "sh": "पौष 24, 1948", "v": "Pausha Shukla 06, 2083", "vh": "पौष शुक्ल 06, 2083", "o": 1, "sp": ""}, "2027-01-15": {"s": "Pausha 25, 1948", "sh": "पौष 25, 1948", "v": "Pausha Shukla 07, 2083", "vh": "पौष शुक्ल 07, 2083", "o": 1, "sp": ""}, "2027-01-16": {"s": "Pausha 26, 1948", "sh": "पौष 26, 1948", "v": "Pausha Krishna 13 (Trayodashi), 2083", "vh": "पौष कृष्ण 13 (त्रयोदशी), 2083", "o": 0, "sp": ""}, "2027-01-17": {"s": "Pausha 27, 1948", "sh": "पौष 27, 1948", "v": "Pausha Krishna 14 (Chaturdashi), 2083", "vh": "पौष कृष्ण 14 (चतुर्दशी), 2083", "o": 0, "sp": ""}, "2027-01-18": {"s": "Pausha 28, 1948", "sh": "पौष 28, 1948", "v": "Pausha Krishna 30 (Amavasya), 2083", "vh": "पौष कृष्ण 30 (अमावस्या), 2083", "o": 0, "sp": "Amavasya"}, "2027-01-19": {"s": "Pausha 29, 1948", "sh": "पौष 29, 1948", "v": "Pausha Shukla 01 (Pratipada), 2083", "vh": "पौष शुक्ल 01 (प्रतिपदा), 2083", "o": 0, "sp": ""}, "2027-01-20": {"s": "Pausha 30, 1948", "sh": "पौष 30, 1948", "v": "Pausha Shukla 03 (Tritiya), 2083", "vh": "पौष शुक्ल 03 (तृतीया), 2083", "o": 0, "sp": ""}, "2027-01-21": {"s": "Magha 01, 1948", "sh": "माघ 01, 1948", "v": "Pausha Shukla 04 (Chaturthi), 2083", "vh": "पौष शुक्ल 04 (चतुर्थी), 2083", "o": 0, "sp": ""}, "2027-01-22": {"s": "Magha 02, 1948", "sh": "माघ 02, 1948", "v": "Pausha Shukla 05 (Panchami), 2083", "vh": "पौष शुक्ल 05 (पंचमी), 2083", "o": 0, "sp": ""}, "2027-01-23": {"s": "Magha 03, 1948", "sh": "माघ 03, 1948", "v": "Magha Shukla 06 (Shashthi), 2083", "vh": "माघ शुक्ल 06 (षष्ठी), 2083", "o": 0, "sp": ""}, "2027-01-24": {"s": "Magha 04, 1948", "sh": "माघ 04, 1948", "v": "Magha Krishna 02, 2083", "vh": "माघ कृष्ण 02, 2083", "o": 1, "sp": ""}, "2027-01-25": {"s": "Magha 05, 1948", "sh": "माघ 05, 1948", "v": "Magha Shukla 08 (Ashtami), 2083", "vh": "माघ शुक्ल 08 (अष्टमी), 2083", "o": 0, "sp": ""}, "2027-01-26": {"s": "Magha 06, 1948", "sh": "माघ 6, 1948", "v": "Magha Krishna 05, 2083", "vh": "माघ कृष्ण 5, 2083", "o": 1, "sp": ""}, "2027-01-27": {"s": "Magha 07, 1948", "sh": "माघ 07, 1948", "v": "Magha Shukla 10 (Dashami), 2083", "vh": "माघ शुक्ल 10 (दशमी), 2083", "o": 0, "sp": ""}, "2027-01-28": {"s": "Magha 08, 1948", "sh": "माघ 08, 1948", "v": "Magha Shukla 11 (Ekadashi), 2083", "vh": "माघ शुक्ल 11 (एकादशी), 2083", "o": 0, "sp": "Ekadashi"}, "2027-01-29": {"s": "Magha 09, 1948", "sh": "माघ 09, 1948", "v": "Magha Shukla 12 (Dwadashi), 2083", "vh": "माघ शुक्ल 12 (द्वादशी), 2083", "o": 0, "sp": ""}, "2027-01-30": {"s": "Magha 10, 1948", "sh": "माघ 10, 1948", "v": "Magha Shukla 13 (Trayodashi), 2083", "vh": "माघ शुक्ल 13 (त्रयोदशी), 2083", "o": 0, "sp": ""}, "2027-01-31": {"s": "Magha 11, 1948", "sh": "माघ 11, 1948", "v": "Magha Shukla 14 (Chaturdashi), 2083", "vh": "माघ शुक्ल 14 (चतुर्दशी), 2083", "o": 0, "sp": ""}, "2027-02-01": {"s": "Magha 12, 1948", "sh": "माघ 12, 1948", "v": "Magha Krishna 09 (Navami), 2083", "vh": "माघ कृष्ण 09 (नवमी), 2083", "o": 0, "sp": ""}, "2027-02-02": {"s": "Magha 13, 1948", "sh": "माघ 13, 1948", "v": "Magha Krishna 10 (Dashami), 2083", "vh": "माघ कृष्ण 10 (दशमी), 2083", "o": 0, "sp": ""}, "2027-02-03": {"s": "Magha 14, 1948", "sh": "माघ 14, 1948", "v": "Magha Krishna 11 (Ekadashi), 2083", "vh": "माघ कृष्ण 11 (एकादशी), 2083", "o": 0, "sp": "Ekadashi"}, "2027-02-04": {"s": "Magha 15, 1948", "sh": "माघ 15, 1948", "v": "Magha Krishna 12 (Dwadashi), 2083", "vh": "माघ कृष्ण 12 (द्वादशी), 2083", "o": 0, "sp": ""}, "2027-02-05": {"s": "Magha 16, 1948", "sh": "माघ 16, 1948", "v": "Magha Krishna 13 (Trayodashi), 2083", "vh": "माघ कृष्ण 13 (त्रयोदशी), 2083", "o": 0, "sp": ""}, "2027-02-06": {"s": "Magha 17, 1948", "sh": "माघ 17, 1948", "v": "Magha Krishna 14 (Chaturdashi), 2083", "vh": "माघ कृष्ण 14 (चतुर्दशी), 2083", "o": 0, "sp": ""}, "2027-02-07": {"s": "Magha 18, 1948", "sh": "माघ 18, 1948", "v": "Magha Krishna 30 (Amavasya), 2083", "vh": "माघ कृष्ण 30 (अमावस्या), 2083", "o": 0, "sp": "Amavasya"}, "2027-02-08": {"s": "Magha 19, 1948", "sh": "माघ 19, 1948", "v": "Magha Shukla 01 (Pratipada), 2083", "vh": "माघ शुक्ल 01 (प्रतिपदा), 2083", "o": 0, "sp": ""}, "2027-02-09": {"s": "Magha 20, 1948", "sh": "माघ 20, 1948", "v": "Magha Shukla 02 (Dwitiya), 2083", "vh": "माघ शुक्ल 02 (द्वितीया), 2083", "o": 0, "sp": ""}, "2027-02-10": {"s": "Magha 21, 1948", "sh": "माघ 21, 1948", "v": "Magha Shukla 03 (Tritiya), 2083", "vh": "माघ शुक्ल 03 (तृतीया), 2083", "o": 0, "sp": ""}, "2027-02-11": {"s": "Magha 22, 1948", "sh": "माघ 22, 1948", "v": "Magha Shukla 05, 2083", "vh": "माघ शुक्ल 05, 2083", "o": 1, "sp": ""}, "2027-02-12": {"s": "Magha 23, 1948", "sh": "माघ 23, 1948", "v": "Magha Shukla 05 (Panchami), 2083", "vh": "माघ शुक्ल 05 (पंचमी), 2083", "o": 0, "sp": ""}, "2027-02-13": {"s": "Magha 24, 1948", "sh": "माघ 24, 1948", "v": "Magha Shukla 06 (Shashthi), 2083", "vh": "माघ शुक्ल 06 (षष्ठी), 2083", "o": 0, "sp": ""}, "2027-02-14": {"s": "Magha 25, 1948", "sh": "माघ 25, 1948", "v": "Magha Shukla 07 (Saptami), 2083", "vh": "माघ शुक्ल 07 (सप्तमी), 2083", "o": 0, "sp": ""}, "2027-02-15": {"s": "Magha 26, 1948", "sh": "माघ 26, 1948", "v": "Magha Shukla 08 (Ashtami), 2083", "vh": "माघ शुक्ल 08 (अष्टमी), 2083", "o": 0, "sp": ""}, "2027-02-16": {"s": "Magha 27, 1948", "sh": "माघ 27, 1948", "v": "Magha Shukla 10 (Dashami), 2083", "vh": "माघ शुक्ल 10 (दशमी), 2083", "o": 0, "sp": ""}, "2027-02-17": {"s": "Magha 28, 1948", "sh": "माघ 28, 1948", "v": "Magha Shukla 11 (Ekadashi), 2083", "vh": "माघ शुक्ल 11 (एकादशी), 2083", "o": 0, "sp": "Ekadashi"}, "2027-02-18": {"s": "Magha 29, 1948", "sh": "माघ 29, 1948", "v": "Magha Shukla 12 (Dwadashi), 2083", "vh": "माघ शुक्ल 12 (द्वादशी), 2083", "o": 0, "sp": ""}, "2027-02-19": {"s": "Magha 30, 1948", "sh": "माघ 30, 1948", "v": "Magha Shukla 13 (Trayodashi), 2083", "vh": "माघ शुक्ल 13 (त्रयोदशी), 2083", "o": 0, "sp": ""}, "2027-02-20": {"s": "Phalguna 01, 1948", "sh": "फाल्गुन 01, 1948", "v": "Magha Shukla 14, 2083", "vh": "माघ शुक्ल 14, 2083", "o": 1, "sp": ""}, "2027-02-21": {"s": "Phalguna 02, 1948", "sh": "फाल्गुन 02, 1948", "v": "Magha Shukla 15 (Purnima), 2083", "vh": "माघ शुक्ल 15 (पूर्णिमा), 2083", "o": 0, "sp": "Purnima"}, "2027-02-22": {"s": "Phalguna 03, 1948", "sh": "फाल्गुन 03, 1948", "v": "Phalguna Krishna 01 (Pratipada), 2083", "vh": "फाल्गुन कृष्ण 01 (प्रतिपदा), 2083", "o": 0, "sp": ""}, "2027-02-23": {"s": "Phalguna 04, 1948", "sh": "फाल्गुन 04, 1948", "v": "Phalguna Krishna 02 (Dwitiya), 2083", "vh": "फाल्गुन कृष्ण 02 (द्वितीया), 2083", "o": 0, "sp": ""}, "2027-02-24": {"s": "Phalguna 05, 1948", "sh": "फाल्गुन 05, 1948", "v": "Phalguna Krishna 03 (Tritiya), 2083", "vh": "फाल्गुन कृष्ण 03 (तृतीया), 2083", "o": 0, "sp": ""}, "2027-02-25": {"s": "Phalguna 06, 1948", "sh": "फाल्गुन 06, 1948", "v": "Phalguna Krishna 04 (Chaturthi), 2083", "vh": "फाल्गुन कृष्ण 04 (चतुर्थी), 2083", "o": 0, "sp": ""}, "2027-02-26": {"s": "Phalguna 07, 1948", "sh": "फाल्गुन 07, 1948", "v": "Phalguna Krishna 04 (Chaturthi), 2083", "vh": "फाल्गुन कृष्ण 04 (चतुर्थी), 2083", "o": 0, "sp": ""}, "2027-02-27": {"s": "Phalguna 08, 1948", "sh": "फाल्गुन 08, 1948", "v": "Phalguna Krishna 05 (Panchami), 2083", "vh": "फाल्गुन कृष्ण 05 (पंचमी), 2083", "o": 0, "sp": ""}, "2027-02-28": {"s": "Phalguna 09, 1948", "sh": "फाल्गुन 09, 1948", "v": "Phalguna Krishna 06 (Shashthi), 2083", "vh": "फाल्गुन कृष्ण 06 (षष्ठी), 2083", "o": 0, "sp": ""}, "2027-03-01": {"s": "Phalguna 10, 1948", "sh": "फाल्गुन 10, 1948", "v": "Phalguna Shukla 04 (Chaturthi), 2083", "vh": "फाल्गुन शुक्ल 04 (चतुर्थी), 2083", "o": 0, "sp": ""}, "2027-03-02": {"s": "Phalguna 11, 1948", "sh": "फाल्गुन 11, 1948", "v": "Phalguna Shukla 05 (Panchami), 2083", "vh": "फाल्गुन शुक्ल 05 (पंचमी), 2083", "o": 0, "sp": ""}, "2027-03-03": {"s": "Phalguna 12, 1948", "sh": "फाल्गुन 12, 1948", "v": "Phalguna Shukla 06 (Shashthi), 2083", "vh": "फाल्गुन शुक्ल 06 (षष्ठी), 2083", "o": 0, "sp": ""}, "2027-03-04": {"s": "Phalguna 13, 1948", "sh": "फाल्गुन 13, 1948", "v": "Phalguna Shukla 07 (Saptami), 2083", "vh": "फाल्गुन शुक्ल 07 (सप्तमी), 2083", "o": 0, "sp": ""}, "2027-03-05": {"s": "Phalguna 14, 1948", "sh": "फाल्गुन 14, 1948", "v": "Phalguna Krishna 12, 2083", "vh": "फाल्गुन कृष्ण 12, 2083", "o": 1, "sp": ""}, "2027-03-06": {"s": "Phalguna 15, 1948", "sh": "फाल्गुन 15, 1948", "v": "Phalguna Krishna 13, 2083", "vh": "फाल्गुन कृष्ण 13, 2083", "o": 1, "sp": ""}, "2027-03-07": {"s": "Phalguna 16, 1948", "sh": "फाल्गुन 16, 1948", "v": "Phalguna Shukla 11 (Ekadashi), 2083", "vh": "फाल्गुन शुक्ल 11 (एकादशी), 2083", "o": 0, "sp": "Ekadashi"}, "2027-03-08": {"s": "Phalguna 17, 1948", "sh": "फाल्गुन 17, 1948", "v": "Phalguna Shukla 12 (Dwadashi), 2083", "vh": "फाल्गुन शुक्ल 12 (द्वादशी), 2083", "o": 0, "sp": ""}, "2027-03-09": {"s": "Phalguna 18, 1948", "sh": "फाल्गुन 18, 1948", "v": "Phalguna Shukla 13 (Trayodashi), 2083", "vh": "फाल्गुन शुक्ल 13 (त्रयोदशी), 2083", "o": 0, "sp": ""}, "2027-03-10": {"s": "Phalguna 19, 1948", "sh": "फाल्गुन 19, 1948", "v": "Phalguna Shukla 02, 2083", "vh": "फाल्गुन शुक्ल 2, 2083", "o": 1, "sp": ""}, "2027-03-11": {"s": "Phalguna 20, 1948", "sh": "फाल्गुन 20, 2048*", "v": "Phalguna Shukla 03, 2083", "vh": "फाल्गुन शुक्ल 03, 2083", "o": 1, "sp": ""}, "2027-03-12": {"s": "Phalguna 21, 1948", "sh": "फाल्गुन 21, 1948", "v": "Phalguna Shukla 15 (Purnima), 2083", "vh": "फाल्गुन शुक्ल 15 (पूर्णिमा), 2083", "o": 0, "sp": "Purnima"}, "2027-03-13": {"s": "Phalguna 22, 1948", "sh": "फाल्गुन 22, 1948", "v": "Phalguna Krishna 01 (Pratipada), 2083", "vh": "फाल्गुन कृष्ण 01 (प्रतिपदा), 2083", "o": 0, "sp": ""}, "2027-03-14": {"s": "Phalguna 23, 1948", "sh": "फाल्गुन 23, 1948", "v": "Phalguna Krishna 02 (Dwitiya), 2083", "vh": "फाल्गुन कृष्ण 02 (द्वितीया), 2083", "o": 0, "sp": ""}, "2027-03-15": {"s": "Phalguna 24, 1948", "sh": "फाल्गुन 24, 1948", "v": "Phalguna Krishna 03 (Tritiya), 2083", "vh": "फाल्गुन कृष्ण 03 (तृतीया), 2083", "o": 0, "sp": ""}, "2027-03-16": {"s": "Phalguna 25, 1948", "sh": "फाल्गुन 25, 1948", "v": "Phalguna Krishna 04 (Chaturthi), 2083", "vh": "फाल्गुन कृष्ण 04 (चतुर्थी), 2083", "o": 0, "sp": ""}, "2027-03-17": {"s": "Phalguna 26, 1948", "sh": "फाल्गुन 26, 1948", "v": "Phalguna Krishna 05 (Panchami), 2083", "vh": "फाल्गुन कृष्ण 05 (पंचमी), 2083", "o": 0, "sp": ""}, "2027-03-18": {"s": "Phalguna 27, 1948", "sh": "फाल्गुन 27, 1948", "v": "Phalguna Krishna 06 (Shashthi), 2083", "vh": "फाल्गुन कृष्ण 06 (षष्ठी), 2083", "o": 0, "sp": ""}, "2027-03-19": {"s": "Phalguna 28, 1948", "sh": "फाल्गुन 28, 1948", "v": "Phalguna Krishna 07 (Saptami), 2083", "vh": "फाल्गुन कृष्ण 07 (सप्तमी), 2083", "o": 0, "sp": ""}, "2027-03-20": {"s": "Phalguna 29, 1948", "sh": "फाल्गुन 29, 1948", "v": "Phalguna Krishna 08 (Ashtami), 2083", "vh": "फाल्गुन कृष्ण 08 (अष्टमी), 2083", "o": 0, "sp": ""}, "2027-03-21": {"s": "Phalguna 30, 1948", "sh": "फाल्गुन 30, 1948", "v": "Phalguna Krishna 09 (Navami), 2083", "vh": "फाल्गुन कृष्ण 09 (नवमी), 2083", "o": 0, "sp": ""}, "2027-03-22": {"s": "Chaitra 01, 1949", "sh": "चैत्र 01, 1949", "v": "Phalguna Shukla 15, 2083", "vh": "फाल्गुन शुक्ल 15, 2083", "o": 1, "sp": "Purnima"}, "2027-03-23": {"s": "Chaitra 02, 1949", "sh": "चैत्र 02, 1949", "v": "Chaitra Krishna 01, 2083", "vh": "चैत्र कृष्ण 01, 2083", "o": 1, "sp": ""}, "2027-03-24": {"s": "Chaitra 03, 1949", "sh": "चैत्र 03, 1949", "v": "Chaitra Krishna 02, 2083", "vh": "चैत्र कृष्ण 2, 2083", "o": 1, "sp": ""}, "2027-03-25": {"s": "Chaitra 04, 1949", "sh": "चैत्र 04, 1949", "v": "Chaitra Krishna 13 (Trayodashi), 2083", "vh": "चैत्र कृष्ण 13 (त्रयोदशी), 2083", "o": 0, "sp": ""}, "2027-03-26": {"s": "Chaitra 05, 1949", "sh": "चैत्र 05, 1949", "v": "Chaitra Krishna 04, 2083", "vh": "चैत्र कृष्ण 4, 2083", "o": 1, "sp": ""}, "2027-03-27": {"s": "Chaitra 06, 1949", "sh": "चैत्र 06, 1949", "v": "Chaitra Krishna 05, 2083", "vh": "चैत्र कृष्ण 05, 2083", "o": 1, "sp": ""}, "2027-03-28": {"s": "Chaitra 07, 1949", "sh": "चैत्र 07, 1949", "v": "Chaitra Shukla 01 (Pratipada), 2083", "vh": "चैत्र शुक्ल 01 (प्रतिपदा), 2083", "o": 0, "sp": ""}, "2027-03-29": {"s": "Chaitra 08, 1949", "sh": "चैत्र 08, 1949", "v": "Chaitra Krishna 07, 2083", "vh": "चैत्र कृष्ण 07, 2083", "o": 1, "sp": ""}, "2027-03-30": {"s": "Chaitra 09, 1949", "sh": "चैत्र 09, 1949", "v": "Chaitra Shukla 04 (Chaturthi), 2083", "vh": "चैत्र शुक्ल 04 (चतुर्थी), 2083", "o": 0, "sp": ""}, "2027-03-31": {"s": "Chaitra 10, 1949", "sh": "चैत्र 10, 1949", "v": "Chaitra Shukla 05 (Panchami), 2083", "vh": "चैत्र शुक्ल 05 (पंचमी), 2083", "o": 0, "sp": ""}, "2027-04-01": {"s": "Chaitra 11, 1949", "sh": "चैत्र 11, 1949", "v": "Chaitra Krishna 10, 2083", "vh": "चैत्र कृष्ण 10, 2083", "o": 1, "sp": ""}, "2027-04-02": {"s": "Chaitra 12, 1949", "sh": "चैत्र 12, 1949", "v": "Chaitra Krishna 01 (Pratipada), 2083", "vh": "चैत्र कृष्ण 01 (प्रतिपदा), 2083", "o": 0, "sp": ""}, "2027-04-03": {"s": "Chaitra 13, 1949", "sh": "चैत्र 13, 1949", "v": "Chaitra Krishna 02 (Dwitiya), 2083", "vh": "चैत्र कृष्ण 02 (द्वितीया), 2083", "o": 0, "sp": ""}, "2027-04-04": {"s": "Chaitra 14, 1949", "sh": "चैत्र 14, 1949", "v": "Chaitra Krishna 03 (Tritiya), 2083", "vh": "चैत्र कृष्ण 03 (तृतीया), 2083", "o": 0, "sp": ""}, "2027-04-05": {"s": "Chaitra 15, 1949", "sh": "चैत्र 15, 1949", "v": "Chaitra Krishna 14, 2083", "vh": "चैत्र कृष्ण 14, 2083", "o": 1, "sp": "Chaturdashi"}, "2027-04-06": {"s": "Chaitra 16, 1949", "sh": "चैत्र 16, 1949", "v": "Chaitra Krishna 05 (Panchami), 2083", "vh": "चैत्र कृष्ण 05 (पंचमी), 2083", "o": 0, "sp": ""}, "2027-04-07": {"s": "Chaitra 17, 1949", "sh": "चैत्र 17, 1949", "v": "Chaitra Shukla 01, 2084", "vh": "चैत्र शुक्ल 01, 2084", "o": 1, "sp": ""}, "2027-04-08": {"s": "Chaitra 18, 1949", "sh": "चैत्र 18, 1949", "v": "Chaitra Krishna 07 (Saptami), 2084", "vh": "चैत्र कृष्ण 07 (सप्तमी), 2084", "o": 0, "sp": ""}, "2027-04-09": {"s": "Chaitra 19, 1949", "sh": "चैत्र 19, 1949", "v": "Chaitra Krishna 08 (Ashtami), 2084", "vh": "चैत्र कृष्ण 08 (अष्टमी), 2084", "o": 0, "sp": ""}, "2027-04-10": {"s": "Chaitra 20, 1949", "sh": "चैत्र 20, 1949", "v": "Chaitra Krishna 09 (Navami), 2084", "vh": "चैत्र कृष्ण 09 (नवमी), 2084", "o": 0, "sp": ""}, "2027-04-11": {"s": "Chaitra 21, 1949", "sh": "चैत्र 21, 1949", "v": "Chaitra Krishna 10 (Dashami), 2084", "vh": "चैत्र कृष्ण 10 (दशमी), 2084", "o": 0, "sp": ""}, "2027-04-12": {"s": "Chaitra 22, 1949", "sh": "चैत्र 22, 1949", "v": "Chaitra Krishna 11 (Ekadashi), 2084", "vh": "चैत्र कृष्ण 11 (एकादशी), 2084", "o": 0, "sp": "Ekadashi"}, "2027-04-13": {"s": "Chaitra 23, 1949", "sh": "चैत्र 23, 1949", "v": "Chaitra Krishna 11 (Ekadashi), 2084", "vh": "चैत्र कृष्ण 11 (एकादशी), 2084", "o": 0, "sp": "Ekadashi"}, "2027-04-14": {"s": "Chaitra 24, 1949", "sh": "चैत्र 24, 1949", "v": "Chaitra Shukla 08, 2084", "vh": "चैत्र शुक्ल 8, 2084", "o": 1, "sp": ""}, "2027-04-15": {"s": "Chaitra 25, 1949", "sh": "चैत्र 25, 1949", "v": "Chaitra Shukla 09, 2084", "vh": "चैत्र शुक्ल 9, 2084", "o": 1, "sp": ""}, "2027-04-16": {"s": "Chaitra 26, 1949", "sh": "चैत्र 26, 1949", "v": "Chaitra Krishna 30 (Amavasya), 2084", "vh": "चैत्र कृष्ण 30 (अमावस्या), 2084", "o": 0, "sp": "Amavasya"}, "2027-04-17": {"s": "Chaitra 27, 1949", "sh": "चैत्र 27, 1949", "v": "Chaitra Shukla 11, 2084", "vh": "चैत्र शुक्ल 11, 2084", "o": 1, "sp": "Ekadashi"}, "2027-04-18": {"s": "Chaitra 28, 1949", "sh": "चैत्र 28, 1949", "v": "Chaitra Shukla 02 (Dwitiya), 2084", "vh": "चैत्र शुक्ल 02 (द्वितीया), 2084", "o": 0, "sp": ""}, "2027-04-19": {"s": "Chaitra 29, 1949", "sh": "चैत्र 29, 1949", "v": "Chaitra Shukla 13, 2084", "vh": "चैत्र शुक्ल 13, 2084", "o": 1, "sp": ""}, "2027-04-20": {"s": "Chaitra 30, 1949", "sh": "चैत्र 30, 1949", "v": "Chaitra Shukla 04 (Chaturthi), 2084", "vh": "चैत्र शुक्ल 04 (चतुर्थी), 2084", "o": 0, "sp": ""}, "2027-04-21": {"s": "Vaishakha 01, 1949", "sh": "वैशाख 01, 1949", "v": "Vaishakha Shukla 05 (Panchami), 2084", "vh": "वैशाख शुक्ल 05 (पंचमी), 2084", "o": 0, "sp": ""}, "2027-04-22": {"s": "Vaishakha 02, 1949", "sh": "वैशाख 02, 1949", "v": "Vaishakha Shukla 06 (Shashthi), 2084", "vh": "वैशाख शुक्ल 06 (षष्ठी), 2084", "o": 0, "sp": ""}, "2027-04-23": {"s": "Vaishakha 03, 1949", "sh": "वैशाख 03, 1949", "v": "Vaishakha Shukla 07 (Saptami), 2084", "vh": "वैशाख शुक्ल 07 (सप्तमी), 2084", "o": 0, "sp": ""}, "2027-04-24": {"s": "Vaishakha 04, 1949", "sh": "वैशाख 04, 1949", "v": "Vaishakha Shukla 08 (Ashtami), 2084", "vh": "वैशाख शुक्ल 08 (अष्टमी), 2084", "o": 0, "sp": ""}, "2027-04-25": {"s": "Vaishakha 05, 1949", "sh": "वैशाख 05, 1949", "v": "Vaishakha Shukla 10 (Dashami), 2084", "vh": "वैशाख शुक्ल 10 (दशमी), 2084", "o": 0, "sp": ""}, "2027-04-26": {"s": "Vaishakha 06, 1949", "sh": "वैशाख 06, 1949", "v": "Vaishakha Shukla 11 (Ekadashi), 2084", "vh": "वैशाख शुक्ल 11 (एकादशी), 2084", "o": 0, "sp": "Ekadashi"}, "2027-04-27": {"s": "Vaishakha 07, 1949", "sh": "वैशाख 07, 1949", "v": "Vaishakha Shukla 12 (Dwadashi), 2084", "vh": "वैशाख शुक्ल 12 (द्वादशी), 2084", "o": 0, "sp": ""}, "2027-04-28": {"s": "Vaishakha 08, 1949", "sh": "वैशाख 08, 1949", "v": "Vaishakha Shukla 13 (Trayodashi), 2084", "vh": "वैशाख शुक्ल 13 (त्रयोदशी), 2084", "o": 0, "sp": ""}, "2027-04-29": {"s": "Vaishakha 09, 1949", "sh": "वैशाख 09, 1949", "v": "Vaishakha Shukla 14 (Chaturdashi), 2084", "vh": "वैशाख शुक्ल 14 (चतुर्दशी), 2084", "o": 0, "sp": ""}, "2027-04-30": {"s": "Vaishakha 10, 1949", "sh": "वैशाख 10, 1949", "v": "Vaishakha Shukla 15 (Purnima), 2084", "vh": "वैशाख शुक्ल 15 (पूर्णिमा), 2084", "o": 0, "sp": "Purnima"}, "2027-05-01": {"s": "Vaishakha 11, 1949", "sh": "वैशाख 11, 1949", "v": "Vaishakha Krishna 11 (Ekadashi), 2084", "vh": "वैशाख कृष्ण 11 (एकादशी), 2084", "o": 0, "sp": "Ekadashi"}, "2027-05-02": {"s": "Vaishakha 12, 1949", "sh": "वैशाख 12, 1949", "v": "Vaishakha Krishna 12 (Dwadashi), 2084", "vh": "वैशाख कृष्ण 12 (द्वादशी), 2084", "o": 0, "sp": ""}, "2027-05-03": {"s": "Vaishakha 13, 1949", "sh": "वैशाख 13, 1949", "v": "Vaishakha Krishna 12 (Dwadashi), 2084", "vh": "वैशाख कृष्ण 12 (द्वादशी), 2084", "o": 0, "sp": ""}, "2027-05-04": {"s": "Vaishakha 14, 1949", "sh": "वैशाख 14, 1949", "v": "Vaishakha Krishna 13 (Trayodashi), 2084", "vh": "वैशाख कृष्ण 13 (त्रयोदशी), 2084", "o": 0, "sp": ""}, "2027-05-05": {"s": "Vaishakha 15, 1949", "sh": "वैशाख 15, 1949", "v": "Vaishakha Krishna 14 (Chaturdashi), 2084", "vh": "वैशाख कृष्ण 14 (चतुर्दशी), 2084", "o": 0, "sp": ""}, "2027-05-06": {"s": "Vaishakha 16, 1949", "sh": "वैशाख 16, 1949", "v": "Vaishakha Krishna 30 (Amavasya), 2084", "vh": "वैशाख कृष्ण 30 (अमावस्या), 2084", "o": 0, "sp": "Amavasya"}, "2027-05-07": {"s": "Vaishakha 17, 1949", "sh": "वैशाख 17, 1949", "v": "Vaishakha Shukla 01 (Pratipada), 2084", "vh": "वैशाख शुक्ल 01 (प्रतिपदा), 2084", "o": 0, "sp": ""}, "2027-05-08": {"s": "Vaishakha 18, 1949", "sh": "वैशाख 18, 1949", "v": "Vaishakha Shukla 02, 2084", "vh": "वैशाख शुक्ल 02, 2084", "o": 1, "sp": ""}, "2027-05-09": {"s": "Vaishakha 19, 1949", "sh": "वैशाख 19, 1949", "v": "Vaishakha Shukla 03, 2084", "vh": "वैशाख शुक्ल 03, 2084", "o": 1, "sp": ""}, "2027-05-10": {"s": "Vaishakha 20, 1949", "sh": "वैशाख 20, 1949", "v": "Vaishakha Shukla 04 (Chaturthi), 2084", "vh": "वैशाख शुक्ल 04 (चतुर्थी), 2084", "o": 0, "sp": ""}, "2027-05-11": {"s": "Vaishakha 21, 1949", "sh": "वैशाख 21, 1949", "v": "Vaishakha Shukla 05 (Panchami), 2084", "vh": "वैशाख शुक्ल 05 (पंचमी), 2084", "o": 0, "sp": ""}, "2027-05-12": {"s": "Vaishakha 22, 1949", "sh": "वैशाख 22, 1949", "v": "Vaishakha Shukla 06 (Shashthi), 2084", "vh": "वैशाख शुक्ल 06 (षष्ठी), 2084", "o": 0, "sp": ""}, "2027-05-13": {"s": "Vaishakha 23, 1949", "sh": "वैशाख 23, 1949", "v": "Vaishakha Shukla 07 (Saptami), 2084", "vh": "वैशाख शुक्ल 07 (सप्तमी), 2084", "o": 0, "sp": ""}, "2027-05-14": {"s": "Vaishakha 24, 1949", "sh": "वैशाख 24, 1949", "v": "Vaishakha Shukla 09 (Navami), 2084", "vh": "वैशाख शुक्ल 09 (नवमी), 2084", "o": 0, "sp": ""}, "2027-05-15": {"s": "Vaishakha 25, 1949", "sh": "वैशाख 25, 1949", "v": "Vaishakha Shukla 10 (Dashami), 2084", "vh": "वैशाख शुक्ल 10 (दशमी), 2084", "o": 0, "sp": ""}, "2027-05-16": {"s": "Vaishakha 26, 1949", "sh": "वैशाख 26, 1949", "v": "Vaishakha Shukla 11 (Ekadashi), 2084", "vh": "वैशाख शुक्ल 11 (एकादशी), 2084", "o": 0, "sp": "Ekadashi"}, "2027-05-17": {"s": "Vaishakha 27, 1949", "sh": "वैशाख 27, 1949", "v": "Vaishakha Shukla 12, 2084", "vh": "वैशाख शुक्ल 12, 2084", "o": 1, "sp": ""}, "2027-05-18": {"s": "Vaishakha 28, 1949", "sh": "वैशाख 28, 1949", "v": "Vaishakha Shukla 13, 2084", "vh": "वैशाख शुक्ल 13, 2084", "o": 1, "sp": ""}, "2027-05-19": {"s": "Vaishakha 29, 1949", "sh": "वैशाख 29, 1949", "v": "Vaishakha Shukla 14 (Chaturdashi), 2084", "vh": "वैशाख शुक्ल 14 (चतुर्दशी), 2084", "o": 0, "sp": ""}, "2027-05-20": {"s": "Vaishakha 30, 1949", "sh": "वैशाख 30, 1949", "v": "Vaishakha Shukla 15, 2084", "vh": "वैशाख शुक्ल 15, 2084", "o": 1, "sp": "Purnima"}, "2027-05-21": {"s": "Vaishakha 31, 1949", "sh": "वैशाख 31, 1949", "v": "Jyeshtha Krishna 01 (Pratipada), 2084", "vh": "ज्येष्ठ कृष्ण 01 (प्रतिपदा), 2084", "o": 0, "sp": ""}, "2027-05-22": {"s": "Jyeshtha 01, 1949", "sh": "ज्येष्ठ 01, 1949", "v": "Jyeshtha Krishna 02 (Dwitiya), 2084", "vh": "ज्येष्ठ कृष्ण 02 (द्वितीया), 2084", "o": 0, "sp": ""}, "2027-05-23": {"s": "Jyeshtha 02, 1949", "sh": "ज्येष्ठ 02, 1949", "v": "Jyeshtha Krishna 03 (Tritiya), 2084", "vh": "ज्येष्ठ कृष्ण 03 (तृतीया), 2084", "o": 0, "sp": ""}, "2027-05-24": {"s": "Jyeshtha 03, 1949", "sh": "ज्येष्ठ 03, 1949", "v": "Jyeshtha Krishna 04 (Chaturthi), 2084", "vh": "ज्येष्ठ कृष्ण 04 (चतुर्थी), 2084", "o": 0, "sp": ""}, "2027-05-25": {"s": "Jyeshtha 04, 1949", "sh": "ज्येष्ठ 04, 1949", "v": "Jyeshtha Krishna 05 (Panchami), 2084", "vh": "ज्येष्ठ कृष्ण 05 (पंचमी), 2084", "o": 0, "sp": ""}, "2027-05-26": {"s": "Jyeshtha 05, 1949", "sh": "ज्येष्ठ 05, 1949", "v": "Jyeshtha Krishna 06 (Shashthi), 2084", "vh": "ज्येष्ठ कृष्ण 06 (षष्ठी), 2084", "o": 0, "sp": ""}, "2027-05-27": {"s": "Jyeshtha 06, 1949", "sh": "ज्येष्ठ 06, 1949", "v": "Jyeshtha Krishna 07 (Saptami), 2084", "vh": "ज्येष्ठ कृष्ण 07 (सप्तमी), 2084", "o": 0, "sp": ""}, "2027-05-28": {"s": "Jyeshtha 07, 1949", "sh": "ज्येष्ठ 07, 1949", "v": "Jyeshtha Krishna 08 (Ashtami), 2084", "vh": "ज्येष्ठ कृष्ण 08 (अष्टमी), 2084", "o": 0, "sp": ""}, "2027-05-29": {"s": "Jyeshtha 08, 1949", "sh": "ज्येष्ठ 08, 1949", "v": "Jyeshtha Krishna 09 (Navami), 2084", "vh": "ज्येष्ठ कृष्ण 09 (नवमी), 2084", "o": 0, "sp": ""}, "2027-05-30": {"s": "Jyeshtha 09, 1949", "sh": "ज्येष्ठ 09, 1949", "v": "Jyeshtha Krishna 10 (Dashami), 2084", "vh": "ज्येष्ठ कृष्ण 10 (दशमी), 2084", "o": 0, "sp": ""}, "2027-05-31": {"s": "Jyeshtha 10, 1949", "sh": "ज्येष्ठ 10, 1949", "v": "Jyeshtha Krishna 11 (Ekadashi), 2084", "vh": "ज्येष्ठ कृष्ण 11 (एकादशी), 2084", "o": 0, "sp": "Ekadashi"}, "2027-06-01": {"s": "Jyeshtha 11, 1949", "sh": "ज्येष्ठ 11, 1949", "v": "Jyeshtha Shukla 06 (Shashthi), 2084", "vh": "ज्येष्ठ शुक्ल 06 (षष्ठी), 2084", "o": 0, "sp": ""}, "2027-06-02": {"s": "Jyeshtha 12, 1949", "sh": "ज्येष्ठ 12, 1949", "v": "Jyeshtha Shukla 07 (Saptami), 2084", "vh": "ज्येष्ठ शुक्ल 07 (सप्तमी), 2084", "o": 0, "sp": ""}, "2027-06-03": {"s": "Jyeshtha 13, 1949", "sh": "ज्येष्ठ 13, 1949", "v": "Jyeshtha Shukla 08 (Ashtami), 2084", "vh": "ज्येष्ठ शुक्ल 08 (अष्टमी), 2084", "o": 0, "sp": ""}, "2027-06-04": {"s": "Jyeshtha 14, 1949", "sh": "ज्येष्ठ 14, 1949", "v": "Jyeshtha Shukla 09 (Navami), 2084", "vh": "ज्येष्ठ शुक्ल 09 (नवमी), 2084", "o": 0, "sp": ""}, "2027-06-05": {"s": "Jyeshtha 15, 1949", "sh": "ज्येष्ठ 15, 1949", "v": "Jyeshtha Shukla 10 (Dashami), 2084", "vh": "ज्येष्ठ शुक्ल 10 (दशमी), 2084", "o": 0, "sp": ""}, "2027-06-06": {"s": "Jyeshtha 16, 1949", "sh": "ज्येष्ठ 16, 1949", "v": "Jyeshtha Shukla 11 (Ekadashi), 2084", "vh": "ज्येष्ठ शुक्ल 11 (एकादशी), 2084", "o": 0, "sp": "Ekadashi"}, "2027-06-07": {"s": "Jyeshtha 17, 1949", "sh": "ज्येष्ठ 17, 1949", "v": "Jyeshtha Shukla 12 (Dwadashi), 2084", "vh": "ज्येष्ठ शुक्ल 12 (द्वादशी), 2084", "o": 0, "sp": ""}, "2027-06-08": {"s": "Jyeshtha 18, 1949", "sh": "ज्येष्ठ 18, 1949", "v": "Jyeshtha Shukla 13 (Trayodashi), 2084", "vh": "ज्येष्ठ शुक्ल 13 (त्रयोदशी), 2084", "o": 0, "sp": ""}, "2027-06-09": {"s": "Jyeshtha 19, 1949", "sh": "ज्येष्ठ 19, 1949", "v": "Jyeshtha Shukla 15 (Purnima), 2084", "vh": "ज्येष्ठ शुक्ल 15 (पूर्णिमा), 2084", "o": 0, "sp": "Purnima"}, "2027-06-10": {"s": "Jyeshtha 20, 1949", "sh": "ज्येष्ठ 20, 1949", "v": "Jyeshtha Krishna 01 (Pratipada), 2084", "vh": "ज्येष्ठ कृष्ण 01 (प्रतिपदा), 2084", "o": 0, "sp": ""}, "2027-06-11": {"s": "Jyeshtha 21, 1949", "sh": "ज्येष्ठ 21, 1949", "v": "Jyeshtha Krishna 02 (Dwitiya), 2084", "vh": "ज्येष्ठ कृष्ण 02 (द्वितीया), 2084", "o": 0, "sp": ""}, "2027-06-12": {"s": "Jyeshtha 22, 1949", "sh": "ज्येष्ठ 22, 1949", "v": "Jyeshtha Krishna 03 (Tritiya), 2084", "vh": "ज्येष्ठ कृष्ण 03 (तृतीया), 2084", "o": 0, "sp": ""}, "2027-06-13": {"s": "Jyeshtha 23, 1949", "sh": "ज्येष्ठ 23, 1949", "v": "Jyeshtha Krishna 04 (Chaturthi), 2084", "vh": "ज्येष्ठ कृष्ण 04 (चतुर्थी), 2084", "o": 0, "sp": ""}, "2027-06-14": {"s": "Jyeshtha 24, 1949", "sh": "ज्येष्ठ 24, 1949", "v": "Jyeshtha Krishna 05 (Panchami), 2084", "vh": "ज्येष्ठ कृष्ण 05 (पंचमी), 2084", "o": 0, "sp": ""}, "2027-06-15": {"s": "Jyeshtha 25, 1949", "sh": "ज्येष्ठ 25, 1949", "v": "Jyeshtha Shukla 12, 2084", "vh": "ज्येष्ठ शुक्ल 12, 2084", "o": 1, "sp": ""}, "2027-06-16": {"s": "Jyeshtha 26, 1949", "sh": "ज्येष्ठ 26, 1949", "v": "Jyeshtha Shukla 13, 2084", "vh": "ज्येष्ठ शुक्ल 13, 2084", "o": 1, "sp": ""}, "2027-06-17": {"s": "Jyeshtha 27, 1949", "sh": "ज्येष्ठ 27, 1949", "v": "Jyeshtha Krishna 08 (Ashtami), 2084", "vh": "ज्येष्ठ कृष्ण 08 (अष्टमी), 2084", "o": 0, "sp": ""}, "2027-06-18": {"s": "Jyeshtha 28, 1949", "sh": "ज्येष्ठ 28, 1949", "v": "Jyeshtha Krishna 09 (Navami), 2084", "vh": "ज्येष्ठ कृष्ण 09 (नवमी), 2084", "o": 0, "sp": ""}, "2027-06-19": {"s": "Jyeshtha 29, 1949", "sh": "ज्येष्ठ 29, 1949", "v": "Jyeshtha Krishna 10 (Dashami), 2084", "vh": "ज्येष्ठ कृष्ण 10 (दशमी), 2084", "o": 0, "sp": ""}, "2027-06-20": {"s": "Jyeshtha 30, 1949", "sh": "ज्येष्ठ 30, 1949", "v": "Ashadha Krishna 11 (Ekadashi), 2084", "vh": "आषाढ़ कृष्ण 11 (एकादशी), 2084", "o": 0, "sp": "Ekadashi"}, "2027-06-21": {"s": "Jyeshtha 31, 1949", "sh": "ज्येष्ठ 31, 1949", "v": "Ashadha Krishna 12 (Dwadashi), 2084", "vh": "आषाढ़ कृष्ण 12 (द्वादशी), 2084", "o": 0, "sp": ""}, "2027-06-22": {"s": "Ashadha 01, 1949", "sh": "आषाढ़ 01, 1949", "v": "Ashadha Krishna 13 (Trayodashi), 2084", "vh": "आषाढ़ कृष्ण 13 (त्रयोदशी), 2084", "o": 0, "sp": ""}, "2027-06-23": {"s": "Ashadha 02, 1949", "sh": "आषाढ़ 02, 1949", "v": "Ashadha Krishna 14 (Chaturdashi), 2084", "vh": "आषाढ़ कृष्ण 14 (चतुर्दशी), 2084", "o": 0, "sp": ""}, "2027-06-24": {"s": "Ashadha 03, 1949", "sh": "आषाढ़ 03, 1949", "v": "Ashadha Krishna 30 (Amavasya), 2084", "vh": "आषाढ़ कृष्ण 30 (अमावस्या), 2084", "o": 0, "sp": "Amavasya"}, "2027-06-25": {"s": "Ashadha 04, 1949", "sh": "आषाढ़ 04, 1949", "v": "Ashadha Krishna 30 (Amavasya), 2084", "vh": "आषाढ़ कृष्ण 30 (अमावस्या), 2084", "o": 0, "sp": "Amavasya"}, "2027-06-26": {"s": "Ashadha 05, 1949", "sh": "आषाढ़ 05, 1949", "v": "Ashadha Shukla 01 (Pratipada), 2084", "vh": "आषाढ़ शुक्ल 01 (प्रतिपदा), 2084", "o": 0, "sp": ""}, "2027-06-27": {"s": "Ashadha 06, 1949", "sh": "आषाढ़ 06, 1949", "v": "Ashadha Shukla 02 (Dwitiya), 2084", "vh": "आषाढ़ शुक्ल 02 (द्वितीया), 2084", "o": 0, "sp": ""}, "2027-06-28": {"s": "Ashadha 07, 1949", "sh": "आषाढ़ 07, 1949", "v": "Ashadha Shukla 03 (Tritiya), 2084", "vh": "आषाढ़ शुक्ल 03 (तृतीया), 2084", "o": 0, "sp": ""}, "2027-06-29": {"s": "Ashadha 08, 1949", "sh": "आषाढ़ 08, 1949", "v": "Ashadha Shukla 04 (Chaturthi), 2084", "vh": "आषाढ़ शुक्ल 04 (चतुर्थी), 2084", "o": 0, "sp": ""}, "2027-06-30": {"s": "Ashadha 09, 1949", "sh": "आषाढ़ 09, 1949", "v": "Ashadha Shukla 05 (Panchami), 2084", "vh": "आषाढ़ शुक्ल 05 (पंचमी), 2084", "o": 0, "sp": ""}, "2027-07-01": {"s": "Ashadha 10, 1949", "sh": "आषाढ़ 10, 1949", "v": "Ashadha Krishna 03 (Tritiya), 2084", "vh": "आषाढ़ कृष्ण 03 (तृतीया), 2084", "o": 0, "sp": ""}, "2027-07-02": {"s": "Ashadha 11, 1949", "sh": "आषाढ़ 11, 1949", "v": "Ashadha Krishna 05 (Panchami), 2084", "vh": "आषाढ़ कृष्ण 05 (पंचमी), 2084", "o": 0, "sp": ""}, "2027-07-03": {"s": "Ashadha 12, 1949", "sh": "आषाढ़ 12, 1949", "v": "Ashadha Krishna 06 (Shashthi), 2084", "vh": "आषाढ़ कृष्ण 06 (षष्ठी), 2084", "o": 0, "sp": ""}, "2027-07-04": {"s": "Ashadha 13, 1949", "sh": "आषाढ़ 13, 1949", "v": "Ashadha Krishna 07 (Saptami), 2084", "vh": "आषाढ़ कृष्ण 07 (सप्तमी), 2084", "o": 0, "sp": ""}, "2027-07-05": {"s": "Ashadha 14, 1949", "sh": "आषाढ़ 14, 1949", "v": "Ashadha Krishna 08 (Ashtami), 2084", "vh": "आषाढ़ कृष्ण 08 (अष्टमी), 2084", "o": 0, "sp": ""}, "2027-07-06": {"s": "Ashadha 15, 1949", "sh": "आषाढ़ 15, 1949", "v": "Ashadha Krishna 09 (Navami), 2084", "vh": "आषाढ़ कृष्ण 09 (नवमी), 2084", "o": 0, "sp": ""}, "2027-07-07": {"s": "Ashadha 16, 1949", "sh": "आषाढ़ 16, 1949", "v": "Ashadha Krishna 10 (Dashami), 2084", "vh": "आषाढ़ कृष्ण 10 (दशमी), 2084", "o": 0, "sp": ""}, "2027-07-08": {"s": "Ashadha 17, 1949", "sh": "आषाढ़ 17, 1949", "v": "Ashadha Krishna 11 (Ekadashi), 2084", "vh": "आषाढ़ कृष्ण 11 (एकादशी), 2084", "o": 0, "sp": "Ekadashi"}, "2027-07-09": {"s": "Ashadha 18, 1949", "sh": "आषाढ़ 18, 1949", "v": "Ashadha Krishna 12 (Dwadashi), 2084", "vh": "आषाढ़ कृष्ण 12 (द्वादशी), 2084", "o": 0, "sp": ""}, "2027-07-10": {"s": "Ashadha 19, 1949", "sh": "आषाढ़ 19, 1949", "v": "Ashadha Krishna 13 (Trayodashi), 2084", "vh": "आषाढ़ कृष्ण 13 (त्रयोदशी), 2084", "o": 0, "sp": ""}, "2027-07-11": {"s": "Ashadha 20, 1949", "sh": "आषाढ़ 20, 1949", "v": "Ashadha Krishna 14 (Chaturdashi), 2084", "vh": "आषाढ़ कृष्ण 14 (चतुर्दशी), 2084", "o": 0, "sp": ""}, "2027-07-12": {"s": "Ashadha 21, 1949", "sh": "आषाढ़ 21, 1949", "v": "Ashadha Krishna 30 (Amavasya), 2084", "vh": "आषाढ़ कृष्ण 30 (अमावस्या), 2084", "o": 0, "sp": "Amavasya"}, "2027-07-13": {"s": "Ashadha 22, 1949", "sh": "आषाढ़ 22, 1949", "v": "Ashadha Krishna 30 (Amavasya), 2084", "vh": "आषाढ़ कृष्ण 30 (अमावस्या), 2084", "o": 0, "sp": "Amavasya"}, "2027-07-14": {"s": "Ashadha 23, 1949", "sh": "आषाढ़ 23, 1949", "v": "Ashadha Shukla 01 (Pratipada), 2084", "vh": "आषाढ़ शुक्ल 01 (प्रतिपदा), 2084", "o": 0, "sp": ""}, "2027-07-15": {"s": "Ashadha 24, 1949", "sh": "आषाढ़ 24, 1949", "v": "Ashadha Shukla 02 (Dwitiya), 2084", "vh": "आषाढ़ शुक्ल 02 (द्वितीया), 2084", "o": 0, "sp": ""}, "2027-07-16": {"s": "Ashadha 25, 1949", "sh": "आषाढ़ 25, 1949", "v": "Ashadha Shukla 03 (Tritiya), 2084", "vh": "आषाढ़ शुक्ल 03 (तृतीया), 2084", "o": 0, "sp": ""}, "2027-07-17": {"s": "Ashadha 26, 1949", "sh": "आषाढ़ 26, 1949", "v": "Ashadha Shukla 04 (Chaturthi), 2084", "vh": "आषाढ़ शुक्ल 04 (चतुर्थी), 2084", "o": 0, "sp": ""}, "2027-07-18": {"s": "Ashadha 27, 1949", "sh": "आषाढ़ 27, 1949", "v": "Ashadha Shukla 05 (Panchami), 2084", "vh": "आषाढ़ शुक्ल 05 (पंचमी), 2084", "o": 0, "sp": ""}, "2027-07-19": {"s": "Ashadha 28, 1949", "sh": "आषाढ़ 28, 1949", "v": "Shravana Shukla 06 (Shashthi), 2084", "vh": "श्रावण शुक्ल 06 (षष्ठी), 2084", "o": 0, "sp": ""}, "2027-07-20": {"s": "Ashadha 29, 1949", "sh": "आषाढ़ 29, 1949", "v": "Shravana Shukla 07 (Saptami), 2084", "vh": "श्रावण शुक्ल 07 (सप्तमी), 2084", "o": 0, "sp": ""}, "2027-07-21": {"s": "Ashadha 30, 1949", "sh": "आषाढ़ 30, 1949", "v": "Shravana Shukla 08 (Ashtami), 2084", "vh": "श्रावण शुक्ल 08 (अष्टमी), 2084", "o": 0, "sp": ""}, "2027-07-22": {"s": "Ashadha 31, 1949", "sh": "आषाढ़ 31, 1949", "v": "Shravana Shukla 09 (Navami), 2084", "vh": "श्रावण शुक्ल 09 (नवमी), 2084", "o": 0, "sp": ""}, "2027-07-23": {"s": "Shravana 01, 1949", "sh": "श्रावण 01, 1949", "v": "Shravana Shukla 10 (Dashami), 2084", "vh": "श्रावण शुक्ल 10 (दशमी), 2084", "o": 0, "sp": ""}, "2027-07-24": {"s": "Shravana 02, 1949", "sh": "श्रावण 02, 1949", "v": "Shravana Shukla 11 (Ekadashi), 2084", "vh": "श्रावण शुक्ल 11 (एकादशी), 2084", "o": 0, "sp": "Ekadashi"}, "2027-07-25": {"s": "Shravana 03, 1949", "sh": "श्रावण 03, 1949", "v": "Shravana Krishna 06, 2084", "vh": "श्रावण कृष्ण 06, 2084", "o": 1, "sp": ""}, "2027-07-26": {"s": "Shravana 04, 1949", "sh": "श्रावण 04, 1949", "v": "Shravana Shukla 13 (Trayodashi), 2084", "vh": "श्रावण शुक्ल 13 (त्रयोदशी), 2084", "o": 0, "sp": ""}, "2027-07-27": {"s": "Shravana 05, 1949", "sh": "श्रावण 05, 1949", "v": "Shravana Shukla 14 (Chaturdashi), 2084", "vh": "श्रावण शुक्ल 14 (चतुर्दशी), 2084", "o": 0, "sp": ""}, "2027-07-28": {"s": "Shravana 06, 1949", "sh": "श्रावण 06, 1949", "v": "Shravana Krishna 01 (Pratipada), 2084", "vh": "श्रावण कृष्ण 01 (प्रतिपदा), 2084", "o": 0, "sp": ""}, "2027-07-29": {"s": "Shravana 07, 1949", "sh": "श्रावण 07, 1949", "v": "Shravana Krishna 02 (Dwitiya), 2084", "vh": "श्रावण कृष्ण 02 (द्वितीया), 2084", "o": 0, "sp": ""}, "2027-07-30": {"s": "Shravana 08, 1949", "sh": "श्रावण 08, 1949", "v": "Shravana Krishna 03 (Tritiya), 2084", "vh": "श्रावण कृष्ण 03 (तृतीया), 2084", "o": 0, "sp": ""}, "2027-07-31": {"s": "Shravana 09, 1949", "sh": "श्रावण 09, 1949", "v": "Shravana Krishna 04 (Chaturthi), 2084", "vh": "श्रावण कृष्ण 04 (चतुर्थी), 2084", "o": 0, "sp": ""}, "2027-08-01": {"s": "Shravana 10, 1949", "sh": "श्रावण 10, 1949", "v": "Shravana Krishna 14 (Chaturdashi), 2084", "vh": "श्रावण कृष्ण 14 (चतुर्दशी), 2084", "o": 0, "sp": ""}, "2027-08-02": {"s": "Shravana 11, 1949", "sh": "श्रावण 11, 1949", "v": "Shravana Krishna 30 (Amavasya), 2084", "vh": "श्रावण कृष्ण 30 (अमावस्या), 2084", "o": 0, "sp": "Amavasya"}, "2027-08-03": {"s": "Shravana 12, 1949", "sh": "श्रावण 12, 1949", "v": "Shravana Shukla 01 (Pratipada), 2084", "vh": "श्रावण शुक्ल 01 (प्रतिपदा), 2084", "o": 0, "sp": ""}, "2027-08-04": {"s": "Shravana 13, 1949", "sh": "श्रावण 13, 1949", "v": "Shravana Shukla 02 (Dwitiya), 2084", "vh": "श्रावण शुक्ल 02 (द्वितीया), 2084", "o": 0, "sp": ""}, "2027-08-05": {"s": "Shravana 14, 1949", "sh": "श्रावण 14, 1949", "v": "Shravana Shukla 03 (Tritiya), 2084", "vh": "श्रावण शुक्ल 03 (तृतीया), 2084", "o": 0, "sp": ""}, "2027-08-06": {"s": "Shravana 15, 1949", "sh": "श्रावण 15, 1949", "v": "Shravana Shukla 04 (Chaturthi), 2084", "vh": "श्रावण शुक्ल 04 (चतुर्थी), 2084", "o": 0, "sp": ""}, "2027-08-07": {"s": "Shravana 16, 1949", "sh": "श्रावण 16, 1949", "v": "Shravana Shukla 05 (Panchami), 2084", "vh": "श्रावण शुक्ल 05 (पंचमी), 2084", "o": 0, "sp": ""}, "2027-08-08": {"s": "Shravana 17, 1949", "sh": "श्रावण 17, 1949", "v": "Shravana Shukla 06 (Shashthi), 2084", "vh": "श्रावण शुक्ल 06 (षष्ठी), 2084", "o": 0, "sp": ""}, "2027-08-09": {"s": "Shravana 18, 1949", "sh": "श्रावण 18, 1949", "v": "Shravana Shukla 07 (Saptami), 2084", "vh": "श्रावण शुक्ल 07 (सप्तमी), 2084", "o": 0, "sp": ""}, "2027-08-10": {"s": "Shravana 19, 1949", "sh": "श्रावण 19, 1949", "v": "Shravana Shukla 08 (Ashtami), 2084", "vh": "श्रावण शुक्ल 08 (अष्टमी), 2084", "o": 0, "sp": ""}, "2027-08-11": {"s": "Shravana 20, 1949", "sh": "श्रावण 20, 1949", "v": "Shravana Shukla 09 (Navami), 2084", "vh": "श्रावण शुक्ल 09 (नवमी), 2084", "o": 0, "sp": ""}, "2027-08-12": {"s": "Shravana 21, 1949", "sh": "श्रावण 21, 1949", "v": "Shravana Shukla 10 (Dashami), 2084", "vh": "श्रावण शुक्ल 10 (दशमी), 2084", "o": 0, "sp": ""}, "2027-08-13": {"s": "Shravana 22, 1949", "sh": "श्रावण 22, 1949", "v": "Shravana Shukla 11 (Ekadashi), 2084", "vh": "श्रावण शुक्ल 11 (एकादशी), 2084", "o": 0, "sp": "Ekadashi"}, "2027-08-14": {"s": "Shravana 23, 1949", "sh": "श्रावण 23, 1949", "v": "Shravana Shukla 12 (Dwadashi), 2084", "vh": "श्रावण शुक्ल 12 (द्वादशी), 2084", "o": 0, "sp": ""}, "2027-08-15": {"s": "Shravana 24, 1949", "sh": "श्रावण 24, 1949", "v": "Shravana Shukla 13, 2084", "vh": "श्रावण शुक्ल 13, 2084", "o": 1, "sp": ""}, "2027-08-16": {"s": "Shravana 25, 1949", "sh": "श्रावण 25, 1949", "v": "Shravana Shukla 14 (Chaturdashi), 2084", "vh": "श्रावण शुक्ल 14 (चतुर्दशी), 2084", "o": 0, "sp": ""}, "2027-08-17": {"s": "Shravana 26, 1949", "sh": "श्रावण 26, 1949", "v": "Shravana Shukla 15, 2084", "vh": "श्रावण शुक्ल 15, 2084", "o": 1, "sp": "Purnima"}, "2027-08-18": {"s": "Shravana 27, 1949", "sh": "श्रावण 27, 1949", "v": "Bhadrapada Krishna 01 (Pratipada), 2084", "vh": "भाद्रपद कृष्ण 01 (प्रतिपदा), 2084", "o": 0, "sp": ""}, "2027-08-19": {"s": "Shravana 28, 1949", "sh": "श्रावण 28, 1949", "v": "Bhadrapada Krishna 02 (Dwitiya), 2084", "vh": "भाद्रपद कृष्ण 02 (द्वितीया), 2084", "o": 0, "sp": ""}, "2027-08-20": {"s": "Shravana 29, 1949", "sh": "श्रावण 29, 1949", "v": "Bhadrapada Krishna 03 (Tritiya), 2084", "vh": "भाद्रपद कृष्ण 03 (तृतीया), 2084", "o": 0, "sp": ""}, "2027-08-21": {"s": "Shravana 30, 1949", "sh": "श्रावण 30, 1949", "v": "Bhadrapada Krishna 04 (Chaturthi), 2084", "vh": "भाद्रपद कृष्ण 04 (चतुर्थी), 2084", "o": 0, "sp": ""}, "2027-08-22": {"s": "Shravana 31, 1949", "sh": "श्रावण 31, 1949", "v": "Bhadrapada Krishna 06 (Shashthi), 2084", "vh": "भाद्रपद कृष्ण 06 (षष्ठी), 2084", "o": 0, "sp": ""}, "2027-08-23": {"s": "Bhadrapada 01, 1949", "sh": "भाद्रपद 01, 1949", "v": "Bhadrapada Krishna 07 (Saptami), 2084", "vh": "भाद्रपद कृष्ण 07 (सप्तमी), 2084", "o": 0, "sp": ""}, "2027-08-24": {"s": "Bhadrapada 02, 1949", "sh": "भाद्रपद 2, 1949", "v": "Bhadrapada Krishna 07, 2084", "vh": "भाद्रपद कृष्ण 07, 2084", "o": 1, "sp": ""}, "2027-08-25": {"s": "Bhadrapada 03, 1949", "sh": "भाद्रपद 03, 1949", "v": "Bhadrapada Krishna 09 (Navami), 2084", "vh": "भाद्रपद कृष्ण 09 (नवमी), 2084", "o": 0, "sp": ""}, "2027-08-26": {"s": "Bhadrapada 04, 1949", "sh": "भाद्रपद 04, 1949", "v": "Bhadrapada Krishna 10 (Dashami), 2084", "vh": "भाद्रपद कृष्ण 10 (दशमी), 2084", "o": 0, "sp": ""}, "2027-08-27": {"s": "Bhadrapada 05, 1949", "sh": "भाद्रपद 05, 1949", "v": "Bhadrapada Krishna 11 (Ekadashi), 2084", "vh": "भाद्रपद कृष्ण 11 (एकादशी), 2084", "o": 0, "sp": "Ekadashi"}, "2027-08-28": {"s": "Bhadrapada 06, 1949", "sh": "भाद्रपद 06, 1949", "v": "Bhadrapada Krishna 12 (Dwadashi), 2084", "vh": "भाद्रपद कृष्ण 12 (द्वादशी), 2084", "o": 0, "sp": ""}, "2027-08-29": {"s": "Bhadrapada 07, 1949", "sh": "भाद्रपद 07, 1949", "v": "Bhadrapada Krishna 13 (Trayodashi), 2084", "vh": "भाद्रपद कृष्ण 13 (त्रयोदशी), 2084", "o": 0, "sp": ""}, "2027-08-30": {"s": "Bhadrapada 08, 1949", "sh": "भाद्रपद 08, 1949", "v": "Bhadrapada Krishna 14 (Chaturdashi), 2084", "vh": "भाद्रपद कृष्ण 14 (चतुर्दशी), 2084", "o": 0, "sp": ""}, "2027-08-31": {"s": "Bhadrapada 09, 1949", "sh": "भाद्रपद 09, 1949", "v": "Bhadrapada Krishna 30 (Amavasya), 2084", "vh": "भाद्रपद कृष्ण 30 (अमावस्या), 2084", "o": 0, "sp": "Amavasya"}, "2027-09-01": {"s": "Bhadrapada 10, 1949", "sh": "भाद्रपद 10, 1949", "v": "Bhadrapada Shukla 10 (Dashami), 2084", "vh": "भाद्रपद शुक्ल 10 (दशमी), 2084", "o": 0, "sp": ""}, "2027-09-02": {"s": "Bhadrapada 11, 1949", "sh": "भाद्रपद 11, 1949", "v": "Bhadrapada Shukla 11 (Ekadashi), 2084", "vh": "भाद्रपद शुक्ल 11 (एकादशी), 2084", "o": 0, "sp": "Ekadashi"}, "2027-09-03": {"s": "Bhadrapada 12, 1949", "sh": "भाद्रपद 12, 1949", "v": "Bhadrapada Shukla 12 (Dwadashi), 2084", "vh": "भाद्रपद शुक्ल 12 (द्वादशी), 2084", "o": 0, "sp": ""}, "2027-09-04": {"s": "Bhadrapada 13, 1949", "sh": "भाद्रपद 13, 1949", "v": "Bhadrapada Shukla 13 (Trayodashi), 2084", "vh": "भाद्रपद शुक्ल 13 (त्रयोदशी), 2084", "o": 0, "sp": ""}, "2027-09-05": {"s": "Bhadrapada 14, 1949", "sh": "भाद्रपद 14, 1949", "v": "Bhadrapada Shukla 13 (Trayodashi), 2084", "vh": "भाद्रपद शुक्ल 13 (त्रयोदशी), 2084", "o": 0, "sp": ""}, "2027-09-06": {"s": "Bhadrapada 15, 1949", "sh": "भाद्रपद 15, 1949", "v": "Bhadrapada Shukla 14 (Chaturdashi), 2084", "vh": "भाद्रपद शुक्ल 14 (चतुर्दशी), 2084", "o": 0, "sp": ""}, "2027-09-07": {"s": "Bhadrapada 16, 1949", "sh": "भाद्रपद 16, 1949", "v": "Bhadrapada Shukla 15 (Purnima), 2084", "vh": "भाद्रपद शुक्ल 15 (पूर्णिमा), 2084", "o": 0, "sp": "Purnima"}, "2027-09-08": {"s": "Bhadrapada 17, 1949", "sh": "भाद्रपद 17, 1949", "v": "Bhadrapada Krishna 02 (Dwitiya), 2084", "vh": "भाद्रपद कृष्ण 02 (द्वितीया), 2084", "o": 0, "sp": ""}, "2027-09-09": {"s": "Bhadrapada 18, 1949", "sh": "भाद्रपद 18, 1949", "v": "Bhadrapada Krishna 03 (Tritiya), 2084", "vh": "भाद्रपद कृष्ण 03 (तृतीया), 2084", "o": 0, "sp": ""}, "2027-09-10": {"s": "Bhadrapada 19, 1949", "sh": "भाद्रपद 19, 1949", "v": "Bhadrapada Krishna 04 (Chaturthi), 2084", "vh": "भाद्रपद कृष्ण 04 (चतुर्थी), 2084", "o": 0, "sp": ""}, "2027-09-11": {"s": "Bhadrapada 20, 1949", "sh": "भाद्रपद 20, 1949", "v": "Bhadrapada Krishna 05 (Panchami), 2084", "vh": "भाद्रपद कृष्ण 05 (पंचमी), 2084", "o": 0, "sp": ""}, "2027-09-12": {"s": "Bhadrapada 21, 1949", "sh": "भाद्रपद 21, 1949", "v": "Bhadrapada Krishna 06 (Shashthi), 2084", "vh": "भाद्रपद कृष्ण 06 (षष्ठी), 2084", "o": 0, "sp": ""}, "2027-09-13": {"s": "Bhadrapada 22, 1949", "sh": "भाद्रपद 22, 1949", "v": "Bhadrapada Krishna 07 (Saptami), 2084", "vh": "भाद्रपद कृष्ण 07 (सप्तमी), 2084", "o": 0, "sp": ""}, "2027-09-14": {"s": "Bhadrapada 23, 1949", "sh": "भाद्रपद 23, 1949", "v": "Bhadrapada Shukla 14, 2084", "vh": "भाद्रपद शुक्ल 14, 2084", "o": 1, "sp": ""}, "2027-09-15": {"s": "Bhadrapada 24, 1949", "sh": "भाद्रपद 24, 1949", "v": "Bhadrapada Krishna 09 (Navami), 2084", "vh": "भाद्रपद कृष्ण 09 (नवमी), 2084", "o": 0, "sp": ""}, "2027-09-16": {"s": "Bhadrapada 25, 1949", "sh": "भाद्रपद 25, 1949", "v": "Bhadrapada Krishna 10 (Dashami), 2084", "vh": "भाद्रपद कृष्ण 10 (दशमी), 2084", "o": 0, "sp": ""}, "2027-09-17": {"s": "Bhadrapada 26, 1949", "sh": "भाद्रपद 26, 1949", "v": "Ashwina Krishna 01, 2084", "vh": "आश्विन कृष्ण 01, 2084", "o": 1, "sp": ""}, "2027-09-18": {"s": "Bhadrapada 27, 1949", "sh": "भाद्रपद 27, 1949", "v": "Ashwina Krishna 12 (Dwadashi), 2084", "vh": "आश्विन कृष्ण 12 (द्वादशी), 2084", "o": 0, "sp": ""}, "2027-09-19": {"s": "Bhadrapada 28, 1949", "sh": "भाद्रपद 28, 1949", "v": "Ashwina Krishna 13 (Trayodashi), 2084", "vh": "आश्विन कृष्ण 13 (त्रयोदशी), 2084", "o": 0, "sp": ""}, "2027-09-20": {"s": "Bhadrapada 29, 1949", "sh": "भाद्रपद 29, 1949", "v": "Ashwina Krishna 14 (Chaturdashi), 2084", "vh": "आश्विन कृष्ण 14 (चतुर्दशी), 2084", "o": 0, "sp": ""}, "2027-09-21": {"s": "Bhadrapada 30, 1949", "sh": "भाद्रपद 30, 1949", "v": "Ashwina Shukla 01 (Pratipada), 2084", "vh": "आश्विन शुक्ल 01 (प्रतिपदा), 2084", "o": 0, "sp": ""}, "2027-09-22": {"s": "Bhadrapada 31, 1949", "sh": "भाद्रपद 31, 1949", "v": "Ashwina Shukla 02 (Dwitiya), 2084", "vh": "आश्विन शुक्ल 02 (द्वितीया), 2084", "o": 0, "sp": ""}, "2027-09-23": {"s": "Ashwina 01, 1949", "sh": "आश्विन 01, 1949", "v": "Ashwina Shukla 03 (Tritiya), 2084", "vh": "आश्विन शुक्ल 03 (तृतीया), 2084", "o": 0, "sp": ""}, "2027-09-24": {"s": "Ashwina 02, 1949", "sh": "आश्विन 02, 1949", "v": "Ashwina Shukla 03 (Tritiya), 2084", "vh": "आश्विन शुक्ल 03 (तृतीया), 2084", "o": 0, "sp": ""}, "2027-09-25": {"s": "Ashwina 03, 1949", "sh": "आश्विन 03, 1949", "v": "Ashwina Shukla 04 (Chaturthi), 2084", "vh": "आश्विन शुक्ल 04 (चतुर्थी), 2084", "o": 0, "sp": ""}, "2027-09-26": {"s": "Ashwina 04, 1949", "sh": "आश्विन 04, 1949", "v": "Ashwina Shukla 05 (Panchami), 2084", "vh": "आश्विन शुक्ल 05 (पंचमी), 2084", "o": 0, "sp": ""}, "2027-09-27": {"s": "Ashwina 05, 1949", "sh": "आश्विन 05, 1949", "v": "Ashwina Shukla 06 (Shashthi), 2084", "vh": "आश्विन शुक्ल 06 (षष्ठी), 2084", "o": 0, "sp": ""}, "2027-09-28": {"s": "Ashwina 06, 1949", "sh": "आश्विन 06, 1949", "v": "Ashwina Shukla 07 (Saptami), 2084", "vh": "आश्विन शुक्ल 07 (सप्तमी), 2084", "o": 0, "sp": ""}, "2027-09-29": {"s": "Ashwina 07, 1949", "sh": "आश्विन 07, 1949", "v": "Ashwina Shukla 08 (Ashtami), 2084", "vh": "आश्विन शुक्ल 08 (अष्टमी), 2084", "o": 0, "sp": ""}, "2027-09-30": {"s": "Ashwina 08, 1949", "sh": "आश्विन 08, 1949", "v": "Ashwina Krishna 30, 2084", "vh": "आश्विन कृष्ण 30, 2084", "o": 1, "sp": "Amavasya"}, "2027-10-01": {"s": "Ashwina 09, 1949", "sh": "आश्विन 09, 1949", "v": "Ashwina Krishna 05 (Panchami), 2084", "vh": "आश्विन कृष्ण 05 (पंचमी), 2084", "o": 0, "sp": ""}, "2027-10-02": {"s": "Ashwina 10, 1949", "sh": "आश्विन 10, 1949", "v": "Ashwina Shukla 03, 2084", "vh": "आश्विन शुक्ल 03, 2084", "o": 1, "sp": ""}, "2027-10-03": {"s": "Ashwina 11, 1949", "sh": "आश्विन 11, 1949", "v": "Ashwina Krishna 07 (Saptami), 2084", "vh": "आश्विन कृष्ण 07 (सप्तमी), 2084", "o": 0, "sp": ""}, "2027-10-04": {"s": "Ashwina 12, 1949", "sh": "आश्विन 12, 1949", "v": "Ashwina Krishna 08 (Ashtami), 2084", "vh": "आश्विन कृष्ण 08 (अष्टमी), 2084", "o": 0, "sp": ""}, "2027-10-05": {"s": "Ashwina 13, 1949", "sh": "आश्विन 13, 1949", "v": "Ashwina Krishna 09 (Navami), 2084", "vh": "आश्विन कृष्ण 09 (नवमी), 2084", "o": 0, "sp": ""}, "2027-10-06": {"s": "Ashwina 14, 1949", "sh": "आश्विन 14, 1949", "v": "Ashwina Krishna 10 (Dashami), 2084", "vh": "आश्विन कृष्ण 10 (दशमी), 2084", "o": 0, "sp": ""}, "2027-10-07": {"s": "Ashwina 15, 1949", "sh": "आश्विन 15, 1949", "v": "Ashwina Shukla 08, 2084", "vh": "आश्विन शुक्ल 08, 2084", "o": 1, "sp": ""}, "2027-10-08": {"s": "Ashwina 16, 1949", "sh": "आश्विन 16, 1949", "v": "Ashwina Shukla 08, 2084", "vh": "आश्विन शुक्ल 08, 2084", "o": 1, "sp": ""}, "2027-10-09": {"s": "Ashwina 17, 1949", "sh": "आश्विन 17, 1949", "v": "Ashwina Shukla 09, 2084", "vh": "आश्विन शुक्ल 09, 2084", "o": 1, "sp": ""}, "2027-10-10": {"s": "Ashwina 18, 1949", "sh": "आश्विन 18, 1949", "v": "Ashwina Krishna 30 (Amavasya), 2084", "vh": "आश्विन कृष्ण 30 (अमावस्या), 2084", "o": 0, "sp": "Amavasya"}, "2027-10-11": {"s": "Ashwina 19, 1949", "sh": "आश्विन 19, 1949", "v": "Ashwina Shukla 01 (Pratipada), 2084", "vh": "आश्विन शुक्ल 01 (प्रतिपदा), 2084", "o": 0, "sp": ""}, "2027-10-12": {"s": "Ashwina 20, 1949", "sh": "आश्विन 20, 1949", "v": "Ashwina Shukla 02 (Dwitiya), 2084", "vh": "आश्विन शुक्ल 02 (द्वितीया), 2084", "o": 0, "sp": ""}, "2027-10-13": {"s": "Ashwina 21, 1949", "sh": "आश्विन 21, 1949", "v": "Ashwina Shukla 03 (Tritiya), 2084", "vh": "आश्विन शुक्ल 03 (तृतीया), 2084", "o": 0, "sp": ""}, "2027-10-14": {"s": "Ashwina 22, 1949", "sh": "आश्विन 22, 1949", "v": "Ashwina Shukla 04 (Chaturthi), 2084", "vh": "आश्विन शुक्ल 04 (चतुर्थी), 2084", "o": 0, "sp": ""}, "2027-10-15": {"s": "Ashwina 23, 1949", "sh": "आश्विन 23, 1949", "v": "Ashwina Shukla 15, 2084", "vh": "आश्विन शुक्ल 15, 2084", "o": 1, "sp": "Purnima"}, "2027-10-16": {"s": "Ashwina 24, 1949", "sh": "आश्विन 24, 1949", "v": "Kartika Shukla 06 (Shashthi), 2084", "vh": "कार्तिक शुक्ल 06 (षष्ठी), 2084", "o": 0, "sp": ""}, "2027-10-17": {"s": "Ashwina 25, 1949", "sh": "आश्विन 25, 1949", "v": "Kartika Shukla 07 (Saptami), 2084", "vh": "कार्तिक शुक्ल 07 (सप्तमी), 2084", "o": 0, "sp": ""}, "2027-10-18": {"s": "Ashwina 26, 1949", "sh": "आश्विन 26, 1949", "v": "Kartika Shukla 08 (Ashtami), 2084", "vh": "कार्तिक शुक्ल 08 (अष्टमी), 2084", "o": 0, "sp": ""}, "2027-10-19": {"s": "Ashwina 27, 1949", "sh": "आश्विन 27, 1949", "v": "Kartika Shukla 09 (Navami), 2084", "vh": "कार्तिक शुक्ल 09 (नवमी), 2084", "o": 0, "sp": ""}, "2027-10-20": {"s": "Ashwina 28, 1949", "sh": "आश्विन 28, 1949", "v": "Kartika Shukla 10 (Dashami), 2084", "vh": "कार्तिक शुक्ल 10 (दशमी), 2084", "o": 0, "sp": ""}, "2027-10-21": {"s": "Ashwina 29, 1949", "sh": "आश्विन 29, 1949", "v": "Kartika Shukla 11 (Ekadashi), 2084", "vh": "कार्तिक शुक्ल 11 (एकादशी), 2084", "o": 0, "sp": "Ekadashi"}, "2027-10-22": {"s": "Ashwina 30, 1949", "sh": "आश्विन 30, 1949", "v": "Kartika Shukla 12 (Dwadashi), 2084", "vh": "कार्तिक शुक्ल 12 (द्वादशी), 2084", "o": 0, "sp": ""}, "2027-10-23": {"s": "Kartika 01, 1949", "sh": "कार्तिक 01, 1949", "v": "Kartika Shukla 13 (Trayodashi), 2084", "vh": "कार्तिक शुक्ल 13 (त्रयोदशी), 2084", "o": 0, "sp": ""}, "2027-10-24": {"s": "Kartika 02, 1949", "sh": "कार्तिक 02, 1949", "v": "Kartika Shukla 14 (Chaturdashi), 2084", "vh": "कार्तिक शुक्ल 14 (चतुर्दशी), 2084", "o": 0, "sp": ""}, "2027-10-25": {"s": "Kartika 03, 1949", "sh": "कार्तिक 03, 1949", "v": "Kartika Shukla 15 (Purnima), 2084", "vh": "कार्तिक शुक्ल 15 (पूर्णिमा), 2084", "o": 0, "sp": "Purnima"}, "2027-10-26": {"s": "Kartika 04, 1949", "sh": "कार्तिक 04, 1949", "v": "Kartika Krishna 01 (Pratipada), 2084", "vh": "कार्तिक कृष्ण 01 (प्रतिपदा), 2084", "o": 0, "sp": ""}, "2027-10-27": {"s": "Kartika 05, 1949", "sh": "कार्तिक 05, 1949", "v": "Kartika Krishna 02 (Dwitiya), 2084", "vh": "कार्तिक कृष्ण 02 (द्वितीया), 2084", "o": 0, "sp": ""}, "2027-10-28": {"s": "Kartika 06, 1949", "sh": "कार्तिक 06, 1949", "v": "Kartika Krishna 14, 2084", "vh": "कार्तिक कृष्ण 14, 2084", "o": 1, "sp": "Chaturdashi"}, "2027-10-29": {"s": "Kartika 07, 1949", "sh": "कार्तिक 07, 1949", "v": "Kartika Krishna 30, 2084", "vh": "कार्तिक कृष्ण 30, 2084", "o": 1, "sp": "Amavasya"}, "2027-10-30": {"s": "Kartika 08, 1949", "sh": "कार्तिक 08, 1949", "v": "Kartika Shukla 01, 2084", "vh": "कार्तिक शुक्ल 01, 2084", "o": 1, "sp": ""}, "2027-10-31": {"s": "Kartika 09, 1949", "sh": "कार्तिक 09, 1949", "v": "Kartika Shukla 02, 2084", "vh": "कार्तिक शुक्ल 02, 2084", "o": 1, "sp": ""}, "2027-11-01": {"s": "Kartika 10, 1949", "sh": "कार्तिक 10, 1949", "v": "Kartika Shukla 03 (Tritiya), 2084", "vh": "कार्तिक शुक्ल 03 (तृतीया), 2084", "o": 0, "sp": ""}, "2027-11-02": {"s": "Kartika 11, 1949", "sh": "कार्तिक 11, 1949", "v": "Kartika Shukla 04 (Chaturthi), 2084", "vh": "कार्तिक शुक्ल 04 (चतुर्थी), 2084", "o": 0, "sp": ""}, "2027-11-03": {"s": "Kartika 12, 1949", "sh": "कार्तिक 12, 1949", "v": "Kartika Shukla 05 (Panchami), 2084", "vh": "कार्तिक शुक्ल 05 (पंचमी), 2084", "o": 0, "sp": ""}, "2027-11-04": {"s": "Kartika 13, 1949", "sh": "कार्तिक 13, 1949", "v": "Kartika Shukla 06, 2084", "vh": "कार्तिक शुक्ल 06, 2084", "o": 1, "sp": ""}, "2027-11-05": {"s": "Kartika 14, 1949", "sh": "कार्तिक 14, 1949", "v": "Kartika Shukla 07 (Saptami), 2084", "vh": "कार्तिक शुक्ल 07 (सप्तमी), 2084", "o": 0, "sp": ""}, "2027-11-06": {"s": "Kartika 15, 1949", "sh": "कार्तिक 15, 1949", "v": "Kartika Shukla 08 (Ashtami), 2084", "vh": "कार्तिक शुक्ल 08 (अष्टमी), 2084", "o": 0, "sp": ""}, "2027-11-07": {"s": "Kartika 16, 1949", "sh": "कार्तिक 16, 1949", "v": "Kartika Shukla 09 (Navami), 2084", "vh": "कार्तिक शुक्ल 09 (नवमी), 2084", "o": 0, "sp": ""}, "2027-11-08": {"s": "Kartika 17, 1949", "sh": "कार्तिक 17, 1949", "v": "Kartika Shukla 10 (Dashami), 2084", "vh": "कार्तिक शुक्ल 10 (दशमी), 2084", "o": 0, "sp": ""}, "2027-11-09": {"s": "Kartika 18, 1949", "sh": "कार्तिक 18, 1949", "v": "Kartika Shukla 11 (Ekadashi), 2084", "vh": "कार्तिक शुक्ल 11 (एकादशी), 2084", "o": 0, "sp": "Ekadashi"}, "2027-11-10": {"s": "Kartika 19, 1949", "sh": "कार्तिक 19, 1949", "v": "Kartika Shukla 12 (Dwadashi), 2084", "vh": "कार्तिक शुक्ल 12 (द्वादशी), 2084", "o": 0, "sp": ""}, "2027-11-11": {"s": "Kartika 20, 1949", "sh": "कार्तिक 20, 1949", "v": "Kartika Shukla 13 (Trayodashi), 2084", "vh": "कार्तिक शुक्ल 13 (त्रयोदशी), 2084", "o": 0, "sp": ""}, "2027-11-12": {"s": "Kartika 21, 1949", "sh": "कार्तिक 21, 1949", "v": "Kartika Shukla 14 (Chaturdashi), 2084", "vh": "कार्तिक शुक्ल 14 (चतुर्दशी), 2084", "o": 0, "sp": ""}, "2027-11-13": {"s": "Kartika 22, 1949", "sh": "कार्तिक 22, 1949", "v": "Kartika Shukla 15 (Purnima), 2084", "vh": "कार्तिक शुक्ल 15 (पूर्णिमा), 2084", "o": 0, "sp": "Purnima"}, "2027-11-14": {"s": "Kartika 23, 1949", "sh": "कार्तिक 23, 1949", "v": "Kartika Shukla 15, 2084", "vh": "कार्तिक शुक्ल 15, 2084", "o": 1, "sp": "Purnima"}, "2027-11-15": {"s": "Kartika 24, 1949", "sh": "कार्तिक 24, 1949", "v": "Margashirsha Krishna 01 (Pratipada), 2084", "vh": "मार्गशीर्ष कृष्ण 01 (प्रतिपदा), 2084", "o": 0, "sp": ""}, "2027-11-16": {"s": "Kartika 25, 1949", "sh": "कार्तिक 25, 1949", "v": "Margashirsha Krishna 03, 2084", "vh": "मार्गशीर्ष कृष्ण 03, 2084", "o": 1, "sp": ""}, "2027-11-17": {"s": "Kartika 26, 1949", "sh": "कार्तिक 26, 1949", "v": "Margashirsha Krishna 03 (Tritiya), 2084", "vh": "मार्गशीर्ष कृष्ण 03 (तृतीया), 2084", "o": 0, "sp": ""}, "2027-11-18": {"s": "Kartika 27, 1949", "sh": "कार्तिक 27, 1949", "v": "Margashirsha Krishna 04 (Chaturthi), 2084", "vh": "मार्गशीर्ष कृष्ण 04 (चतुर्थी), 2084", "o": 0, "sp": ""}, "2027-11-19": {"s": "Kartika 28, 1949", "sh": "कार्तिक 28, 1949", "v": "Margashirsha Krishna 05 (Panchami), 2084", "vh": "मार्गशीर्ष कृष्ण 05 (पंचमी), 2084", "o": 0, "sp": ""}, "2027-11-20": {"s": "Kartika 29, 1949", "sh": "कार्तिक 29, 1949", "v": "Margashirsha Krishna 06 (Shashthi), 2084", "vh": "मार्गशीर्ष कृष्ण 06 (षष्ठी), 2084", "o": 0, "sp": ""}, "2027-11-21": {"s": "Kartika 30, 1949", "sh": "कार्तिक 30, 1949", "v": "Margashirsha Krishna 07 (Saptami), 2084", "vh": "मार्गशीर्ष कृष्ण 07 (सप्तमी), 2084", "o": 0, "sp": ""}, "2027-11-22": {"s": "Agrahayana 01, 1949", "sh": "अग्रहायण 01, 1949", "v": "Margashirsha Krishna 08 (Ashtami), 2084", "vh": "मार्गशीर्ष कृष्ण 08 (अष्टमी), 2084", "o": 0, "sp": ""}, "2027-11-23": {"s": "Agrahayana 02, 1949", "sh": "अग्रहायण 02, 1949", "v": "Margashirsha Krishna 09 (Navami), 2084", "vh": "मार्गशीर्ष कृष्ण 09 (नवमी), 2084", "o": 0, "sp": ""}, "2027-11-24": {"s": "Agrahayana 03, 1949", "sh": "अग्रहायण 03, 1948*", "v": "Margashirsha Krishna 11, 2084", "vh": "मार्गशीर्ष कृष्ण 11, 2084", "o": 1, "sp": "Ekadashi"}, "2027-11-25": {"s": "Agrahayana 04, 1949", "sh": "अग्रहायण 04, 1949", "v": "Margashirsha Krishna 11 (Ekadashi), 2084", "vh": "मार्गशीर्ष कृष्ण 11 (एकादशी), 2084", "o": 0, "sp": "Ekadashi"}, "2027-11-26": {"s": "Agrahayana 05, 1949", "sh": "अग्रहायण 05, 1949", "v": "Margashirsha Krishna 12 (Dwadashi), 2084", "vh": "मार्गशीर्ष कृष्ण 12 (द्वादशी), 2084", "o": 0, "sp": ""}, "2027-11-27": {"s": "Agrahayana 06, 1949", "sh": "अग्रहायण 06, 1949", "v": "Margashirsha Krishna 14 (Chaturdashi), 2084", "vh": "मार्गशीर्ष कृष्ण 14 (चतुर्दशी), 2084", "o": 0, "sp": ""}, "2027-11-28": {"s": "Agrahayana 07, 1949", "sh": "अग्रहायण 07, 1949", "v": "Margashirsha Krishna 30 (Amavasya), 2084", "vh": "मार्गशीर्ष कृष्ण 30 (अमावस्या), 2084", "o": 0, "sp": "Amavasya"}, "2027-11-29": {"s": "Agrahayana 08, 1949", "sh": "अग्रहायण 08, 1949", "v": "Margashirsha Shukla 01 (Pratipada), 2084", "vh": "मार्गशीर्ष शुक्ल 01 (प्रतिपदा), 2084", "o": 0, "sp": ""}, "2027-11-30": {"s": "Agrahayana 09, 1949", "sh": "अग्रहायण 09, 1949", "v": "Margashirsha Shukla 02 (Dwitiya), 2084", "vh": "मार्गशीर्ष शुक्ल 02 (द्वितीया), 2084", "o": 0, "sp": ""}, "2027-12-01": {"s": "Agrahayana 10, 1949", "sh": "अग्रहायण 10, 1949", "v": "Margashirsha Shukla 14 (Chaturdashi), 2084", "vh": "मार्गशीर्ष शुक्ल 14 (चतुर्दशी), 2084", "o": 0, "sp": ""}, "2027-12-02": {"s": "Agrahayana 11, 1949", "sh": "अग्रहायण 11, 1949", "v": "Margashirsha Shukla 15 (Purnima), 2084", "vh": "मार्गशीर्ष शुक्ल 15 (पूर्णिमा), 2084", "o": 0, "sp": "Purnima"}, "2027-12-03": {"s": "Agrahayana 12, 1949", "sh": "अग्रहायण 12, 1949", "v": "Margashirsha Krishna 01 (Pratipada), 2084", "vh": "मार्गशीर्ष कृष्ण 01 (प्रतिपदा), 2084", "o": 0, "sp": ""}, "2027-12-04": {"s": "Agrahayana 13, 1949", "sh": "अग्रहायण 13, 1949", "v": "Margashirsha Krishna 02 (Dwitiya), 2084", "vh": "मार्गशीर्ष कृष्ण 02 (द्वितीया), 2084", "o": 0, "sp": ""}, "2027-12-05": {"s": "Agrahayana 14, 1949", "sh": "अग्रहायण 14, 1949", "v": "Margashirsha Shukla 07, 2084", "vh": "मार्गशीर्ष शुक्ल 07, 2084", "o": 1, "sp": ""}, "2027-12-06": {"s": "Agrahayana 15, 1949", "sh": "अग्रहायण 15, 1949", "v": "Margashirsha Krishna 03 (Tritiya), 2084", "vh": "मार्गशीर्ष कृष्ण 03 (तृतीया), 2084", "o": 0, "sp": ""}, "2027-12-07": {"s": "Agrahayana 16, 1949", "sh": "अग्रहायण 16, 1949", "v": "Margashirsha Krishna 04 (Chaturthi), 2084", "vh": "मार्गशीर्ष कृष्ण 04 (चतुर्थी), 2084", "o": 0, "sp": ""}, "2027-12-08": {"s": "Agrahayana 17, 1949", "sh": "अग्रहायण 17, 1949", "v": "Margashirsha Krishna 05 (Panchami), 2084", "vh": "मार्गशीर्ष कृष्ण 05 (पंचमी), 2084", "o": 0, "sp": ""}, "2027-12-09": {"s": "Agrahayana 18, 1949", "sh": "अग्रहायण 18, 1949", "v": "Margashirsha Krishna 06 (Shashthi), 2084", "vh": "मार्गशीर्ष कृष्ण 06 (षष्ठी), 2084", "o": 0, "sp": ""}, "2027-12-10": {"s": "Agrahayana 19, 1949", "sh": "अग्रहायण 19, 1949", "v": "Margashirsha Krishna 07 (Saptami), 2084", "vh": "मार्गशीर्ष कृष्ण 07 (सप्तमी), 2084", "o": 0, "sp": ""}, "2027-12-11": {"s": "Agrahayana 20, 1949", "sh": "अग्रहायण 20, 1949", "v": "Margashirsha Krishna 08 (Ashtami), 2084", "vh": "मार्गशीर्ष कृष्ण 08 (अष्टमी), 2084", "o": 0, "sp": ""}, "2027-12-12": {"s": "Agrahayana 21, 1949", "sh": "अग्रहायण 21, 1949", "v": "Margashirsha Shukla 14, 2084", "vh": "मार्गशीर्ष शुक्ल 14, 2084", "o": 1, "sp": ""}, "2027-12-13": {"s": "Agrahayana 22, 1949", "sh": "अग्रहायण 22, 1949", "v": "Margashirsha Krishna 10 (Dashami), 2084", "vh": "मार्गशीर्ष कृष्ण 10 (दशमी), 2084", "o": 0, "sp": ""}, "2027-12-14": {"s": "Agrahayana 23, 1949", "sh": "अग्रहायण 23, 1949", "v": "Pausha Krishna 11 (Ekadashi), 2084", "vh": "पौष कृष्ण 11 (एकादशी), 2084", "o": 0, "sp": "Ekadashi"}, "2027-12-15": {"s": "Agrahayana 24, 1949", "sh": "अग्रहायण 24, 1949", "v": "Pausha Krishna 12 (Dwadashi), 2084", "vh": "पौष कृष्ण 12 (द्वादशी), 2084", "o": 0, "sp": ""}, "2027-12-16": {"s": "Agrahayana 25, 1949", "sh": "अग्रहायण 25, 1949", "v": "Pausha Krishna 13 (Trayodashi), 2084", "vh": "पौष कृष्ण 13 (त्रयोदशी), 2084", "o": 0, "sp": ""}, "2027-12-17": {"s": "Agrahayana 26, 1949", "sh": "अग्रहायण 26, 1949", "v": "Pausha Krishna 14 (Chaturdashi), 2084", "vh": "पौष कृष्ण 14 (चतुर्दशी), 2084", "o": 0, "sp": ""}, "2027-12-18": {"s": "Agrahayana 27, 1949", "sh": "अग्रहायण 27, 1949", "v": "Pausha Krishna 30 (Amavasya), 2084", "vh": "पौष कृष्ण 30 (अमावस्या), 2084", "o": 0, "sp": "Amavasya"}, "2027-12-19": {"s": "Agrahayana 28, 1949", "sh": "अग्रहायण 28, 1949", "v": "Pausha Shukla 01 (Pratipada), 2084", "vh": "पौष शुक्ल 01 (प्रतिपदा), 2084", "o": 0, "sp": ""}, "2027-12-20": {"s": "Agrahayana 29, 1949", "sh": "अग्रहायण 29, 1949", "v": "Pausha Shukla 03 (Tritiya), 2084", "vh": "पौष शुक्ल 03 (तृतीया), 2084", "o": 0, "sp": ""}, "2027-12-21": {"s": "Agrahayana 30, 1949", "sh": "अग्रहायण 30, 1949", "v": "Pausha Shukla 04 (Chaturthi), 2084", "vh": "पौष शुक्ल 04 (चतुर्थी), 2084", "o": 0, "sp": ""}, "2027-12-22": {"s": "Pausha 01, 1949", "sh": "पौष 01, 1949", "v": "Pausha Shukla 05 (Panchami), 2084", "vh": "पौष शुक्ल 05 (पंचमी), 2084", "o": 0, "sp": ""}, "2027-12-23": {"s": "Pausha 02, 1949", "sh": "पौष 02, 1949", "v": "Pausha Krishna 11, 2084", "vh": "पौष कृष्ण 11, 2084", "o": 1, "sp": "Ekadashi"}, "2027-12-24": {"s": "Pausha 03, 1949", "sh": "पौष 03, 1949", "v": "Pausha Krishna 12, 2084", "vh": "पौष कृष्ण 12, 2084", "o": 1, "sp": ""}, "2027-12-25": {"s": "Pausha 04, 1949", "sh": "पौष 04, 1949", "v": "Pausha Krishna 13, 2084", "vh": "पौष कृष्ण 13, 2084", "o": 1, "sp": ""}, "2027-12-26": {"s": "Pausha 05, 1949", "sh": "पौष 05, 1949", "v": "Pausha Shukla 09 (Navami), 2084", "vh": "पौष शुक्ल 09 (नवमी), 2084", "o": 0, "sp": ""}, "2027-12-27": {"s": "Pausha 06, 1949", "sh": "पौष 06, 1949", "v": "Pausha Shukla 10 (Dashami), 2084", "vh": "पौष शुक्ल 10 (दशमी), 2084", "o": 0, "sp": ""}, "2027-12-28": {"s": "Pausha 07, 1949", "sh": "पौष 07, 1949", "v": "Pausha Shukla 11 (Ekadashi), 2084", "vh": "पौष शुक्ल 11 (एकादशी), 2084", "o": 0, "sp": "Ekadashi"}, "2027-12-29": {"s": "Pausha 08, 1949", "sh": "पौष 08, 1949", "v": "Pausha Shukla 12 (Dwadashi), 2084", "vh": "पौष शुक्ल 12 (द्वादशी), 2084", "o": 0, "sp": ""}, "2027-12-30": {"s": "Pausha 09, 1949", "sh": "पौष 09, 1949", "v": "Pausha Shukla 13 (Trayodashi), 2084", "vh": "पौष शुक्ल 13 (त्रयोदशी), 2084", "o": 0, "sp": ""}, "2027-12-31": {"s": "Pausha 10, 1949", "sh": "पौष 10, 1949", "v": "Pausha Shukla 14 (Chaturdashi), 2084", "vh": "पौष शुक्ल 14 (चतुर्दशी), 2084", "o": 0, "sp": ""}};
+    const LEGAL_DATA = {"uprc": [{"ref": "Sec. 4(7)–(22)", "title": "Key Statutory Definitions", "cat": "General", "desc": "Defines Board, Collector, Commissioner, Family, Grove Land, Holding, Agricultural Year (1 July–30 June), Charitable Institution, Gaon Fund, Gram Sabha & Gram Panchayat."}, {"ref": "Sec. 5–19", "title": "Revenue Areas, Board & Revenue Officers", "cat": "Administration", "desc": "Division of State into Revenue Areas (Divisions, Districts, Tahsils, Villages); constitution & powers of Board of Revenue (Sec. 7–8), Commissioners & Additional Commissioners (Sec. 11), Collectors & Addl. Collectors (Sec. 12), SDOs (Sec. 13), Tahsildars (Sec. 14), Naib-Tahsildars (Sec. 15), Revenue Inspectors & Lekhpals (Sec. 16)."}, {"ref": "Sec. 20–23", "title": "Boundary Marks & Maintenance", "cat": "Boundaries", "desc": "Fixation & demarcation of village and survey number boundaries; statutory duty of every tenure-holder to maintain and repair boundary marks at own cost; penalty for destruction or removal."}, {"ref": "Sec. 24 & Rule 22", "title": "Disputes Regarding Boundaries (Demarcation)", "cat": "Boundaries", "desc": "SDO decides boundary disputes by summary inquiry based on existing survey map and may restore possession under Sec. 24(2)(a). Rule 22 prescribes application in RC Form-20, deposit of Rs. 1,000 per plot, Lekhpal/RI measurement report within 3 months. First Appeal lies to Commissioner within 30 days (Sec. 24(4))."}, {"ref": "Sec. 25–26", "title": "Rights of Way & Removal of Obstacles", "cat": "Easements", "desc": "Tahsildar decides disputes regarding rights of way/easements over chak-roads or water channels (Sec. 25) and orders removal of obstacles obstructing public roads, paths or common land (Sec. 26) with power to impose fine/cost."}, {"ref": "Sec. 29–32", "title": "Record of Rights (Khatauni), Khasra & Kisan Bahi", "cat": "Records", "desc": "Maintenance of village list (Sec. 29), Field Book/Khasra (Sec. 30), Record of Rights/Khatauni (Sec. 31), and Kisan Bahi passbook for tenure-holders; presumption of correctness of Khatauni entries under Sec. 40 until proved otherwise."}, {"ref": "Sec. 33 & Rules 29–32", "title": "Mutation in Case of Succession (Pa-Ka 11)", "cat": "Mutation", "desc": "Person obtaining possession by succession reports to Revenue Inspector (RC Form-9). RI conducts local inquiry; if undisputed, records succession in Khatauni (Pa-Ka 11); if disputed, forwards report to Tahsildar for adjudication under Sec. 35."}, {"ref": "Sec. 34–35 & Rules 33–35", "title": "Mutation on Transfer & Tahsildar Inquiry", "cat": "Mutation", "desc": "Transferee by sale, gift, mortgage with possession, or exchange must report to Tahsildar (Sec. 34; registered deeds auto-intimated via RC Form-13). Tahsildar issues proclamation (30 days), hears objections, and decides mutation (Sec. 35). Target disposal: 45 days (undisputed) / 90 days (contested) under Rule 34(7). Appeal to SDO within 30 days (Sec. 35(2))."}, {"ref": "Sec. 38 & Rule 36", "title": "Correction of Error & Omission in Map / Khatauni", "cat": "Records", "desc": "Application for correction of clerical or arithmetical error or omission in map (Collector) or Khatauni/Khasra (SDO). After inquiry and hearing affected parties, order passed within 45 days (Rule 36). Appeal to Commissioner within 30 days (Sec. 38(4))."}, {"ref": "Sec. 59–66", "title": "Entrustment & Allotment of Gram Panchayat Land", "cat": "Gram Sabha", "desc": "Entrustment of public land, tanks, pathways, forests to Gram Panchayat (Sec. 59); Land Management Committee (Bhumi Prabandhak Samiti) management (Sec. 60); allotment of abadi sites (Sec. 63–64) and cancellation of irregular allotments by Collector (Sec. 66 — limitation 5 years)."}, {"ref": "Sec. 67 & Rule 67", "title": "Ejectment from Gram Panchayat Property & Damages", "cat": "Ejectment", "desc": "Assistant Collector (Tahsildar) issues RC Form-20 notice to prevent damage, misappropriation, or wrongful occupation of Gram Panchayat land; orders ejectment and damages (5% of circle rate per year under Rule 67(4)). Target disposal: 90 days. Appeal to Collector within 30 days (Sec. 67(5))."}, {"ref": "Sec. 67A", "title": "Settlement of Existing House Sites", "cat": "Gram Sabha", "desc": "Protects houses built before 29 Nov 2012 by SC/ST, OBC, or landless agricultural labourers on specified Gram Panchayat land (up to 200 sq.m.) by deeming the site settled with the occupant."}, {"ref": "Sec. 74–76", "title": "Classes of Tenure-Holders", "cat": "Tenures", "desc": "Four classes of tenure-holders: (a) Bhumidhar with transferable rights (BTR), (b) Bhumidhar with non-transferable rights (BNTR — becomes BTR after 5 years under Sec. 76), (c) Asami, and (d) Government Lessee."}, {"ref": "Sec. 77", "title": "Public Utility Land — No Bhumidhari Rights", "cat": "Gram Sabha", "desc": "Lists categories of public utility land (pasture, pond/talab, khalihan, cremation ground, public roads, land acquired for public purpose) in which no bhumidhari rights can ever accrue."}, {"ref": "Sec. 80–82 & Rules 85–88", "title": "Declaration of Non-Agricultural Use (Abadi / Industrial)", "cat": "Land Use", "desc": "BTR may apply to SDO (RC Form-25) for declaration that holding is used for non-agricultural (industrial, commercial, residential) purposes (Sec. 80(1)) or proposed project (Sec. 80(2), valid 5 years). SDO decides within 45 days. Cancellation under Sec. 82 if reverted to agriculture."}, {"ref": "Sec. 89–90", "title": "Ceiling & Restrictions on Transfer", "cat": "Transfers", "desc": "No person (with family) may acquire land by transfer exceeding 5.0586 hectares (12.5 acres) in UP without State Government permission (Sec. 89); restrictions on transfer to non-Indian citizens (Sec. 90)."}, {"ref": "Sec. 98 & Rule 99", "title": "Restriction on Transfer by Scheduled Caste Bhumidhar", "cat": "Transfers", "desc": "Bhumidhar belonging to a Scheduled Caste cannot transfer land by sale, gift, mortgage, or lease to a non-SC person without prior written permission of the Collector (granted only on specified grounds under Sec. 98(1) & Rule 99, e.g., fatal illness, shifting residence, landless/below 1.26 ha rule)."}, {"ref": "Sec. 101–102", "title": "Exchange of Land", "cat": "Transfers", "desc": "Bhumidhar may exchange land with another bhumidhar or Gram Panchayat with prior SDO permission (Sec. 101), provided difference in rental/circle value does not exceed 10% (Rule 101–102)."}, {"ref": "Sec. 104–105", "title": "Void Transfers & Vesting in State", "cat": "Transfers", "desc": "Every transfer made in contravention of the Code (e.g., violating Sec. 89 or Sec. 98) is void (Sec. 104); subject-matter land vests in the State Government free from all encumbrances from the date of transfer (Sec. 105)."}, {"ref": "Sec. 107–110", "title": "Bequest by Will & Order of Succession", "cat": "Succession", "desc": "BTR may bequeath holding by registered Will (Sec. 107(3) — registration mandatory). General order of succession to male bhumidhar/asami (Sec. 108 — widow, unmarried/married daughters, sons, mother, etc.) and female tenure-holder (Sec. 109–110)."}, {"ref": "Sec. 116 & Rules 107–109", "title": "Suit for Division of Holding (Partition / Kurra)", "cat": "Suits", "desc": "Bhumidhar may sue for division of holding before SDO (impleading Gram Panchayat & all co-tenure-holders). Preliminary decree determines shares; Lekhpal prepares Kurra (lots) considering possession, valuation & road frontage (Rule 109); objections heard before Final Decree. Target disposal: 6 months."}, {"ref": "Sec. 131–134", "title": "Ejectment of Asami & Trespasser", "cat": "Ejectment", "desc": "Suit by bhumidhar or Gram Panchayat for ejectment of Asami (Sec. 131) or unauthorized occupant/trespasser of bhumidhari land (Sec. 134) before SDO with damages."}, {"ref": "Sec. 144–146", "title": "Declaratory Suits & Temporary Injunction", "cat": "Suits", "desc": "Declaratory suit by tenure-holder for declaration of bhumidhari/asami rights (Sec. 144 — State & Gram Panchayat mandatory parties) or by Gram Panchayat (Sec. 145). SDO may grant temporary injunction under Sec. 146 to prevent waste, damage, or alienation."}, {"ref": "Sec. 153–179 & Rules 141–165", "title": "Land Revenue & Recovery of Arrears", "cat": "Recovery", "desc": "Bhumidhars jointly & severally liable for land revenue; recovery processes include Writ of Demand (RC Form-36), arrest & detention (up to 15 days), attachment & sale of movable/immovable property, and lease/receiver."}, {"ref": "Sec. 206", "title": "Jurisdiction of Civil & Revenue Courts", "cat": "Jurisdiction", "desc": "Bars Civil Courts from entertaining any suit, application, or proceeding specified in the Second Schedule; grants exclusive jurisdiction to Revenue Courts over matters in the Third Schedule."}, {"ref": "Sec. 207", "title": "First Appeal — 30 Days", "cat": "Appeals", "desc": "First appeal lies against any final order or decree passed under sections specified in Column 3 of the Third Schedule to the appellate court in Column 4 (e.g., SDO/Collector → Commissioner). Limitation: 30 days from date of order/decree."}, {"ref": "Sec. 208", "title": "Second Appeal — 90 Days", "cat": "Appeals", "desc": "Second appeal lies to the Court specified in Column 5 of the Third Schedule (Board of Revenue) against a final appellate order/decree only if the case involves a substantial question of law. Limitation: 90 days."}, {"ref": "Sec. 209", "title": "Bar Against Certain Appeals & Restoration (30 Days)", "cat": "Appeals", "desc": "Bars appeals against consent orders, orders admitting/rejecting Sec. 5 condonation, or ex-parte/default orders. Proviso allows an application to set aside an ex-parte or default order before the same court within 30 days."}, {"ref": "Sec. 210", "title": "Power to Call for Records (Revision) — 60 Days", "cat": "Revision", "desc": "Board or Commissioner may call for records of any suit or proceeding decided by a subordinate Revenue Court in which no appeal lies, on jurisdictional error or material irregularity. Limitation: 60 days. Once moved before Board or Commissioner, no further revision lies before the other."}, {"ref": "Sec. 211", "title": "Board's Power of Review", "cat": "Review", "desc": "Board of Revenue may review its own orders suo motu or on application by an aggrieved party on discovery of new matter, error apparent on face of record, or sufficient reason."}, {"ref": "Sec. 212 & Rule 186", "title": "Power to Transfer Cases", "cat": "Procedure", "desc": "Board, Commissioner, or Collector may transfer any case from one subordinate Revenue Court/Officer to another competent court where expedient for the ends of justice."}, {"ref": "Sec. 214", "title": "Applicability of CPC & Limitation Act", "cat": "Procedure", "desc": "Unless otherwise expressly provided by the Code or Rules, the provisions of the Code of Civil Procedure, 1908 and the Limitation Act, 1963 apply to every suit, application, or proceeding under the U.P. Revenue Code."}, {"ref": "Third Schedule (Quick Forum Map)", "title": "Original → 1st Appeal → 2nd Appeal Matrix", "cat": "Appeals", "desc": "Sec. 24: SDO → Commissioner (No 2nd Appeal) | Sec. 35: Tahsildar → SDO (No 2nd Appeal; Revision u/s 210) | Sec. 38: Collector/SDO → Commissioner | Sec. 67: Tahsildar → Collector | Sec. 116: SDO → Commissioner → Board | Sec. 134/144: SDO → Commissioner → Board."}, {"ref": "Rules 183–191 (UPRC Rules, 2016)", "title": "Appeals, Revisions & Disposal Timelines", "cat": "Rules", "desc": "Rule 183(4) directs appellate and revisional courts (including Commissioner's Court) to endeavour to decide appeals/revisions within 6 months from filing; prescribes memo contents, certified copy attachment, and stay order procedure."}], "cpc": [{"ref": "Sec. 9", "title": "Courts to Try All Civil Suits Unless Barred", "cat": "Jurisdiction", "desc": "Civil Courts have jurisdiction to try all suits of a civil nature excepting suits whose cognizance is expressly or impliedly barred (e.g., barred by Sec. 206, U.P. Revenue Code)."}, {"ref": "Sec. 10", "title": "Stay of Suit (Res Sub Judice)", "cat": "Jurisdiction", "desc": "No court shall proceed with the trial of any suit in which the matter in issue is directly and substantially in issue in a previously instituted suit between the same parties in a competent court."}, {"ref": "Sec. 11", "title": "Res Judicata", "cat": "Jurisdiction", "desc": "Bars re-trial of any suit or issue directly and substantially in issue in a former suit between the same parties (or privies) litigating under the same title, heard and finally decided by a competent court (includes constructive res judicata under Explanation IV)."}, {"ref": "Sec. 15–20", "title": "Place of Suing (Territorial & Pecuniary)", "cat": "Jurisdiction", "desc": "Lowest competent court (Sec. 15); immovable property suits where property is situated (Sec. 16–18); wrongs to person/movables (Sec. 19); other suits where defendant resides/carries on business or cause of action arises (Sec. 20)."}, {"ref": "Sec. 21", "title": "Objections to Jurisdiction", "cat": "Jurisdiction", "desc": "Objections to territorial or pecuniary jurisdiction cannot be raised in appellate/revisional court unless taken in court of first instance at earliest possible opportunity (before settlement of issues) and causing consequent failure of justice."}, {"ref": "Sec. 24", "title": "General Power of Transfer & Withdrawal", "cat": "Procedure", "desc": "High Court or District Court may at any stage transfer any suit, appeal, or proceeding pending before it or a subordinate court to another competent court."}, {"ref": "Sec. 47", "title": "Questions to Be Determined by Executing Court", "cat": "Execution", "desc": "All questions arising between parties to the suit (or their representatives) relating to execution, discharge, or satisfaction of the decree must be determined by the executing court and not by a separate suit."}, {"ref": "Sec. 79–80", "title": "Suits By or Against Government (2-Month Notice)", "cat": "Procedure", "desc": "No suit may be instituted against the Government or a public officer regarding an official act until 2 months after written notice under Sec. 80(1), except with leave of court for urgent/immediate relief under Sec. 80(2)."}, {"ref": "Sec. 96", "title": "Appeal from Original Decree", "cat": "Appeals", "desc": "First appeal lies from every decree passed by any court exercising original jurisdiction to the authorized appellate court (no appeal from consent decree u/s 96(3); appeal lies from ex-parte decree u/s 96(2))."}, {"ref": "Sec. 100", "title": "Second Appeal (Substantial Question of Law)", "cat": "Appeals", "desc": "Lies to the High Court from every decree passed in appeal by a subordinate court only if the High Court is satisfied that the case involves a substantial question of law formulated at admission."}, {"ref": "Sec. 104 & Order 43 Rule 1", "title": "Appeals from Orders (Misc. Appeal)", "cat": "Appeals", "desc": "Enumerates specific appealable orders including return of plaint (O.7 R.10), refusal to set aside dismissal/ex-parte decree (O.9 R.9/13), remand order (O.41 R.23/23A), and grant/refusal of temporary injunction (O.39 R.1–2)."}, {"ref": "Sec. 114 & Order 47", "title": "Review of Judgment / Order", "cat": "Review", "desc": "Aggrieved party may apply for review before the same court where no appeal is allowed or preferred, on: (a) discovery of new & important matter, (b) mistake or error apparent on the face of record, or (c) any other sufficient reason."}, {"ref": "Sec. 115", "title": "Revision (Jurisdictional Error)", "cat": "Revision", "desc": "Revisional jurisdiction where a subordinate court exercises jurisdiction not vested, fails to exercise vested jurisdiction, or acts illegally or with material irregularity (subject to proviso that order, if made in favour of applicant, would finally dispose of the suit/proceeding; UP State Amendment allows District Judge revision up to specified valuation)."}, {"ref": "Sec. 144", "title": "Application for Restitution", "cat": "Relief", "desc": "Where a decree or order is varied or reversed, the court of first instance shall restore parties to the position they would have occupied but for such decree/order (including refund, mesne profits, interest)."}, {"ref": "Sec. 148–149", "title": "Enlargement of Time & Deficit Court Fee", "cat": "Powers", "desc": "Court may enlarge any time fixed by it up to 30 days in total (Sec. 148) and allow payment of deficit court fee at any stage with retrospective validation (Sec. 149)."}, {"ref": "Sec. 151–152", "title": "Inherent Powers & Amendment of Decrees", "cat": "Powers", "desc": "Saving of inherent powers to make orders necessary for the ends of justice or to prevent abuse of process (Sec. 151); correction of clerical or arithmetical mistakes/accidental slips in judgments or decrees at any time (Sec. 152)."}, {"ref": "Order 1 (Rules 9–10)", "title": "Parties to Suits (Impleadment & Non-Joinder)", "cat": "Pleadings", "desc": "No suit defeated solely by misjoinder/non-joinder unless a necessary party is omitted (Rule 9). Court may add or strike out parties at any stage under Rule 10(2) to effectually adjudicate all questions."}, {"ref": "Order 2 Rule 2", "title": "Suit to Include the Whole Claim", "cat": "Pleadings", "desc": "Plaintiff must include whole claim arising from the same cause of action; intentional omission or relinquishment of any portion or relief without court leave bars a subsequent suit for that omitted claim."}, {"ref": "Order 6 Rule 17", "title": "Amendment of Pleadings", "cat": "Pleadings", "desc": "Court may allow amendment of plaint/WS necessary to determine real questions in controversy. Proviso bars amendment after commencement of trial unless party shows due diligence."}, {"ref": "Order 7 Rules 10 & 11", "title": "Return & Rejection of Plaint", "cat": "Pleadings", "desc": "Return of plaint for presentation to proper court (Rule 10). Mandatory rejection of plaint (Rule 11) if: (a) no cause of action, (b) undervalued, (c) insufficient stamp, (d) barred by any law (e.g., Limitation or Sec. 206 UPRC), (e) not in duplicate, or (f) non-compliance with Rule 9."}, {"ref": "Order 8 Rules 1 & 6A", "title": "Written Statement (30/90 Days) & Counter-Claim", "cat": "Pleadings", "desc": "Defendant to file written statement within 30 days of summons (extendable up to 90 days for recorded reasons; directory in non-commercial suits). Defendant may set up counter-claim under Rule 6A."}, {"ref": "Order 9 (Rules 4, 8, 9, 13)", "title": "Dismissal for Default & Ex-Parte Decree", "cat": "Trial", "desc": "Restoration of suit dismissed for default (Rule 4 / Rule 9 — 30 days under Art. 122). Setting aside ex-parte decree upon proving summons not duly served or sufficient cause for non-appearance (Rule 13 — 30 days under Art. 123)."}, {"ref": "Order 14 & Order 17", "title": "Framing of Issues & Adjournments", "cat": "Trial", "desc": "Court frames issues of fact and law from pleadings (O.14 R.1); preliminary issue on jurisdiction/bar of law (O.14 R.2). Adjournments restricted to 3 times per party during hearing with costs (O.17 R.1)."}, {"ref": "Order 21 (Rules 58, 97–101)", "title": "Execution, Attachment Objections & Possession Resistance", "cat": "Execution", "desc": "Adjudication of third-party claims/objections to attached property (Rule 58) and resistance/obstruction to delivery of immovable property (Rules 97–101) decided within execution proceeding with force of a decree."}, {"ref": "Order 22 (Rules 3, 4 & 9)", "title": "Death of Party, Substitution (90d) & Abatement", "cat": "Procedure", "desc": "Application to bring legal representatives (LRs) on record within 90 days of death (Art. 120); otherwise suit/appeal abates. Setting aside abatement lies within 60 days thereafter (Art. 121) + Sec. 5 condonation."}, {"ref": "Order 23 (Rules 1 & 3)", "title": "Withdrawal & Compromise of Suit", "cat": "Trial", "desc": "Withdrawal with liberty to institute fresh suit on formal defect/sufficient grounds (Rule 1(3)). Lawful written & signed compromise recorded into a compromise decree (Rule 3); no separate suit to challenge it (Rule 3A)."}, {"ref": "Order 26 Rule 9", "title": "Commissions for Local Investigation (Amin Report)", "cat": "Trial", "desc": "Court may issue commission for local inspection/survey (Amin Commission) to elucidate any matter in dispute, boundary location, or market value/mesne profits."}, {"ref": "Order 39 (Rules 1–3 & 2A)", "title": "Temporary Injunctions & Disobedience", "cat": "Interim Relief", "desc": "Interim restraint to prevent waste, damage, alienation, or dispossession (prima facie case, balance of convenience, irreparable injury). Prior notice required unless delay defeats purpose (Rule 3); breach punishable by attachment/detention up to 3 months (Rule 2A)."}, {"ref": "Order 40 Rule 1", "title": "Appointment of Receivers", "cat": "Interim Relief", "desc": "Where just and convenient, court may appoint a receiver of any property (before or after decree) to preserve, manage, collect rents/profits, and prevent waste during litigation."}, {"ref": "Order 41 (Rules 3A, 5, 23A, 27)", "title": "Procedure in First Appeals", "cat": "Appeals", "desc": "Time-barred appeal must be accompanied by Sec. 5 delay condonation application & affidavit (Rule 3A); stay of execution on substantial loss & security (Rule 5); remand (Rule 23/23A); additional evidence in appeal (Rule 27)."}], "limitation": [{"ref": "Sec. 3", "title": "Bar of Limitation (Mandatory Duty of Court)", "cat": "Section", "desc": "Every suit, appeal, or application made after the prescribed period shall be dismissed, although limitation has not been set up as a defence (subject to Secs. 4–24)."}, {"ref": "Sec. 4", "title": "Expiry of Prescribed Period When Court Is Closed", "cat": "Section", "desc": "Where the prescribed period for any suit, appeal, or application expires on a day when the court is closed (Sunday, Gazetted/Local Holiday), it may be instituted/made on the day the court re-opens."}, {"ref": "Sec. 5", "title": "Extension / Condonation of Delay", "cat": "Section", "desc": "Any appeal or application (other than an execution application under Order 21 CPC — and never an original suit) may be admitted after the prescribed period if the appellant/applicant satisfies the court of sufficient cause."}, {"ref": "Sec. 6–8", "title": "Legal Disability (Minority / Insanity)", "cat": "Section", "desc": "Person under legal disability at the time limitation starts may sue/apply within the same period after disability ceases (Sec. 6), capped at a maximum of 3 years after cessation of disability (Sec. 8)."}, {"ref": "Sec. 9", "title": "Continuous Running of Time", "cat": "Section", "desc": "Where once time has begun to run, no subsequent disability or inability to institute a suit or make an application stops it."}, {"ref": "Sec. 12", "title": "Exclusion of Time in Legal Proceedings (Certified Copy)", "cat": "Section", "desc": "Excludes: (1) the day from which period is reckoned; (2) for appeals/revisions/reviews, the day judgment was pronounced AND the time requisite for obtaining a certified copy of the decree/order (and judgment where required)."}, {"ref": "Sec. 14", "title": "Exclusion of Time in Wrong Court (Bona Fide)", "cat": "Section", "desc": "Excludes time spent prosecuting with due diligence and good faith another civil proceeding on the same matter in a court unable to entertain it from defect of jurisdiction or like cause."}, {"ref": "Sec. 15", "title": "Exclusion for Injunction / Stay / Statutory Notice", "cat": "Section", "desc": "Excludes period during which institution/execution was stayed by injunction or order (Sec. 15(1)), and the statutory notice period required by law such as 2 months under Sec. 80 CPC (Sec. 15(2))."}, {"ref": "Sec. 17", "title": "Effect of Fraud or Mistake", "cat": "Section", "desc": "Where suit/application is based on fraud, concealed right/title, or mistake, limitation does not begin to run until the plaintiff/applicant discovers the fraud/mistake or could with reasonable diligence have discovered it."}, {"ref": "Sec. 18–19", "title": "Acknowledgment in Writing & Part Payment", "cat": "Section", "desc": "Written signed acknowledgment of liability before expiry of limitation starts a fresh period from signing (Sec. 18); payment on account of debt/interest before expiry starts a fresh period (Sec. 19)."}, {"ref": "Sec. 21", "title": "Effect of Substituting or Adding New Party", "cat": "Section", "desc": "Suit as regards newly added plaintiff/defendant is deemed instituted when they are made a party (proviso allows relation back if omission was due to bona fide mistake)."}, {"ref": "Sec. 22", "title": "Continuing Breaches & Torts", "cat": "Section", "desc": "In the case of a continuing breach of contract or a continuing tort, a fresh period of limitation begins to run at every moment of the time during which the breach or tort continues."}, {"ref": "Sec. 25", "title": "Acquisition of Easements by Prescription", "cat": "Section", "desc": "Peaceable, open, uninterrupted enjoyment of right of way/light/air/water as of right for 20 years (30 years against Government property) confers an absolute easement right."}, {"ref": "Sec. 27", "title": "Extinguishment of Right to Property", "cat": "Section", "desc": "At the determination of the period limited for instituting a suit for possession of any property, the claimant's substantive right to such property is extinguished (foundation of adverse possession)."}, {"ref": "Sec. 29(2)", "title": "Savings — Special & Local Laws (e.g., UPRC)", "cat": "Section", "desc": "Where any special or local law (like U.P. Revenue Code, 2006) prescribes a different limitation period, Secs. 4 to 24 apply unless expressly excluded by that special/local law."}, {"ref": "Article 54", "title": "Specific Performance of Contract", "cat": "3 Years", "desc": "3 years from the date fixed for performance, or if no such date is fixed, when the plaintiff has notice that performance is refused."}, {"ref": "Article 56–58", "title": "Declaratory Suits (Forgery / Adoption / General)", "cat": "3 Years", "desc": "Art. 56 (declare forgery of instrument: 3 yrs when issue/registration becomes known); Art. 58 (any other declaration: 3 yrs when the right to sue first accrues)."}, {"ref": "Article 59", "title": "Cancel or Set Aside Instrument or Decree", "cat": "3 Years", "desc": "3 years from when the facts entitling the plaintiff to have the instrument or decree cancelled or set aside first become known to them."}, {"ref": "Article 61(a)", "title": "Redemption / Recovery of Mortgaged Property", "cat": "30 Years", "desc": "Suit by a mortgagor to redeem or recover possession of immovable property mortgaged: 30 years from when the right to redeem or recover accrues."}, {"ref": "Article 64", "title": "Possession Based on Prior Possession (Not Title)", "cat": "12 Years", "desc": "Suit for possession of immovable property based on previous possession and not on title, when dispossessed: 12 years from the date of dispossession."}, {"ref": "Article 65", "title": "Possession Based on Title (Adverse Possession)", "cat": "12 Years", "desc": "Suit for possession of immovable property or any interest therein based on title: 12 years from when the possession of the defendant becomes adverse to the plaintiff."}, {"ref": "Article 112", "title": "Suits by or on Behalf of Government", "cat": "30 Years", "desc": "Any suit (except before Supreme Court) by or on behalf of the Central Government or any State Government: 30 years from when limitation would begin for a private person."}, {"ref": "Article 113", "title": "Residuary Suit Article", "cat": "3 Years", "desc": "Any suit for which no period of limitation is provided elsewhere in the Schedule: 3 years from when the right to sue accrues."}, {"ref": "Article 116", "title": "Appeals Under CPC", "cat": "90 / 30 Days", "desc": "(a) Appeal to High Court from any decree or order: 90 days. (b) Appeal to any other court from any decree or order: 30 days (from date of decree or order)."}, {"ref": "Article 120", "title": "Substitution of Legal Representatives (O.22)", "cat": "90 Days", "desc": "Application under CPC to have the legal representative of a deceased plaintiff/appellant or defendant/respondent made a party: 90 days from the date of death."}, {"ref": "Article 121", "title": "Setting Aside Abatement (O.22 R.9)", "cat": "60 Days", "desc": "Application under CPC for an order to set aside an abatement: 60 days from the date of abatement."}, {"ref": "Article 122", "title": "Restoration of Suit / Appeal Dismissed for Default", "cat": "30 Days", "desc": "Application to restore a suit or appeal or application for review/revision dismissed for default of appearance or want of prosecution: 30 days from date of dismissal."}, {"ref": "Article 123", "title": "Setting Aside Ex-Parte Decree (O.9 R.13)", "cat": "30 Days", "desc": "30 days from the date of the decree, or where summons/notice was not duly served, when the applicant had knowledge of the decree."}, {"ref": "Article 124", "title": "Review of Judgment (Non-Supreme Court)", "cat": "30 Days", "desc": "Application for review of judgment by a court other than the Supreme Court: 30 days from the date of the decree or order."}, {"ref": "Article 131", "title": "Revision Under CPC / CrPC", "cat": "90 Days", "desc": "Application to any court for the exercise of its powers of revision under CPC or CrPC: 90 days from the date of the decree, order, or sentence sought to be revised."}, {"ref": "Article 136", "title": "Execution of Any Decree or Order", "cat": "12 Years", "desc": "Execution of any decree (other than a decree granting a mandatory injunction — 3 yrs under Art. 135) or order of any Civil Court: 12 years from when enforceable."}, {"ref": "Article 137", "title": "Residuary Application Article", "cat": "3 Years", "desc": "Any other application for which no period of limitation is provided elsewhere in this Division: 3 years from when the right to apply accrues."}]};
+
+    const MONTHS_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    const MONTHS_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const MONTHS_HI = ["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितम्बर","अक्टूबर","नवम्बर","दिसम्बर"];
+    const WEEKDAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    const STORAGE_KEY = "ccv_2027_custom_v2";
+
+    const state = {
+      view: "month",
+      month: 0,
+      selectedDate: "2027-01-14",
+      filters: { public: true, exec: true, bank: true, rh: true, custom: true },
+      legalTab: "uprc",
+      legalCat: "All",
+      legalQuery: "",
+      hinduMode: "gazetted",
+      hinduMonth: "all",
+      hinduQuery: "",
+      hinduCat: "all",
+      customEntries: loadEntries()
+    };
+
+    function loadEntries() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [];
+    }
+    function saveEntries() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.customEntries)); } catch (e) {}
+    }
+    function esc(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+    function pad2(n) { return n < 10 ? "0" + n : String(n); }
+    function parseISO(iso) {
+      const p = iso.split("-").map(Number);
+      return new Date(p[0], p[1] - 1, p[2]);
+    }
+    function toISO(d) {
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    }
+    function fmtDate(iso) {
+      const d = parseISO(iso);
+      return `${pad2(d.getDate())} ${MONTHS_EN[d.getMonth()]} ${d.getFullYear()}`;
+    }
+    function getOfficial(iso) { return HOLIDAYS.filter(h => h.date === iso); }
+    function getCustom(iso) { return state.customEntries.filter(c => c.date === iso); }
+    function shortTithi(iso) {
+      const p = PANCHANG_2027[iso];
+      if (!p) return "";
+      const parts = p.v.split(",")[0].split(" ");
+      if (parts.length >= 3) return `${parts[1][0]}-${parts[2]}`;
+      return "";
+    }
+
+    function toast(msg, tone) {
+      const wrap = document.getElementById("toast-wrap");
+      const el = document.createElement("div");
+      el.className = "toast" + (tone === "err" ? " err" : tone === "ok" ? " ok" : "");
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    function pillHtml(type) {
+      if (type === "public") return '<span class="pill p-pub">Public</span>';
+      if (type === "exec") return '<span class="pill p-exec">Exec.</span>';
+      if (type === "bank") return '<span class="pill p-bank">Bank</span>';
+      if (type === "rh") return '<span class="pill p-rh">Restricted</span>';
+      if (type === "local") return '<span class="pill p-local">DM Local</span>';
+      return '<span class="pill p-note">Note</span>';
+    }
+
+    function updateKPIs() {
+      document.getElementById("kpi-local").textContent = `${state.customEntries.filter(e => e.kind === "local").length} / 3`;
+      const totalLegal = LEGAL_DATA.uprc.length + LEGAL_DATA.cpc.length + LEGAL_DATA.limitation.length;
+      document.getElementById("kpi-legal").textContent = String(totalLegal);
+    }
+
+    function renderMonth() {
+      const m = state.month;
+      document.getElementById("month-title-en").textContent = `${MONTHS_EN[m]} 2027`;
+      document.getElementById("month-title-hi").textContent = `${MONTHS_HI[m]} 2027`;
+      document.getElementById("month-events-heading").textContent = `Holidays & Entries in ${MONTHS_EN[m]} 2027`;
+
+      document.getElementById("month-pills").innerHTML = MONTHS_SHORT.map((s, i) =>
+        `<button type="button" data-jump-month="${i}" class="mpill ${i === m ? "active" : ""}">${s}</button>`
+      ).join("");
+
+      const firstDay = new Date(2027, m, 1).getDay();
+      const dim = new Date(2027, m + 1, 0).getDate();
+      const prefix = `2027-${pad2(m + 1)}-`;
+      const mOff = HOLIDAYS.filter(h => h.date.startsWith(prefix));
+      document.getElementById("month-summary-badge").textContent =
+        `${mOff.filter(h => h.type === "public").length} Public • ${mOff.filter(h => h.type === "exec").length} Exec. • ${mOff.filter(h => h.type === "rh").length} Restricted`;
+
+      const cells = [];
+      for (let i = 0; i < firstDay; i++) cells.push('<div class="day-cell empty"></div>');
+      for (let day = 1; day <= dim; day++) {
+        const iso = `${prefix}${pad2(day)}`;
+        const isSun = ((firstDay + day - 1) % 7) === 0;
+        const off = getOfficial(iso).filter(h => state.filters[h.type]);
+        const cust = state.filters.custom ? getCustom(iso) : [];
+
+        let cls = "day-cell";
+        if (off.some(h => h.type === "public")) cls += " pub";
+        else if (off.some(h => h.type === "exec")) cls += " exec";
+        else if (cust.some(c => c.kind === "local")) cls += " local";
+        else if (off.some(h => h.type === "bank")) cls += " bank";
+        else if (isSun) cls += " sun";
+        if (iso === state.selectedDate) cls += " selected";
+
+        const badges = [];
+        off.forEach(h => {
+          const bc = h.type === "public" ? "b-pub" : h.type === "exec" ? "b-exec" : h.type === "bank" ? "b-bank" : "b-rh";
+          badges.push(`<span class="badge ${bc}">${esc(h.eng)}</span>`);
+        });
+        cust.forEach(c => {
+          badges.push(`<span class="badge ${c.kind === "local" ? "b-local" : "b-note"}">${esc(c.text)}</span>`);
+        });
+        const tLabel = shortTithi(iso);
+        cells.push(`<button type="button" data-select-date="${iso}" class="${cls}"><div class="day-top"><span class="day-num">${day}</span><span class="day-tithi">${esc(tLabel)}</span></div><div>${badges.slice(0,2).join("")}</div></button>`);
+      }
+      document.getElementById("month-grid").innerHTML = cells.join("");
+
+      const items = [
+        ...mOff.filter(h => state.filters[h.type]),
+        ...(state.filters.custom ? state.customEntries.filter(c => c.date.startsWith(prefix)).map(c => ({
+          date: c.date, eng: c.text, hi: c.kind === "local" ? "DM Local Holiday" : "Hearing Note", type: c.kind === "local" ? "local" : "note", vikram: ""
+        })) : [])
+      ].sort((a, b) => a.date.localeCompare(b.date));
+
+      const listEl = document.getElementById("month-events-list");
+      listEl.innerHTML = items.length ? items.map(it => {
+        const d = parseISO(it.date);
+        return `<button type="button" data-select-date="${it.date}" class="row-item">
+          <div><div class="row-title">${esc(it.eng)}</div><div class="row-meta">${esc(it.hi)}${it.vikram ? " • " + esc(it.vikram) : ""}</div></div>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;"><span class="row-meta" style="font-weight:700;">${pad2(d.getDate())} ${MONTHS_SHORT[d.getMonth()]}</span>${pillHtml(it.type)}</div>
+        </button>`;
+      }).join("") : '<p class="m-sub">No matching entries for current filters.</p>';
+    }
+
+    function renderYear() {
+      const cards = [];
+      for (let m = 0; m < 12; m++) {
+        const firstDay = new Date(2027, m, 1).getDay();
+        const dim = new Date(2027, m + 1, 0).getDate();
+        let html = "";
+        for (let i = 0; i < firstDay; i++) html += "<div></div>";
+        for (let day = 1; day <= dim; day++) {
+          const iso = `2027-${pad2(m + 1)}-${pad2(day)}`;
+          const isSun = ((firstDay + day - 1) % 7) === 0;
+          const off = getOfficial(iso).filter(h => state.filters[h.type]);
+          const cust = state.filters.custom ? getCustom(iso) : [];
+          let cls = "ym-d";
+          if (off.some(h => h.type === "public")) cls += " pub";
+          else if (off.some(h => h.type === "exec")) cls += " exec";
+          else if (cust.some(c => c.kind === "local")) cls += " local";
+          else if (off.some(h => h.type === "bank")) cls += " bank";
+          else if (off.some(h => h.type === "rh")) cls += " rh";
+          else if (isSun) cls += " sun";
+          if (iso === state.selectedDate) cls += " selected";
+          html += `<button type="button" data-select-date="${iso}" class="${cls}">${day}</button>`;
+        }
+        cards.push(`<div class="ym-card">
+          <button type="button" data-open-month="${m}" class="ym-head"><span>${MONTHS_EN[m]}</span><span>${MONTHS_HI[m]}</span></button>
+          <div class="ym-days">${html}</div>
+        </div>`);
+      }
+      document.getElementById("year-grid").innerHTML = cards.join("");
+    }
+
+    function renderHindu() {
+      const q = state.hinduQuery.trim().toLowerCase();
+      const isGaz = state.hinduMode === "gazetted";
+      document.getElementById("hindu-cat").classList.toggle("hidden", !isGaz);
+      document.getElementById("hindu-month-filter").classList.toggle("hidden", isGaz);
+
+      if (isGaz) {
+        let list = HOLIDAYS.slice();
+        if (state.hinduCat !== "all") list = list.filter(h => h.type === state.hinduCat);
+        if (q) list = list.filter(h =>
+          h.eng.toLowerCase().includes(q) || h.hi.toLowerCase().includes(q) ||
+          h.saka.toLowerCase().includes(q) || h.vikram.toLowerCase().includes(q) ||
+          h.saka_hi.toLowerCase().includes(q) || h.vikram_hi.toLowerCase().includes(q) ||
+          h.date.includes(q)
+        );
+        document.getElementById("hindu-count").textContent = `Showing ${list.length} gazetted entries`;
+        document.getElementById("hindu-list").innerHTML = list.length ? list.map(h => `
+          <button type="button" data-select-date="${h.date}" class="row-item">
+            <div>
+              <div class="row-title">${esc(h.eng)} <span class="row-meta" style="font-weight:500;">(${esc(h.hi)})</span></div>
+              <div class="row-meta">
+                <span class="pill p-hindu">Saka: ${esc(h.saka)}</span>
+                <span class="pill p-hindu">Vikram: ${esc(h.vikram)}</span>
+              </div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <div style="font-size:12px;font-weight:700;color:var(--navy);">${fmtDate(h.date)}</div>
+              ${pillHtml(h.type)}
+            </div>
+          </button>`).join("") : '<p class="m-sub">No matching Hindu calendar entries.</p>';
+      } else {
+        let days = Object.keys(PANCHANG_2027).sort();
+        if (state.hinduMode === "vrat") {
+          days = days.filter(iso => ["Ekadashi","Purnima","Amavasya"].includes(PANCHANG_2027[iso].sp));
+        }
+        if (state.hinduMonth !== "all") {
+          days = days.filter(iso => iso.startsWith(`2027-${state.hinduMonth}-`));
+        }
+        if (q) {
+          days = days.filter(iso => {
+            const p = PANCHANG_2027[iso];
+            const off = getOfficial(iso).map(h => h.eng + " " + h.hi).join(" ");
+            return (iso + " " + p.s + " " + p.sh + " " + p.v + " " + p.vh + " " + p.sp + " " + off).toLowerCase().includes(q);
+          });
+        }
+        document.getElementById("hindu-count").textContent = `Showing ${days.length} days of 2027`;
+        document.getElementById("hindu-list").innerHTML = days.length ? days.map(iso => {
+          const p = PANCHANG_2027[iso];
+          const d = parseISO(iso);
+          const off = getOfficial(iso);
+          const fest = off.length ? ` • ${off.map(h => h.eng).join(" / ")}` : "";
+          return `<button type="button" data-select-date="${iso}" class="row-item">
+            <div>
+              <div class="row-title">${fmtDate(iso)} <span class="row-meta">(${WEEKDAYS[d.getDay()]})</span>${fest ? `<span style="color:var(--crimson);font-size:12px;">${esc(fest)}</span>` : ""}</div>
+              <div class="row-meta">
+                <span class="pill p-hindu">Vikram: ${esc(p.v)}</span>
+                <span class="pill p-bank">Saka: ${esc(p.s)}</span>
+                ${p.sp ? `<span class="pill p-sp">${esc(p.sp)}</span>` : ""}
+              </div>
+              <div class="row-meta" style="margin-top:2px;">${esc(p.vh)} &bull; ${esc(p.sh)}</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              ${p.o ? '<span class="pill p-local">Gazette</span>' : '<span class="pill p-rh">Sunrise</span>'}
+            </div>
+          </button>`;
+        }).join("") : '<p class="m-sub">No matching days found.</p>';
+      }
+    }
+
+    function renderLegal() {
+      const allInTab = LEGAL_DATA[state.legalTab] || [];
+      const cats = ["All", ...Array.from(new Set(allInTab.map(it => it.cat)))];
+      if (!cats.includes(state.legalCat)) state.legalCat = "All";
+
+      document.getElementById("legal-cats").innerHTML = cats.map(c =>
+        `<button type="button" data-legal-cat="${esc(c)}" class="cat-btn ${state.legalCat === c ? "active" : ""}">${esc(c)}</button>`
+      ).join("");
+
+      const q = state.legalQuery.trim().toLowerCase();
+      let list = allInTab;
+      if (state.legalCat !== "All") list = list.filter(it => it.cat === state.legalCat);
+      if (q) list = list.filter(it =>
+        it.ref.toLowerCase().includes(q) || it.title.toLowerCase().includes(q) ||
+        it.cat.toLowerCase().includes(q) || it.desc.toLowerCase().includes(q)
+      );
+      document.getElementById("legal-count").textContent = `Showing ${list.length} of ${allInTab.length} provisions`;
+      document.getElementById("legal-list").innerHTML = list.length ? list.map(it => `
+        <div class="legal-card">
+          <div class="legal-card-top">
+            <div><span class="legal-ref">${esc(it.ref)}</span> &mdash; <span class="legal-title">${esc(it.title)}</span></div>
+            <span class="pill p-rh">${esc(it.cat)}</span>
+          </div>
+          <p class="legal-desc">${esc(it.desc)}</p>
+        </div>`).join("") : '<p class="m-sub">No matching sections or rules found.</p>';
+    }
+
+    function isClosedDay(iso, exclExec, exclLocal) {
+      const d = parseISO(iso);
+      if (d.getDay() === 0) return "Sunday";
+      const off = getOfficial(iso);
+      const pub = off.find(h => h.type === "public");
+      if (pub) return pub.eng;
+      if (exclExec) {
+        const ex = off.find(h => h.type === "exec");
+        if (ex) return ex.eng + " (Exec.)";
+      }
+      if (exclLocal) {
+        const loc = getCustom(iso).find(c => c.kind === "local");
+        if (loc) return loc.text + " (DM Local)";
+      }
+      return null;
+    }
+
+    function renderCalc() {
+      const exclExec = document.getElementById("calc-excl-exec").checked;
+      const exclLocal = document.getElementById("calc-excl-local").checked;
+
+      const ordStr = document.getElementById("lim-order-date").value;
+      const daysToAdd = Number(document.getElementById("lim-type").value);
+      const copyDays = Math.max(0, Number(document.getElementById("lim-copy-days").value) || 0);
+      const limBox = document.getElementById("lim-result");
+      if (ordStr) {
+        const dt = parseISO(ordStr);
+        dt.setDate(dt.getDate() + daysToAdd + copyDays);
+        const rawISO = toISO(dt);
+        let adj = new Date(dt);
+        const skipped = [];
+        let guard = 0;
+        while (adj.getFullYear() === 2027 && guard < 14) {
+          const reason = isClosedDay(toISO(adj), exclExec, exclLocal);
+          if (!reason) break;
+          skipped.push(`${fmtDate(toISO(adj))} (${reason})`);
+          adj.setDate(adj.getDate() + 1);
+          guard++;
+        }
+        const adjISO = toISO(adj);
+        const copyNote = copyDays > 0 ? ` (+ ${copyDays} days excluded under Sec. 12 for certified copy)` : "";
+        limBox.innerHTML = `<div style="font-size:13.5px;font-weight:800;color:var(--navy);">Last Date to File: ${fmtDate(adjISO)} (${WEEKDAYS[adj.getDay()]})</div>` +
+          (skipped.length
+            ? `<div class="m-sub" style="margin-top:3px;color:var(--crimson);">Raw expiry ${fmtDate(rawISO)}${copyNote} fell on a closed day. Under <strong>Sec. 4, Limitation Act, 1963</strong>, extended past: ${esc(skipped.join(", "))}.</div>`
+            : `<div class="m-sub" style="margin-top:3px;">Court is scheduled open on the ${daysToAdd}-day expiry date${copyNote}.</div>`);
+      }
+
+      const sStr = document.getElementById("calc-start").value;
+      const eStr = document.getElementById("calc-end").value;
+      const resEl = document.getElementById("calc-results");
+      const detEl = document.getElementById("calc-detail");
+      if (!sStr || !eStr || sStr > eStr) {
+        resEl.innerHTML = '<div style="grid-column:1/-1;color:var(--crimson);font-size:12px;font-weight:700;">Select a valid date range in 2027.</div>';
+        detEl.innerHTML = "";
+        return;
+      }
+      const s = parseISO(sStr), e = parseISO(eStr);
+      let total = 0, suns = 0, holWk = 0;
+      const holList = [];
+      for (let c = new Date(s); c <= e; c.setDate(c.getDate() + 1)) {
+        total++;
+        const iso = toISO(c);
+        const isSun = c.getDay() === 0;
+        if (isSun) suns++;
+        const reason = isClosedDay(iso, exclExec, exclLocal);
+        if (reason && reason !== "Sunday") {
+          holList.push(`${pad2(c.getDate())} ${MONTHS_SHORT[c.getMonth()]} — ${reason}`);
+          if (!isSun) holWk++;
+        }
+      }
+      resEl.innerHTML = `
+        <div class="stat-box"><div class="stat-lbl">Total Days</div><div class="stat-val">${total}</div></div>
+        <div class="stat-box"><div class="stat-lbl">Sundays</div><div class="stat-val" style="color:var(--crimson);">${suns}</div></div>
+        <div class="stat-box"><div class="stat-lbl">Weekday Holidays</div><div class="stat-val" style="color:var(--amber);">${holWk}</div></div>
+        <div class="stat-box navy"><div class="stat-lbl">Est. Working Days</div><div class="stat-val">${total - suns - holWk}</div></div>`;
+      detEl.innerHTML = holList.length ? `<strong>Holidays in range (${holList.length}):</strong> ${esc(holList.join(" • "))}` : "No notified holidays in this range.";
+    }
+
+    function renderInspector() {
+      const iso = state.selectedDate;
+      const d = parseISO(iso);
+      const isSun = d.getDay() === 0;
+      const off = getOfficial(iso);
+      const cust = getCustom(iso);
+      const pan = PANCHANG_2027[iso];
+
+      document.getElementById("insp-weekday").textContent = WEEKDAYS[d.getDay()];
+      document.getElementById("insp-date").textContent = fmtDate(iso);
+
+      const pill = document.getElementById("insp-pill");
+      if (off.some(h => h.type === "public")) { pill.className = "pill p-pub"; pill.textContent = "Public Holiday"; }
+      else if (off.some(h => h.type === "exec")) { pill.className = "pill p-exec"; pill.textContent = "Executive Order"; }
+      else if (cust.some(c => c.kind === "local")) { pill.className = "pill p-local"; pill.textContent = "DM Local Holiday"; }
+      else if (isSun) { pill.className = "pill p-pub"; pill.textContent = "Sunday (Off)"; }
+      else if (off.some(h => h.type === "bank")) { pill.className = "pill p-bank"; pill.textContent = "Bank Closing"; }
+      else if (off.some(h => h.type === "rh")) { pill.className = "pill p-rh"; pill.textContent = "Restricted"; }
+      else { pill.className = "pill p-local"; pill.textContent = "Working Day"; }
+
+      document.getElementById("insp-panchang").innerHTML = pan ? `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+          <strong style="font-size:11px;text-transform:uppercase;color:var(--saffron);">Hindu Panchang (Varanasi)</strong>
+          ${pan.sp ? `<span class="pill p-sp">${esc(pan.sp)}</span>` : `<span style="font-size:10px;color:var(--muted);">${pan.o ? "UP Gazette" : "Sunrise"}</span>`}
+        </div>
+        <div style="font-size:12px;font-weight:700;color:var(--text);">Vikram: ${esc(pan.v)}</div>
+        <div style="font-size:11.5px;color:var(--muted);">${esc(pan.vh)}</div>
+        <div style="font-size:11.5px;font-weight:600;color:var(--navy);margin-top:3px;">Saka: ${esc(pan.s)} (${esc(pan.sh)})</div>
+      ` : "";
+
+      document.getElementById("insp-official").innerHTML = off.length ? off.map(h => `
+        <div class="entry-box">
+          <div style="display:flex;justify-content:space-between;gap:6px;align-items:start;">
+            <strong style="font-size:13px;">${esc(h.eng)}</strong>${pillHtml(h.type)}
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin:2px 0;">${esc(h.hi)}</div>
+          <div style="font-size:10.5px;color:var(--muted);">${esc(h.sub)}</div>
+        </div>`).join("") : `<p class="m-sub">${isSun ? "Weekly Sunday off." : "No notified UP Government holiday on this date."}</p>`;
+
+      document.getElementById("insp-custom").innerHTML = cust.length ? cust.map(c => `
+        <div class="entry-box" style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:${c.kind === "local" ? "var(--local-soft)" : "#eef2ff"};">
+          <div>
+            <div style="font-size:12px;font-weight:700;">${esc(c.text)}</div>
+            <div style="font-size:10px;color:var(--muted);">${c.kind === "local" ? "DM Varanasi Local Holiday" : "Hearing / Case Note"}</div>
+          </div>
+          <button type="button" data-delete-id="${c.id}" class="icon-btn" style="padding:3px 7px;font-size:11px;color:var(--crimson);">Del</button>
+        </div>`).join("") : '<p class="m-sub">No personal note or DM local holiday added.</p>';
+    }
+
+    function exportICS() {
+      const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Commissioners Court Varanasi//2027//EN","X-WR-CALNAME:Commissioner's Court Varanasi 2027"];
+      const items = [
+        ...HOLIDAYS.filter(h => h.type === "public" || h.type === "exec"),
+        ...state.customEntries.map(c => ({ date: c.date, eng: (c.kind === "local" ? "[DM Local] " : "[Note] ") + c.text, sub: c.kind }))
+      ];
+      items.forEach((it, idx) => {
+        const s = it.date.replace(/-/g, "");
+        const d = parseISO(it.date); d.setDate(d.getDate() + 1);
+        const e = `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}`;
+        lines.push("BEGIN:VEVENT", `UID:ccv-2027-${idx}-${s}@varanasi.local`, `DTSTART;VALUE=DATE:${s}`, `DTEND;VALUE=DATE:${e}`, `SUMMARY:${it.eng.replace(/[,;]/g," ")}`, `DESCRIPTION:${(it.vikram || it.sub || "").replace(/[,;]/g," ")}`, "END:VEVENT");
+      });
+      lines.push("END:VCALENDAR");
+      const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "Commissioners_Court_Varanasi_2027.ics";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+      toast("Exported .ics calendar file", "ok");
+    }
+
+    function setView(v) {
+      state.view = v;
+      ["month","year","hindu","legal","calc","vaad"].forEach(k => {
+        document.getElementById(`view-${k}`).classList.toggle("hidden", k !== v);
+        document.getElementById(`tab-${k}`).classList.toggle("active", k === v);
+      });
+      renderAll();
+    }
+
+    function renderAll() {
+      updateKPIs();
+      if (state.view === "month") renderMonth();
+      else if (state.view === "year") renderYear();
+      else if (state.view === "hindu") renderHindu();
+      else if (state.view === "legal") renderLegal();
+      else if (state.view === "calc") renderCalc();
+      else if (state.view === "vaad") {
+        const fr = document.getElementById("vaad-iframe");
+        if (fr && !fr.src) fr.src = fr.dataset.src;
+      }
+      renderInspector();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+      document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+        const k = b.dataset.filter; state.filters[k] = !state.filters[k];
+        b.classList.toggle("off", !state.filters[k]); renderAll();
+      }));
+      document.querySelectorAll("[data-legal-tab]").forEach(b => b.addEventListener("click", () => {
+        state.legalTab = b.dataset.legalTab;
+        state.legalCat = "All";
+        document.querySelectorAll("[data-legal-tab]").forEach(x => x.classList.toggle("active", x === b));
+        renderLegal();
+      }));
+      document.querySelectorAll("[data-hindu-mode]").forEach(b => b.addEventListener("click", () => {
+        state.hinduMode = b.dataset.hinduMode;
+        document.querySelectorAll("[data-hindu-mode]").forEach(x => x.classList.toggle("active", x === b));
+        renderHindu();
+      }));
+
+      document.getElementById("btn-prev-month").addEventListener("click", () => { state.month = (state.month + 11) % 12; renderMonth(); });
+      document.getElementById("btn-next-month").addEventListener("click", () => { state.month = (state.month + 1) % 12; renderMonth(); });
+      document.getElementById("btn-export-ics").addEventListener("click", exportICS);
+      document.getElementById("btn-print").addEventListener("click", () => window.print());
+      document.getElementById("btn-vaad-reload").addEventListener("click", () => {
+        const fr = document.getElementById("vaad-iframe");
+        if (fr) { fr.src = fr.dataset.src; toast("Reloading Vaad UP portal..."); }
+      });
+      document.getElementById("hindu-search").addEventListener("input", e => { state.hinduQuery = e.target.value; renderHindu(); });
+      document.getElementById("hindu-cat").addEventListener("change", e => { state.hinduCat = e.target.value; renderHindu(); });
+      document.getElementById("hindu-month-filter").addEventListener("change", e => { state.hinduMonth = e.target.value; renderHindu(); });
+      document.getElementById("legal-search").addEventListener("input", e => { state.legalQuery = e.target.value; renderLegal(); });
+      ["lim-order-date","lim-type","lim-copy-days","calc-start","calc-end","calc-excl-exec","calc-excl-local"].forEach(id => {
+        document.getElementById(id).addEventListener("change", renderCalc);
+        if (id === "lim-copy-days") document.getElementById(id).addEventListener("input", renderCalc);
+      });
+
+      document.body.addEventListener("click", e => {
+        const cb = e.target.closest("[data-legal-cat]");
+        if (cb) { state.legalCat = cb.dataset.legalCat; renderLegal(); return; }
+        const db = e.target.closest("[data-select-date]");
+        if (db) { state.selectedDate = db.dataset.selectDate; state.month = parseISO(state.selectedDate).getMonth(); renderAll(); return; }
+        const jb = e.target.closest("[data-jump-month]");
+        if (jb) { state.month = Number(jb.dataset.jumpMonth); renderMonth(); return; }
+        const ob = e.target.closest("[data-open-month]");
+        if (ob) { state.month = Number(ob.dataset.openMonth); setView("month"); return; }
+        const del = e.target.closest("[data-delete-id]");
+        if (del) { state.customEntries = state.customEntries.filter(c => c.id !== del.dataset.deleteId); saveEntries(); renderAll(); toast("Entry removed"); }
+      });
+
+      document.getElementById("custom-form").addEventListener("submit", e => {
+        e.preventDefault();
+        const kind = document.getElementById("entry-type").value;
+        const inp = document.getElementById("entry-text");
+        const text = inp.value.trim();
+        if (!text) return;
+        if (kind === "local" && state.customEntries.filter(c => c.kind === "local").length >= 3) {
+          toast("Maximum 3 DM Local Holidays allowed under Para 3.", "err"); return;
+        }
+        state.customEntries.push({ id: "e_" + Date.now(), date: state.selectedDate, kind, text });
+        saveEntries(); inp.value = ""; renderAll();
+        toast(kind === "local" ? "DM Local Holiday added" : "Hearing note saved", "ok");
+      });
+
+      renderAll();
+    });
+  </script>
+</body>
+</html>

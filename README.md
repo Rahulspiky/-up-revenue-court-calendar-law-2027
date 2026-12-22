@@ -1,2 +1,23 @@
-# -up-revenue-court-calendar-law-2027
-Free Android app by Adv. Rahul Sharma (Commissioner's Court, Varanasi) as a goodwill utility: interactive 2027 UP Court Calendar (Notification 705/2026), 365-day Varanasi Hindu Panchang, offline UPRC 2006 &amp; Rules, CPC 1908 &amp; Limitation Act 1963 reference, Sec. 4/12 limitation calculator, and Vaad UP (RCCMS) case search.
+# Commissioner's Court Varanasi 2027 (v3.0) — Android App Project
+
+**Goodwill Initiative by Adv. Rahul Sharma, Commissioner's Court, Varanasi**
+
+Complete Android WebView project bundling:
+- **Interactive 2027 Court Calendar (Offline)**: Month & Year views, Hearing Diary notes, up to 3 DM Varanasi Local Holidays, `.ics` export
+- **Full 365-Day Hindu Panchang (Varanasi, Offline)**: Saka Samvat 1948–1949 & Purnimanta Vikram Samvat 2083–2084 (all 57 gazetted dates verified against UP Govt. Notification No. 705/2026 + daily Varanasi sunrise tithis & Ekadashi/Purnima/Amavasya filter)
+- **Expanded Bare Act Reference (96 Provisions, Offline)**: U.P. Revenue Code, 2006 & Rules, 2016, Code of Civil Procedure, 1908, and Limitation Act, 1963
+- **Limitation & Working Days Calculator (Offline)**: Sec. 4 closed-court extension + Sec. 12 certified-copy exclusion days
+- **Integrated Vaad UP / RCCMS Party-Wise Case Search (Online)**: Direct in-app access to `https://vaad.up.gov.in/Search_Party_Wise.aspx` with WebView cookie/session support and Back-button return
+
+## How to Build the `.apk`
+
+### Option 1: GitHub Actions (Recommended — Works on Phone or PC, Free)
+1. Create a new GitHub repository and upload all extracted files (including `.github/workflows/build-apk.yml`).
+2. Open the **Actions** tab, select **Build Android APK**, and click **Run workflow**.
+3. Download the compiled `CCV-Calendar-2027-debug-apk` artifact, unzip `app-debug.apk`, and install on your Android phone.
+
+### Option 2: Android Studio (Local PC)
+1. Unzip this folder and open it in **Android Studio**.
+2. Wait for Gradle Sync to finish.
+3. Click **Build -> Build Bundle(s) / APK(s) -> Build APK(s)**.
+4. Your installable APK will be saved at `app/build/outputs/apk/debug/app-debug.apk`.
