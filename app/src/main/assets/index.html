@@ -383,21 +383,47 @@
       box-shadow: var(--shadow-sm);
     }
     .tabs {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      width: 100%;
+      gap: 4px;
       background: var(--surface-2);
       border: 1px solid var(--border-soft);
       border-radius: 12px;
       padding: 4px;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
+      overflow: visible;
     }
-    .tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
-      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      white-space: normal;
+      line-height: 1.18;
       border-radius: 9px;
-      padding: 7px 12px;
+      padding: 7px 6px;
+      min-height: 36px;
+      font-size: 11.5px;
       transition: all 0.18s ease;
+    }
+    @media (max-width: 900px) {
+      .tabs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+        padding: 4px;
+      }
+      .tab-btn {
+        font-size: 10.5px;
+        padding: 6px 4px;
+        min-height: 34px;
+      }
+    }
+    @media (max-width: 360px) {
+      .tab-btn {
+        font-size: 9.8px;
+        padding: 5px 3px;
+        min-height: 32px;
+      }
     }
     .tab-btn.active {
       background: linear-gradient(135deg, #162d52, #23467d);
@@ -600,6 +626,37 @@
     }
     .priv-switch.on::after { transform: translateX(20px); }
 
+
+    /* ===== v9.0 LTS POLISH: TODAY HIGHLIGHT, BRIEFING BANNER & GAZETTE HOLIDAYS ===== */
+    .day-cell.is-today { box-shadow: inset 0 0 0 2px var(--saffron); }
+    .day-cell.is-today .day-num {
+      background: var(--saffron); color: #ffffff; border-radius: 999px;
+      padding: 0 5px; font-size: 11px; line-height: 17px; display: inline-block;
+    }
+    .day-cell.selected.is-today { box-shadow: 0 0 0 2px var(--navy), inset 0 0 0 2px var(--saffron); }
+    .ym-d.is-today { outline: 2px solid var(--saffron); outline-offset: -1px; font-weight: 800; }
+    .btn-today {
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--saffron);
+      background: var(--saffron-soft); color: var(--saffron);
+      font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    [data-theme="dark"] .btn-today { background: #291f0e; color: #fbbf24; border-color: #b45309; }
+    .briefing-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: linear-gradient(135deg, var(--navy-light), var(--saffron-soft));
+      border: 1px solid var(--border); border-left: 4px solid var(--saffron);
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
+    }
+    [data-theme="dark"] .briefing-banner {
+      background: linear-gradient(135deg, #16223a, #291f0e);
+      border-color: #334155; border-left-color: #f59e0b;
+    }
+    .briefing-banner.hidden { display: none; }
+    .briefing-title { font-size: 12.5px; font-weight: 800; color: var(--navy); }
+    [data-theme="dark"] .briefing-title { color: #f8fafc; }
+    .briefing-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .p-gaz { background: var(--crimson-soft); color: var(--crimson); border: 1px solid #fecaca; }
+    [data-theme="dark"] .p-gaz { background: #3b1318; color: #fca5a5; border-color: #7f1d1d; }
   </style>
 </head>
 <body>
@@ -650,7 +707,7 @@
         <button id="tab-hindu" type="button" data-view="hindu" class="tab-btn">Hindu Panchang</button>
         <button id="tab-legal" type="button" data-view="legal" class="tab-btn">Bare Acts</button>
         <button id="tab-calc" type="button" data-view="calc" class="tab-btn">Limitation Calc</button>
-        <button id="tab-portals" type="button" data-view="portals" class="tab-btn">Vaad / BoR / IndiaCode</button>
+        <button id="tab-portals" type="button" data-view="portals" class="tab-btn">Vaad &amp; Portals</button>
         <button id="tab-update" type="button" data-view="update" class="tab-btn">Privacy &amp; Update</button>
       </div>
       <div class="chips">
@@ -668,6 +725,13 @@
       <section>
         <!-- MONTH VIEW -->
         <div id="view-month" class="card">
+          <div id="today-briefing" class="briefing-banner hidden no-print">
+            <div>
+              <div id="briefing-title" class="briefing-title">Today's Court Briefing</div>
+              <div id="briefing-sub" class="briefing-sub"></div>
+            </div>
+            <button id="btn-briefing-diary" type="button" class="btn btn-navy" style="padding:5px 11px;font-size:11.5px;">Open Case Diary</button>
+          </div>
           <div class="month-bar">
             <div class="m-nav">
               <button id="btn-prev-month" type="button" class="icon-btn" aria-label="Previous month">&lsaquo;</button>
@@ -677,6 +741,7 @@
               </div>
               <button id="btn-next-month" type="button" class="icon-btn" aria-label="Next month">&rsaquo;</button>
               <select id="month-year-select" aria-label="Select Year (2026-2099)"></select>
+              <button id="btn-jump-today" type="button" class="btn-today" title="Jump to Today">Today</button>
             </div>
             <div id="month-summary-badge" class="m-sub" style="font-weight:700;"></div>
           </div>
@@ -1008,6 +1073,7 @@
           <select id="entry-type" style="width:100%; margin-bottom:6px;">
             <option value="note">Hearing / Case Diary Note</option>
             <option value="local">DM Varanasi Local Holiday (Max 3/yr)</option>
+            <option value="gazette">Custom Court / UP Gazette Holiday (2026–2099)</option>
           </select>
           <input id="entry-text" type="text" maxlength="100" required placeholder="e.g., Sec. 210 Revision hearing / Local Holiday" style="width:100%; margin-bottom:8px;">
           <button type="submit" class="btn btn-navy" style="width:100%; justify-content:center;">Save to Offline Storage</button>
@@ -1113,17 +1179,23 @@
       OFFICIAL_2027_MAP[h.date].push(h);
     });
 
+    const _initNow = new Date();
+    const _initYear = Math.min(MAX_YEAR, Math.max(MIN_YEAR, _initNow.getFullYear()));
+    const _initMonth = _initNow.getFullYear() === _initYear ? _initNow.getMonth() : 0;
+    const _initDay = _initNow.getFullYear() === _initYear ? _initNow.getDate() : 1;
+    const _initISO = `${_initYear}-${String(_initMonth + 1).padStart(2, "0")}-${String(_initDay).padStart(2, "0")}`;
+
     const state = {
       view: "month",
-      year: 2027,
-      month: 0,
-      selectedDate: "2027-01-14",
+      year: _initYear,
+      month: _initMonth,
+      selectedDate: _initISO,
       filters: { public: true, exec: true, bank: true, rh: true, custom: true },
       legalTab: "uprc",
       legalCat: "All",
       legalQuery: "",
       hinduMode: "gazetted",
-      hinduYear: 2027,
+      hinduYear: _initYear,
       hinduMonth: "01",
       hinduQuery: "",
       hinduCat: "all",
@@ -1350,6 +1422,7 @@
       if (type === "bank") return '<span class="pill p-bank">Bank</span>';
       if (type === "rh") return '<span class="pill p-rh">Restricted</span>';
       if (type === "local") return '<span class="pill p-local">DM Local</span>';
+      if (type === "gazette") return '<span class="pill p-gaz">Court Gazette</span>';
       return '<span class="pill p-note">Note</span>';
     }
 
@@ -1396,6 +1469,8 @@
         ? `${mOff.filter(h => h.type === "public").length} Public • ${mOff.filter(h => h.type === "exec").length} Exec. • ${mOff.filter(h => h.type === "rh").length} Restricted`
         : `${mOff.length} Fixed Holiday(s) • Perpetual Hindu Panchang`;
 
+      renderTodayBriefing();
+      const todayStr = todayISO();
       const cells = [];
       for (let i = 0; i < firstDay; i++) cells.push('<div class="day-cell empty"></div>');
       for (let day = 1; day <= dim; day++) {
@@ -1405,11 +1480,12 @@
         const cust = state.filters.custom ? getCustom(iso) : [];
 
         let cls = "day-cell";
-        if (off.some(h => h.type === "public")) cls += " pub";
+        if (off.some(h => h.type === "public") || cust.some(c => c.kind === "gazette")) cls += " pub";
         else if (off.some(h => h.type === "exec")) cls += " exec";
         else if (cust.some(c => c.kind === "local")) cls += " local";
         else if (off.some(h => h.type === "bank")) cls += " bank";
         else if (isSun) cls += " sun";
+        if (iso === todayStr) cls += " is-today";
         if (iso === state.selectedDate) cls += " selected";
 
         const badges = [];
@@ -1418,7 +1494,8 @@
           badges.push(`<span class="badge ${bc}">${esc(h.eng)}</span>`);
         });
         cust.forEach(c => {
-          badges.push(`<span class="badge ${c.kind === "local" ? "b-local" : "b-note"}">${esc(c.text)}</span>`);
+          const bc = c.kind === "gazette" ? "b-pub" : c.kind === "local" ? "b-local" : "b-note";
+          badges.push(`<span class="badge ${bc}">${esc(c.text)}</span>`);
         });
         if (state.filters.custom) {
           getDiaryOnDate(iso).forEach(dc => {
@@ -1433,7 +1510,7 @@
       const items = [
         ...mOff.filter(h => state.filters[h.type]),
         ...(state.filters.custom ? state.customEntries.filter(c => c.date.startsWith(prefix)).map(c => ({
-          date: c.date, eng: c.text, hi: c.kind === "local" ? "DM Local Holiday" : "Hearing Note", type: c.kind === "local" ? "local" : "note", vikram: ""
+          date: c.date, eng: c.text, hi: c.kind === "gazette" ? "Custom Court / UP Gazette Holiday" : c.kind === "local" ? "DM Local Holiday" : "Hearing Note", type: c.kind === "gazette" ? "gazette" : c.kind === "local" ? "local" : "note", vikram: ""
         })) : []),
         ...(state.filters.custom ? state.diaryCases.filter(dc => dc.nextDate && dc.nextDate.startsWith(prefix)).map(dc => ({
           date: dc.nextDate, eng: `⚖ ${dc.caseNo} — ${dc.party}`, hi: `${dc.court || "Court"}${dc.stage ? " • " + dc.stage : ""}`, type: "note", vikram: dc.section || ""
@@ -1460,18 +1537,20 @@
         const dim = new Date(y, m + 1, 0).getDate();
         let html = "";
         for (let i = 0; i < firstDay; i++) html += "<div></div>";
+        const todayStrY = todayISO();
         for (let day = 1; day <= dim; day++) {
           const iso = `${y}-${pad2(m + 1)}-${pad2(day)}`;
           const isSun = ((firstDay + day - 1) % 7) === 0;
           const off = getOfficial(iso).filter(h => state.filters[h.type]);
           const cust = state.filters.custom ? getCustom(iso) : [];
           let cls = "ym-d";
-          if (off.some(h => h.type === "public")) cls += " pub";
+          if (off.some(h => h.type === "public") || cust.some(c => c.kind === "gazette")) cls += " pub";
           else if (off.some(h => h.type === "exec")) cls += " exec";
           else if (cust.some(c => c.kind === "local")) cls += " local";
           else if (off.some(h => h.type === "bank")) cls += " bank";
           else if (off.some(h => h.type === "rh")) cls += " rh";
           else if (isSun) cls += " sun";
+          if (iso === todayStrY) cls += " is-today";
           if (iso === state.selectedDate) cls += " selected";
           html += `<button type="button" data-select-date="${iso}" class="${cls}">${day}</button>`;
         }
@@ -1590,6 +1669,8 @@
       const off = getOfficial(iso);
       const pub = off.find(h => h.type === "public");
       if (pub) return pub.eng;
+      const gaz = getCustom(iso).find(c => c.kind === "gazette");
+      if (gaz) return gaz.text + " (Court Gazette)";
       if (exclExec) {
         const ex = off.find(h => h.type === "exec");
         if (ex) return ex.eng + " (Exec.)";
@@ -1682,6 +1763,7 @@
       const pill = document.getElementById("insp-pill");
       if (off.some(h => h.type === "public")) { pill.className = "pill p-pub"; pill.textContent = "Public Holiday"; }
       else if (off.some(h => h.type === "exec")) { pill.className = "pill p-exec"; pill.textContent = "Executive Order"; }
+      else if (cust.some(c => c.kind === "gazette")) { pill.className = "pill p-gaz"; pill.textContent = "Court Gazette Holiday"; }
       else if (cust.some(c => c.kind === "local")) { pill.className = "pill p-local"; pill.textContent = "DM Local Holiday"; }
       else if (isSun) { pill.className = "pill p-pub"; pill.textContent = "Sunday (Off)"; }
       else if (off.some(h => h.type === "bank")) { pill.className = "pill p-bank"; pill.textContent = "Bank Closing"; }
@@ -1709,7 +1791,7 @@
 
       const dCases = getDiaryOnDate(iso);
       const diaryHtml = dCases.map(dc => `
-        <div class="entry-box" class="entry-box callout-indigo">
+        <div class="entry-box callout-indigo">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:6px;">
             <strong style="font-size:12px;color:var(--navy);">⚖ ${esc(dc.caseNo)}</strong>
             <span class="pill p-note">Case Diary</span>
@@ -1718,13 +1800,13 @@
           <div style="font-size:10.5px;color:var(--muted);">${esc(dc.court || "")}${dc.stage ? " • " + esc(dc.stage) : ""}</div>
         </div>`).join("");
       document.getElementById("insp-custom").innerHTML = diaryHtml + (cust.length ? cust.map(c => `
-        <div class="entry-box" style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:${c.kind === "local" ? "var(--local-soft)" : "#eef2ff"};">
+        <div class="entry-box ${c.kind === "note" ? "callout-indigo" : ""}" style="display:flex;justify-content:space-between;align-items:center;gap:8px;${c.kind === "gazette" ? "background:var(--crimson-soft);" : c.kind === "local" ? "background:var(--local-soft);" : ""}">
           <div>
             <div style="font-size:12px;font-weight:700;">${esc(c.text)}</div>
-            <div style="font-size:10px;color:var(--muted);">${c.kind === "local" ? "DM Varanasi Local Holiday" : "Hearing / Case Note"}</div>
+            <div style="font-size:10px;color:var(--muted);">${c.kind === "gazette" ? "Custom Court / UP Gazette Holiday" : c.kind === "local" ? "DM Varanasi Local Holiday" : "Hearing / Case Note"}</div>
           </div>
           <button type="button" data-delete-id="${c.id}" class="icon-btn" style="padding:3px 7px;font-size:11px;color:var(--crimson);">Del</button>
-        </div>`).join("") : (dCases.length ? "" : '<p class="m-sub">No personal note, case hearing, or DM local holiday added.</p>'));
+        </div>`).join("") : (dCases.length ? "" : '<p class="m-sub">No personal note, case hearing, or custom holiday added.</p>'));
     }
 
     function exportICS() {
@@ -1735,7 +1817,7 @@
         : FIXED_ANNUAL.filter(x => x[3] === "public").map(x => ({ date: `${y}-${x[0]}`, eng: x[1], sub: x[4] }));
       const items = [
         ...baseItems,
-        ...state.customEntries.filter(c => c.date.startsWith(`${y}-`)).map(c => ({ date: c.date, eng: (c.kind === "local" ? "[DM Local] " : "[Note] ") + c.text, sub: c.kind }))
+        ...state.customEntries.filter(c => c.date.startsWith(`${y}-`)).map(c => ({ date: c.date, eng: (c.kind === "gazette" ? "[Court Gazette] " : c.kind === "local" ? "[DM Local] " : "[Note] ") + c.text, sub: c.kind }))
       ];
       items.forEach((it, idx) => {
         const s = it.date.replace(/-/g, "");
@@ -1763,6 +1845,32 @@
     function todayISO() {
       const n = new Date();
       return `${n.getFullYear()}-${pad2(n.getMonth() + 1)}-${pad2(n.getDate())}`;
+    }
+
+    function renderTodayBriefing() {
+      const banner = document.getElementById("today-briefing");
+      if (!banner) return;
+      const today = todayISO();
+      const lim = new Date();
+      lim.setDate(lim.getDate() + 3);
+      const in3 = `${lim.getFullYear()}-${pad2(lim.getMonth() + 1)}-${pad2(lim.getDate())}`;
+      const dueToday = state.diaryCases.filter(c => c.nextDate === today);
+      const dueSoon = state.diaryCases.filter(c => c.nextDate && c.nextDate > today && c.nextDate <= in3);
+      if (!dueToday.length && !dueSoon.length) {
+        banner.classList.add("hidden");
+        return;
+      }
+      banner.classList.remove("hidden");
+      const titleEl = document.getElementById("briefing-title");
+      const subEl = document.getElementById("briefing-sub");
+      if (dueToday.length) {
+        titleEl.textContent = `⚖ ${dueToday.length} Hearing${dueToday.length > 1 ? "s" : ""} Today (${fmtDate(today)})`;
+        const preview = dueToday.slice(0, 2).map(c => `${c.caseNo} — ${c.party}`).join(" • ");
+        subEl.textContent = preview + (dueSoon.length ? `  (+${dueSoon.length} in next 3 days)` : "");
+      } else {
+        titleEl.textContent = `📅 ${dueSoon.length} Upcoming Hearing${dueSoon.length > 1 ? "s" : ""} in Next 3 Days`;
+        subEl.textContent = dueSoon.slice(0, 2).map(c => `${fmtDate(c.nextDate)}: ${c.caseNo} (${c.party})`).join(" • ");
+      }
     }
 
     function renderDiary() {
@@ -1876,7 +1984,7 @@
     }
 
 
-    const APP_VERSION_DEFAULT = "8.5.0";
+    const APP_VERSION_DEFAULT = "9.0.0";
     const APP_BUILD_DEFAULT = 17;
     const REPO_KEY = "ccv_update_repo_v1";
     // Tip for developer: you can replace the empty string below with your "username/repo-name" before building so all users have it pre-filled!
@@ -1999,7 +2107,7 @@
             <div style="font-size:13.5px;font-weight:800;color:var(--local);">Update Available: v${esc(latestTag)}</div>
             <div class="m-sub" style="margin:4px 0 8px;">${esc(rel.name || "New Release")}${rel.body ? " — " + esc(rel.body.slice(0, 220)) : ""}</div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <button type="button" id="btn-install-apk" class="btn-sync" data-apk-url="${esc(dlUrl)}">&#11015; Download &amp; Install Update (.apk)</button>
+              <button type="button" class="btn-sync btn-install-apk" data-apk-url="${esc(dlUrl)}">&#11015; Download &amp; Install Update (.apk)</button>
               <a href="${esc(rel.html_url || dlUrl)}" target="_blank" rel="noopener noreferrer" class="icon-btn" style="text-decoration:none;font-size:11.5px;">View Release Notes</a>
             </div>`;
         } else {
@@ -2007,7 +2115,7 @@
           box.innerHTML = `
             <div style="font-size:13px;font-weight:800;color:var(--local);">&#10003; You are on the latest version (v${esc(cur.versionName)})</div>
             <div class="m-sub" style="margin-top:3px;">Latest published release on GitHub: v${esc(latestTag || cur.versionName)}.</div>
-            ${apkAsset ? `<div style="margin-top:8px;"><button type="button" id="btn-install-apk" class="icon-btn" style="font-size:11.5px;" data-apk-url="${esc(dlUrl)}">Re-download APK</button></div>` : ""}`;
+            ${apkAsset ? `<div style="margin-top:8px;"><button type="button" class="icon-btn btn-install-apk" style="font-size:11.5px;" data-apk-url="${esc(dlUrl)}">Re-download APK</button></div>` : ""}`;
         }
       } catch (err) {
         box.style.borderLeft = "4px solid var(--crimson)";
@@ -2259,6 +2367,29 @@
         } else { state.month++; }
         renderAll();
       });
+      const btnJumpToday = document.getElementById("btn-jump-today");
+      if (btnJumpToday) {
+        btnJumpToday.addEventListener("click", () => {
+          const n = new Date();
+          const yr = Math.min(MAX_YEAR, Math.max(MIN_YEAR, n.getFullYear()));
+          const mo = n.getFullYear() === yr ? n.getMonth() : 0;
+          const dy = n.getFullYear() === yr ? n.getDate() : 1;
+          state.year = yr;
+          state.month = mo;
+          state.selectedDate = `${yr}-${pad2(mo + 1)}-${pad2(dy)}`;
+          renderAll();
+          toast("Jumped to Today", "ok");
+        });
+      }
+      const btnBriefingDiary = document.getElementById("btn-briefing-diary");
+      if (btnBriefingDiary) {
+        btnBriefingDiary.addEventListener("click", () => {
+          state.diaryFilter = "upcoming";
+          document.querySelectorAll("[data-diary-filter]").forEach(x => x.classList.toggle("active", x.dataset.diaryFilter === "upcoming"));
+          setView("diary");
+          renderDiary();
+        });
+      }
       document.getElementById("month-year-select").addEventListener("change", e => {
         state.year = Number(e.target.value);
         state.selectedDate = `${state.year}-${pad2(state.month + 1)}-01`;
@@ -2335,9 +2466,15 @@
         }
         state.customEntries.push({ id: "e_" + Date.now(), date: state.selectedDate, kind, text });
         saveEntries(); inp.value = ""; renderAll();
-        toast(kind === "local" ? "DM Local Holiday added" : "Hearing note saved", "ok");
+        toast(kind === "gazette" ? "Court Gazette Holiday added" : kind === "local" ? "DM Local Holiday added" : "Hearing note saved", "ok");
       });
 
+      const limOrderEl = document.getElementById("lim-order-date");
+      const calcStartEl = document.getElementById("calc-start");
+      const calcEndEl = document.getElementById("calc-end");
+      if (limOrderEl) limOrderEl.value = _initISO;
+      if (calcStartEl) calcStartEl.value = _initISO;
+      if (calcEndEl) calcEndEl.value = `${_initYear}-12-31`;
       try { window.history.replaceState({ view: "month" }, "", "#month"); } catch (e) {}
       renderAll();
       if (window.AndroidBridge && typeof window.AndroidBridge.consumePendingSync === "function") {

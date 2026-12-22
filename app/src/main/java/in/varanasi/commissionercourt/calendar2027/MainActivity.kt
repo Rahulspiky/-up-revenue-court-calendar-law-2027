@@ -77,6 +77,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -363,6 +364,10 @@ class MainActivity : AppCompatActivity() {
 
     @Composable
     private fun RajaswaMitraScreen() {
+        LaunchedEffect(Unit) {
+            kotlinx.coroutines.delay(5000L)
+            showSplash = false
+        }
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -895,11 +900,19 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
-        super.onDestroy()
         downloadReceiver?.let {
             try { unregisterReceiver(it) } catch (_: Exception) {}
         }
         downloadReceiver = null
+        webView?.let { wv ->
+            try {
+                (wv.parent as? ViewGroup)?.removeView(wv)
+                wv.stopLoading()
+                wv.destroy()
+            } catch (_: Exception) {}
+        }
+        webView = null
+        super.onDestroy()
     }
 
     private fun registerApkDownloadReceiver() {
@@ -966,11 +979,11 @@ class MainActivity : AppCompatActivity() {
                 val pi = packageManager.getPackageInfo(packageName, 0)
                 val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
                 JSONObject().apply {
-                    put("versionName", pi.versionName ?: "8.5.0")
+                    put("versionName", pi.versionName ?: "9.0.0")
                     put("versionCode", code)
                 }.toString()
             } catch (_: Exception) {
-                """{"versionName":"8.5.0","versionCode":17}"""
+                """{"versionName":"9.0.0","versionCode":18}"""
             }
         }
 
