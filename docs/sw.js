@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rajaswa-mitra-pwa-v8.1.0';
+const CACHE_NAME = 'rajaswa-mitra-pwa-v8.2.0';
 const ASSETS = [
   './',
   './index.html',

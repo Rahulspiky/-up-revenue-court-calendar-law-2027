@@ -516,6 +516,29 @@
       .toast-wrap { bottom: 78px; }
     }
 
+  
+    /* ===== v8.2 DARK MODE CONTRAST & UX POLISH ===== */
+    .callout-amber { background: var(--saffron-soft); border: 1px solid #fde68a; border-radius: 10px; padding: 10px; font-size: 11.5px; color: var(--amber); margin-top: 12px; }
+    .callout-indigo { background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 10px; padding: 10px; }
+    [data-theme="dark"] {
+      --crimson: #f87171;
+      --amber: #fb923c;
+      --saffron: #fbbf24;
+      --rh: #60a5fa;
+      --local: #34d399;
+      --bank: #94a3b8;
+    }
+    [data-theme="dark"] .callout-amber { background: #291f0e; border-color: #854d0e; color: #fde68a; }
+    [data-theme="dark"] .callout-indigo { background: #19223c; border-color: #3730a3; color: #e0e7ff; }
+    [data-theme="dark"] .b-note, [data-theme="dark"] .p-note { background: #1e294b; color: #c7d2fe; border-color: #4338ca; }
+    [data-theme="dark"] .p-sp { background: #3b1348; color: #f5d0fe; }
+    [data-theme="dark"] .b-rh { border-color: #1d4ed8; }
+    [data-theme="dark"] .ym-d.rh { background: #1e3a5f; color: #93c5fd; }
+    [data-theme="dark"] .mpill.active, [data-theme="dark"] .l-tab.active { background: #e5b84b; color: #0b172b; border-color: #e5b84b; }
+    [data-theme="dark"] .cat-btn.active { background: #1e3a5f; color: #f6d986; border-color: #e5b84b; }
+    [data-theme="dark"] .btn-navy { background: #e5b84b; color: #0b172b; border-color: #e5b84b; font-weight: 800; }
+    .m3-fab.hidden-fab { opacity: 0; pointer-events: none; transform: scale(0.85); }
+
   </style>
 </head>
 <body>
@@ -889,7 +912,7 @@
           <p class="gw-note">Created and shared freely as a goodwill utility for fellow advocates, litigants, and court staff of Varanasi Division.</p>
         </div>
 
-        <div style="margin-top:12px; padding:9px; background:#fffbeb; border:1px solid #fde68a; border-radius:9px; font-size:11px; color:#92400e;">
+        <div class="callout-amber">
           <strong>Para 3 &amp; 4 Note:</strong> District Magistrate may declare up to 3 local holidays/year (Para 247(c), Manual of Govt. Orders). For years other than 2027, fixed national/state holidays are pre-marked while variable lunar holidays should be checked against that year's UP Gazette.
         </div>
       </aside>
@@ -1578,7 +1601,7 @@
 
       const dCases = getDiaryOnDate(iso);
       const diaryHtml = dCases.map(dc => `
-        <div class="entry-box" style="background:#eef2ff;border-color:#c7d2fe;">
+        <div class="entry-box" class="entry-box callout-indigo">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:6px;">
             <strong style="font-size:12px;color:var(--navy);">⚖ ${esc(dc.caseNo)}</strong>
             <span class="pill p-note">Case Diary</span>
@@ -1684,6 +1707,7 @@
       document.getElementById("df-stage").value = existing ? (existing.stage || "") : "";
       document.getElementById("df-notes").value = existing ? (existing.notes || "") : "";
       form.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      const _f = document.getElementById("btn-fab-case"); if (_f) _f.classList.add("hidden-fab");
     }
 
     function syncCaseFromVaad(caseId) {
@@ -1744,8 +1768,8 @@
     }
 
 
-    const APP_VERSION_DEFAULT = "8.1.0";
-    const APP_BUILD_DEFAULT = 12;
+    const APP_VERSION_DEFAULT = "8.2.0";
+    const APP_BUILD_DEFAULT = 13;
     const REPO_KEY = "ccv_update_repo_v1";
     // Tip for developer: you can replace the empty string below with your "username/repo-name" before building so all users have it pre-filled!
     const DEFAULT_GITHUB_REPO = "Rahulspiky/-up-revenue-court-calendar-law-2027";
@@ -1856,6 +1880,11 @@
         const match = (t === v) || (t === "month" && (v === "year" || v === "hindu"));
         btn.classList.toggle("active", match);
       });
+      const fabEl = document.getElementById("btn-fab-case");
+      if (fabEl) {
+        const diaryFormOpen = !document.getElementById("diary-form").classList.contains("hidden");
+        fabEl.classList.toggle("hidden-fab", v === "calc" || v === "update" || (v === "diary" && diaryFormOpen));
+      }
       if (!fromPop && window.history && window.history.pushState) {
         try { window.history.pushState({ view: v }, "", "#" + v); } catch (e) {}
       }
@@ -1922,7 +1951,7 @@
       });
 
       document.getElementById("btn-diary-toggle-form").addEventListener("click", () => openDiaryForm(null));
-      document.getElementById("btn-diary-cancel").addEventListener("click", () => document.getElementById("diary-form").classList.add("hidden"));
+      document.getElementById("btn-diary-cancel").addEventListener("click", () => { document.getElementById("diary-form").classList.add("hidden"); const _f = document.getElementById("btn-fab-case"); if (_f) _f.classList.remove("hidden-fab"); });
       document.getElementById("btn-diary-export").addEventListener("click", exportDiaryCSV);
       document.getElementById("diary-search").addEventListener("input", e => { state.diaryQuery = e.target.value; renderDiary(); });
       document.querySelectorAll("[data-diary-filter]").forEach(b => b.addEventListener("click", () => {
@@ -2011,7 +2040,13 @@
         renderHindu();
       });
       document.getElementById("btn-export-ics").addEventListener("click", exportICS);
-      document.getElementById("btn-print").addEventListener("click", () => window.print());
+      document.getElementById("btn-print").addEventListener("click", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.printCurrentPage === "function") {
+          window.AndroidBridge.printCurrentPage();
+        } else {
+          window.print();
+        }
+      });
       document.getElementById("hindu-search").addEventListener("input", e => { state.hinduQuery = e.target.value; renderHindu(); });
       document.getElementById("hindu-cat").addEventListener("change", e => { state.hinduCat = e.target.value; renderHindu(); });
       document.getElementById("hindu-month-filter").addEventListener("change", e => { state.hinduMonth = e.target.value; renderHindu(); });

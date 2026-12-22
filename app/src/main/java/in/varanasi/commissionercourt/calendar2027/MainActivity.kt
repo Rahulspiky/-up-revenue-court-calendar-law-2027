@@ -14,12 +14,15 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.print.PrintAttributes
+import android.print.PrintManager
 import android.provider.Settings
 import android.view.ViewGroup
 import android.webkit.CookieManager
 import android.webkit.JavascriptInterface
 import android.webkit.URLUtil
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
@@ -35,6 +38,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -57,10 +61,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Balance
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.ScreenRotation
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -78,9 +80,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -118,6 +125,7 @@ class MainActivity : ComponentActivity() {
     private var showCaptureDate by mutableStateOf(false)
     private var pageLoadProgress by mutableIntStateOf(0)
     private var showSplash by mutableStateOf(true)
+    private var portalErrorUrl by mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -130,6 +138,11 @@ class MainActivity : ComponentActivity() {
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
+                if (portalErrorUrl != null) {
+                    portalErrorUrl = null
+                    returnToHome()
+                    return
+                }
                 val wv = webView
                 if (wv == null) {
                     finish()
@@ -191,12 +204,17 @@ class MainActivity : ComponentActivity() {
                     ExternalPortalTopBar()
                 }
 
-                AndroidView(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f),
-                    factory = { ctx -> createConfiguredWebView(ctx) }
-                )
+                Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
+                    AndroidView(
+                        modifier = Modifier.fillMaxSize(),
+                        factory = { ctx -> createConfiguredWebView(ctx) }
+                    )
+
+                    val failedUrl = portalErrorUrl
+                    if (failedUrl != null) {
+                        PortalErrorOverlay(failedUrl)
+                    }
+                }
             }
 
             AnimatedVisibility(
@@ -275,20 +293,24 @@ class MainActivity : ComponentActivity() {
                         Spacer(modifier = Modifier.width(4.dp))
                     }
 
-                    IconButton(
+                    FilledTonalButton(
                         onClick = { toggleOrientation() },
-                        modifier = Modifier.size(34.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.ScreenRotation,
-                            contentDescription = "Rotate Screen",
-                            tint = Color(0xFFE5B84B),
-                            modifier = Modifier.size(19.dp)
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+                        modifier = Modifier.height(32.dp),
+                        shape = RoundedCornerShape(8.dp),
+                        colors = ButtonDefaults.filledTonalButtonColors(
+                            containerColor = Color(0x22E5B84B),
+                            contentColor = Color(0xFFF6D986)
                         )
+                    ) {
+                        Text("Rotate", fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     }
 
                     IconButton(
-                        onClick = { webView?.reload() },
+                        onClick = {
+                            portalErrorUrl = null
+                            webView?.reload()
+                        },
                         modifier = Modifier.size(34.dp)
                     ) {
                         Icon(
@@ -310,6 +332,99 @@ class MainActivity : ComponentActivity() {
                         trackColor = Color(0xFF1E3A68)
                     )
                 }
+            }
+        }
+    }
+
+    @Composable
+    private fun PortalErrorOverlay(failedUrl: String) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color(0xFF0B172B))
+                .padding(24.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(
+                    text = "Portal Could Not Be Reached",
+                    color = Color(0xFFF6D986),
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    text = "The government server may be slow or your mobile network is offline. Your Calendar, Bare Acts, Limitation Calculator, and Case Diary still work 100% offline.",
+                    color = Color(0xFFCBD5E1),
+                    fontSize = 13.sp,
+                    textAlign = TextAlign.Center
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    FilledTonalButton(
+                        onClick = {
+                            portalErrorUrl = null
+                            webView?.loadUrl(failedUrl)
+                        },
+                        colors = ButtonDefaults.filledTonalButtonColors(
+                            containerColor = Color(0xFFE5B84B),
+                            contentColor = Color(0xFF0B172B)
+                        )
+                    ) {
+                        Text("Retry Portal", fontWeight = FontWeight.Bold)
+                    }
+                    FilledTonalButton(
+                        onClick = {
+                            portalErrorUrl = null
+                            returnToHome()
+                        },
+                        colors = ButtonDefaults.filledTonalButtonColors(
+                            containerColor = Color(0x26FFFFFF),
+                            contentColor = Color.White
+                        )
+                    ) {
+                        Text("Back to Offline App", fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
+        }
+    }
+
+    @Composable
+    private fun ScalesEmblem(modifier: Modifier = Modifier) {
+        Canvas(modifier = modifier) {
+            val w = size.width
+            val h = size.height
+            val cx = w / 2f
+            val gold = Color(0xFFE5B84B)
+            val goldLight = Color(0xFFF6D986)
+            val stroke = Stroke(width = w * 0.065f, cap = StrokeCap.Round)
+
+            // Center pillar & base
+            drawLine(gold, Offset(cx, h * 0.18f), Offset(cx, h * 0.82f), strokeWidth = stroke.width, cap = StrokeCap.Round)
+            drawLine(gold, Offset(w * 0.28f, h * 0.82f), Offset(w * 0.72f, h * 0.82f), strokeWidth = stroke.width, cap = StrokeCap.Round)
+            drawCircle(goldLight, radius = w * 0.075f, center = Offset(cx, h * 0.14f))
+
+            // Cross beam
+            val beamY = h * 0.28f
+            drawLine(goldLight, Offset(w * 0.16f, beamY), Offset(w * 0.84f, beamY), strokeWidth = stroke.width, cap = StrokeCap.Round)
+
+            // Left & right pans
+            val panY = h * 0.56f
+            val panR = w * 0.16f
+            listOf(w * 0.22f, w * 0.78f).forEach { px ->
+                drawLine(gold, Offset(px, beamY), Offset(px - panR * 0.75f, panY), strokeWidth = w * 0.035f)
+                drawLine(gold, Offset(px, beamY), Offset(px + panR * 0.75f, panY), strokeWidth = w * 0.035f)
+                drawArc(
+                    color = goldLight,
+                    startAngle = 0f,
+                    sweepAngle = 180f,
+                    useCenter = true,
+                    topLeft = Offset(px - panR, panY - panR * 0.35f),
+                    size = Size(panR * 2f, panR * 1.15f)
+                )
             }
         }
     }
@@ -339,12 +454,7 @@ class MainActivity : ComponentActivity() {
                         .border(2.5.dp, Color(0xFFE5B84B), CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Balance,
-                        contentDescription = "Rajaswa Mitra",
-                        tint = Color(0xFFF6D986),
-                        modifier = Modifier.size(46.dp)
-                    )
+                    ScalesEmblem(modifier = Modifier.size(52.dp))
                 }
                 Spacer(modifier = Modifier.height(18.dp))
                 Text(
@@ -436,7 +546,31 @@ class MainActivity : ComponentActivity() {
         }
 
         wv.webViewClient = object : WebViewClient() {
-            override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean = false
+            override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
+                val uri = request?.url ?: return false
+                val scheme = uri.scheme?.lowercase() ?: return false
+                if (scheme == "http" || scheme == "https" || scheme == "file") {
+                    portalErrorUrl = null
+                    return false
+                }
+                return try {
+                    startActivity(Intent(Intent.ACTION_VIEW, uri))
+                    true
+                } catch (_: Exception) {
+                    true
+                }
+            }
+
+            override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
+                super.onReceivedError(view, request, error)
+                if (request?.isForMainFrame == true) {
+                    val url = request.url?.toString() ?: return
+                    if (!url.startsWith("file:///android_asset/")) {
+                        showExternalBar = true
+                        portalErrorUrl = url
+                    }
+                }
+            }
 
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
@@ -445,6 +579,7 @@ class MainActivity : ComponentActivity() {
                 if (isLocal) {
                     showCaptureDate = false
                     showSplash = false
+                    portalErrorUrl = null
                     if (isLandscapeForced) {
                         requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
                         isLandscapeForced = false
@@ -577,11 +712,11 @@ class MainActivity : ComponentActivity() {
                 val pi = packageManager.getPackageInfo(packageName, 0)
                 val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
                 JSONObject().apply {
-                    put("versionName", pi.versionName ?: "8.1.0")
+                    put("versionName", pi.versionName ?: "8.2.0")
                     put("versionCode", code)
                 }.toString()
             } catch (_: Exception) {
-                """{"versionName":"8.1.0","versionCode":12}"""
+                """{"versionName":"8.2.0","versionCode":13}"""
             }
         }
 
@@ -593,6 +728,20 @@ class MainActivity : ComponentActivity() {
                     statusBarStyle = SystemBarStyle.dark(navColor),
                     navigationBarStyle = SystemBarStyle.dark(navColor)
                 )
+            }
+        }
+
+        @JavascriptInterface
+        fun printCurrentPage() {
+            runOnUiThread {
+                try {
+                    val wv = webView ?: return@runOnUiThread
+                    val pm = getSystemService(Context.PRINT_SERVICE) as? PrintManager ?: return@runOnUiThread
+                    val adapter = wv.createPrintDocumentAdapter("Rajaswa_Mitra_Document")
+                    pm.print("Rajaswa Mitra Document", adapter, PrintAttributes.Builder().build())
+                } catch (_: Exception) {
+                    Toast.makeText(this@MainActivity, "Printing is not supported on this device.", Toast.LENGTH_SHORT).show()
+                }
             }
         }
 
@@ -669,6 +818,7 @@ class MainActivity : ComponentActivity() {
                     "Search case on Vaad UP, then tap 'Capture Date' at top!",
                     Toast.LENGTH_LONG
                 ).show()
+                portalErrorUrl = null
                 webView?.loadUrl(VAAD_PARTY_URL)
             }
         }
@@ -737,6 +887,7 @@ class MainActivity : ComponentActivity() {
 
     private fun returnToHome() {
         activeSyncCaseId = null
+        portalErrorUrl = null
         clearHistoryOnNextLoad = true
         if (isLandscapeForced) {
             requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
