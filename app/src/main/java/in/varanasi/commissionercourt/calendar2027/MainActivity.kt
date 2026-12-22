@@ -870,6 +870,22 @@ class MainActivity : AppCompatActivity() {
                             portalTitle = "Board of Revenue UP"
                             showCaptureDate = false
                         }
+                        url.contains("indiankanoon.org") -> {
+                            portalTitle = "Indian Kanoon Case Law"
+                            showCaptureDate = false
+                        }
+                        url.contains("judgments.ecourts.gov.in") -> {
+                            portalTitle = "eCourts Judgments"
+                            showCaptureDate = false
+                        }
+                        url.contains("scr.sci.gov.in") || url.contains("sci.gov.in") -> {
+                            portalTitle = "e-SCR Supreme Court"
+                            showCaptureDate = false
+                        }
+                        url.contains("elegalix.allahabadhighcourt.in") -> {
+                            portalTitle = "Allahabad HC eLegalix"
+                            showCaptureDate = false
+                        }
                         url.contains("indiacode.gov.in") -> {
                             portalTitle = "India Code"
                             showCaptureDate = false
@@ -979,11 +995,11 @@ class MainActivity : AppCompatActivity() {
                 val pi = packageManager.getPackageInfo(packageName, 0)
                 val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
                 JSONObject().apply {
-                    put("versionName", pi.versionName ?: "9.0.0")
+                    put("versionName", pi.versionName ?: "9.1.0")
                     put("versionCode", code)
                 }.toString()
             } catch (_: Exception) {
-                """{"versionName":"9.0.0","versionCode":18}"""
+                """{"versionName":"9.1.0","versionCode":19}"""
             }
         }
 

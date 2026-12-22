@@ -657,6 +657,115 @@
     .briefing-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
     .p-gaz { background: var(--crimson-soft); color: var(--crimson); border: 1px solid #fecaca; }
     [data-theme="dark"] .p-gaz { background: #3b1318; color: #fca5a5; border-color: #7f1d1d; }
+    /* ===== v9.0 AUTO-UPDATE IN-APP NOTIFICATION BANNER ===== */
+    .update-notify-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: linear-gradient(135deg, #ecfdf5, #e0f2fe);
+      border: 1px solid #6ee7b7; border-left: 4px solid var(--local);
+      border-radius: 14px; padding: 11px 14px; margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    [data-theme="dark"] .update-notify-banner {
+      background: linear-gradient(135deg, #064e3b, #0f2942);
+      border-color: #10b981; border-left-color: #34d399;
+    }
+    .update-notify-banner.hidden { display: none; }
+    .update-notify-title { font-size: 13px; font-weight: 800; color: var(--local); }
+    [data-theme="dark"] .update-notify-title { color: #6ee7b7; }
+    .update-notify-sub { font-size: 11.5px; color: var(--text); margin-top: 2px; }
+    .update-notify-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .tab-btn.has-update { position: relative; }
+    .tab-btn.has-update::after {
+      content: ""; position: absolute; top: 4px; right: 5px;
+      width: 7px; height: 7px; border-radius: 999px;
+      background: #10b981; box-shadow: 0 0 0 2px var(--card);
+    }
+    /* ===== v9.1 DAILY WISDOM QUOTES & INDIAN REVENUE CASE LAW ===== */
+    .quote-card {
+      background: linear-gradient(135deg, #fffbeb, #f8fafc);
+      border: 1px solid #fde68a; border-left: 4px solid var(--saffron);
+      border-radius: 14px; padding: 11px 13px; margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    [data-theme="dark"] .quote-card {
+      background: linear-gradient(135deg, #1f1a10, #131f33);
+      border-color: #78350f; border-left-color: #f59e0b;
+    }
+    .quote-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .quote-label { font-size: 11px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; color: var(--saffron); }
+    .quote-controls { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .q-lang-toggle {
+      display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden;
+      background: var(--card);
+    }
+    .q-lang-btn {
+      border: 0; background: transparent; color: var(--muted); font-size: 10.5px; font-weight: 800;
+      padding: 3px 8px; cursor: pointer;
+    }
+    .q-lang-btn.active { background: var(--navy); color: #fff; }
+    [data-theme="dark"] .q-lang-btn.active { background: #e5b84b; color: #0b172b; }
+    .quote-shloka {
+      font-size: 12px; font-weight: 700; color: var(--saffron);
+      margin-bottom: 4px; line-height: 1.45; white-space: pre-line;
+    }
+    .quote-text {
+      font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.5;
+      margin: 0 0 6px;
+    }
+    .quote-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .quote-author { font-size: 11.5px; font-weight: 800; color: var(--navy); }
+    [data-theme="dark"] .quote-author { color: #f6d986; }
+    .quote-src-badge {
+      font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border-soft);
+    }
+    .quote-authors-bar { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+    .q-author-chip {
+      border: 1px solid var(--border-soft); background: var(--card); color: var(--muted);
+      border-radius: 999px; padding: 3px 8px; font-size: 10.5px; font-weight: 700; cursor: pointer;
+    }
+    .q-author-chip.active { background: var(--saffron); color: #fff; border-color: var(--saffron); }
+    .caselaw-panel {
+      background: var(--surface-2); border: 1px solid var(--border-soft);
+      border-radius: 12px; padding: 12px; margin-bottom: 12px;
+    }
+    .caselaw-search-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .caselaw-search-row input { flex: 1; min-width: 180px; }
+    .caselaw-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .cl-chip {
+      border: 1px solid var(--border); background: var(--card); color: var(--navy);
+      border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    [data-theme="dark"] .cl-chip { color: #e2e8f0; }
+    .cl-card {
+      background: var(--card); border: 1px solid var(--border-soft); border-left: 4px solid var(--navy);
+      border-radius: 12px; padding: 11px 12px; margin-bottom: 8px;
+    }
+    .cl-title { font-size: 13px; font-weight: 800; color: var(--navy); }
+    [data-theme="dark"] .cl-title { color: #f8fafc; }
+    .cl-cite { font-size: 11px; font-weight: 700; color: var(--saffron); margin: 2px 0 4px; }
+    .cl-ratio { font-size: 12px; color: var(--text); line-height: 1.45; margin: 0 0 8px; }
+    .cl-sort-bar {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .cl-sort-label { font-size: 11px; font-weight: 800; color: var(--muted); margin-right: 2px; }
+    .cl-sort-tab {
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .cl-sort-tab.active {
+      background: var(--navy); color: #fff; border-color: var(--navy);
+    }
+    [data-theme="dark"] .cl-sort-tab.active {
+      background: #e5b84b; color: #0b172b; border-color: #e5b84b;
+    }
   </style>
 </head>
 <body>
@@ -671,7 +780,6 @@
             </svg>
           </div>
           <div>
-          <p class="kicker">Kotlin + Material 3 &bull; Perpetual Calendar 2026–2099 &bull; UP Holiday Gazette 2027</p>
           <h1>Rajaswa Mitra (राजस्व मित्र) &mdash; Commissioner's Court, Varanasi</h1>
           <p class="sub">न्यायालय आयुक्त, वाराणसी मंडल &bull; Gregorian &amp; Hindu Calendar (2026–2099) &bull; UPRC 2006 &amp; Rules 2016, CPC 1908, Limitation Act 1963</p>
           <div class="goodwill-pill">&#9878; Goodwill Initiative by Adv. Rahul Sharma, Commissioner's Court, Varanasi</div>
@@ -705,7 +813,7 @@
         <button id="tab-year" type="button" data-view="year" class="tab-btn">Full Year</button>
         <button id="tab-diary" type="button" data-view="diary" class="tab-btn">Case Diary</button>
         <button id="tab-hindu" type="button" data-view="hindu" class="tab-btn">Hindu Panchang</button>
-        <button id="tab-legal" type="button" data-view="legal" class="tab-btn">Bare Acts</button>
+        <button id="tab-legal" type="button" data-view="legal" class="tab-btn">Acts &amp; Case Law</button>
         <button id="tab-calc" type="button" data-view="calc" class="tab-btn">Limitation Calc</button>
         <button id="tab-portals" type="button" data-view="portals" class="tab-btn">Vaad &amp; Portals</button>
         <button id="tab-update" type="button" data-view="update" class="tab-btn">Privacy &amp; Update</button>
@@ -721,10 +829,53 @@
   </nav>
 
   <main>
+    <div class="wrap">
+      <div id="auto-update-banner" class="update-notify-banner hidden no-print" role="status" aria-live="polite">
+        <div>
+          <div id="auto-update-title" class="update-notify-title">New App Update Available</div>
+          <div id="auto-update-sub" class="update-notify-sub">A newer version of Rajaswa Mitra is ready to install.</div>
+        </div>
+        <div class="update-notify-actions">
+          <button id="btn-auto-upd-install" type="button" class="btn-sync" data-apk-url="">&#11015; Update Now</button>
+          <button id="btn-auto-upd-details" type="button" class="icon-btn" style="font-size:11px;padding:6px 9px;">Details</button>
+          <button id="btn-auto-upd-dismiss" type="button" class="icon-btn" style="font-size:11px;padding:6px 9px;">Later</button>
+        </div>
+      </div>
+    </div>
     <div class="wrap layout">
       <section>
         <!-- MONTH VIEW -->
         <div id="view-month" class="card">
+          <div id="daily-quote-card" class="quote-card no-print">
+            <div class="quote-top">
+              <div id="quote-heading" class="quote-label">✨ Daily Wisdom • आज का सुविचार</div>
+              <div class="quote-controls">
+                <div class="q-lang-toggle" role="group" aria-label="Quote Language">
+                  <button id="btn-qlang-hi" type="button" class="q-lang-btn active">हिन्दी</button>
+                  <button id="btn-qlang-en" type="button" class="q-lang-btn">English</button>
+                </div>
+                <button id="btn-quote-live" type="button" class="icon-btn" style="font-size:10.5px;padding:3px 8px;" title="Fetch live quote from internet">🌐 Live</button>
+                <button id="btn-quote-next" type="button" class="icon-btn" style="font-size:10.5px;padding:3px 8px;" title="Next quote">Next &rsaquo;</button>
+                <button id="btn-quote-copy" type="button" class="icon-btn" style="font-size:10.5px;padding:3px 8px;" title="Copy quote">Copy</button>
+              </div>
+            </div>
+            <div id="quote-shloka" class="quote-shloka hidden"></div>
+            <p id="quote-text" class="quote-text"></p>
+            <div class="quote-footer">
+              <span id="quote-author" class="quote-author"></span>
+              <span id="quote-src-badge" class="quote-src-badge">Bilingual Anthology</span>
+            </div>
+            <div class="quote-authors-bar" id="quote-authors-bar">
+              <button type="button" data-qauthor="all" class="q-author-chip active">All</button>
+              <button type="button" data-qauthor="gita" class="q-author-chip">Bhagavad Gita</button>
+              <button type="button" data-qauthor="kabir" class="q-author-chip">Kabir</button>
+              <button type="button" data-qauthor="rahim" class="q-author-chip">Rahim</button>
+              <button type="button" data-qauthor="rumi" class="q-author-chip">Rumi</button>
+              <button type="button" data-qauthor="tolstoy" class="q-author-chip">Tolstoy</button>
+              <button type="button" data-qauthor="freud" class="q-author-chip">Freud</button>
+              <button type="button" data-qauthor="voltaire" class="q-author-chip">Voltaire</button>
+            </div>
+          </div>
           <div id="today-briefing" class="briefing-banner hidden no-print">
             <div>
               <div id="briefing-title" class="briefing-title">Today's Court Briefing</div>
@@ -880,6 +1031,41 @@
             <button type="button" data-legal-tab="uprc_rules" class="l-tab">UPRC Rules, 2016</button>
             <button type="button" data-legal-tab="cpc" class="l-tab">CPC, 1908 (All Sec./Ord.)</button>
             <button type="button" data-legal-tab="limitation" class="l-tab">Limitation Act, 1963</button>
+            <button type="button" data-legal-tab="caselaw" class="l-tab">⚖ Revenue Case Laws</button>
+          </div>
+          <div id="caselaw-panel" class="caselaw-panel hidden">
+            <div style="font-size:13.5px;font-weight:800;color:var(--navy);margin-bottom:4px;">⚖ Indian Revenue Case Law — Live Online Search</div>
+            <p class="m-sub" style="margin:0 0 8px;">Search Supreme Court, Allahabad High Court &amp; UP Board of Revenue judgments live on Indian Kanoon, eCourts, and e-SCR (opens in-app with Back &amp; Zoom).</p>
+            <div class="caselaw-search-row">
+              <input id="cl-query" type="text" placeholder="e.g., UP Revenue Code Section 67 eviction, Mutation title, Sec. 210 revision...">
+              <select id="cl-court" aria-label="Filter Court">
+                <option value="all">All Indian Courts</option>
+                <option value="allahabad">Allahabad High Court</option>
+                <option value="supremecourt">Supreme Court of India</option>
+              </select>
+            </div>
+            <div class="cl-sort-bar" role="tablist" aria-label="Sort Judgments">
+              <span class="cl-sort-label">Sort:</span>
+              <button type="button" data-cl-sort="mostrecent" class="cl-sort-tab active">🕒 Latest First</button>
+              <button type="button" data-cl-sort="relevance" class="cl-sort-tab">🔥 Most Searched / Relevant</button>
+              <button type="button" data-cl-sort="leastrecent" class="cl-sort-tab">📜 Oldest First</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button id="btn-cl-ik" type="button" class="btn btn-navy" style="font-size:11.5px;padding:7px 11px;">🔍 Search Indian Kanoon</button>
+              <a href="https://judgments.ecourts.gov.in/" class="icon-btn" style="text-decoration:none;font-size:11.5px;padding:7px 10px;">eCourts Judgments &rarr;</a>
+              <a href="https://elegalix.allahabadhighcourt.in/elegalix/StartWebSearch.do" class="icon-btn" style="text-decoration:none;font-size:11.5px;padding:7px 10px;">Allahabad HC (eLegalix) &rarr;</a>
+              <a href="https://scr.sci.gov.in/" class="icon-btn" style="text-decoration:none;font-size:11.5px;padding:7px 10px;">e-SCR (Supreme Court) &rarr;</a>
+              <a href="https://vaad.up.gov.in/" class="icon-btn" style="text-decoration:none;font-size:11.5px;padding:7px 10px;">UP BoR / Vaad &rarr;</a>
+            </div>
+            <div class="caselaw-chips">
+              <button type="button" class="cl-chip" data-cl-preset="UP Revenue Code Section 34 mutation does not confer title">Mutation (Sec. 34)</button>
+              <button type="button" class="cl-chip" data-cl-preset="UP Revenue Code Section 24 demarcation boundary dispute">Demarcation (Sec. 24)</button>
+              <button type="button" class="cl-chip" data-cl-preset="UP Revenue Code Section 67 Gram Sabha eviction natural justice">Eviction (Sec. 67)</button>
+              <button type="button" class="cl-chip" data-cl-preset="UP Revenue Code Section 210 revision Board of Revenue">Revision (Sec. 210)</button>
+              <button type="button" class="cl-chip" data-cl-preset="UP Revenue Code Section 207 appeal Commissioner">Appeal (Sec. 207)</button>
+              <button type="button" class="cl-chip" data-cl-preset="UP Revenue Code Section 116 division of holding partition">Partition (Sec. 116)</button>
+              <button type="button" class="cl-chip" data-cl-preset="Limitation Act Section 5 sufficient cause condonation revenue appeal">Sec. 5 Limitation</button>
+            </div>
           </div>
           <div id="legal-cats" class="cat-bar"></div>
           <div class="search-row">
@@ -968,6 +1154,16 @@
             <p>Official Ministry of Law &amp; Justice digital repository of all Central &amp; State Acts in force — search and read complete verbatim sections of CPC 1908, Limitation Act 1963, and Uttar Pradesh State Acts.</p>
             <div class="portal-actions">
               <a href="https://indiacode.gov.in/" class="btn btn-navy" style="text-decoration:none;">Open India Code (indiacode.gov.in)</a>
+            </div>
+          </div>
+          <div class="portal-card" style="border-left-color:var(--navy);">
+            <h3>4. Indian Revenue Case Law Portals (Indian Kanoon • Allahabad HC eLegalix • eCourts • e-SCR)</h3>
+            <p>Search full-text judgments of the Supreme Court of India, Allahabad High Court, and Revenue Tribunals directly inside the app.</p>
+            <div class="portal-actions">
+              <a href="https://indiankanoon.org/search/?formInput=UP%20Revenue%20Code%202006%20doctypes%3Aallahabad" class="btn btn-navy" style="text-decoration:none;">Indian Kanoon (UPRC / Allahabad HC)</a>
+              <a href="https://judgments.ecourts.gov.in/" class="icon-btn" style="text-decoration:none;">eCourts Judgment Search</a>
+              <a href="https://elegalix.allahabadhighcourt.in/elegalix/StartWebSearch.do" class="icon-btn" style="text-decoration:none;">Allahabad HC (eLegalix)</a>
+              <a href="https://scr.sci.gov.in/" class="icon-btn" style="text-decoration:none;">e-SCR (Supreme Court)</a>
             </div>
           </div>
         </div>
@@ -1636,7 +1832,252 @@
       }
     }
 
+
+    /* ===== v9.1 LANDMARK INDIAN REVENUE CASE LAWS & BILINGUAL DAILY WISDOM QUOTES ===== */
+    const REVENUE_CASE_LAWS = [
+      {
+        title: "Jitendra Singh v. State of Madhya Pradesh & Ors.",
+        cite: "Supreme Court of India • SLP (C) No. 13146/2021 (06.09.2021)",
+        cat: "Mutation & Title",
+        ratio: "Mutation entries in revenue records are strictly for fiscal purposes (collection of land revenue) and neither confer nor extinguish title. Any dispute regarding title or validity of a Will must be adjudicated by a competent Civil Court.",
+        ikUrl: "https://indiankanoon.org/doc/104309066/"
+      },
+      {
+        title: "Suman Verma v. Union of India & Ors.",
+        cite: "Supreme Court of India • (2004) 12 SCC 58",
+        cat: "Mutation & Title",
+        ratio: "Mutation entry in revenue papers does not create or extinguish title, nor does it have any presumptive value on title. It only enables the person in whose favour mutation is ordered to pay land revenue.",
+        ikUrl: "https://indiankanoon.org/search/?formInput=Suman%20Verma%20Union%20of%20India%202004%2012%20SCC%2058"
+      },
+      {
+        title: "Faqruddin (Dead) Through LRs v. Tajuddin (Dead) Through LRs",
+        cite: "Supreme Court of India • (2008) 8 SCC 12",
+        cat: "Mutation & Title",
+        ratio: "Revenue records are not documents of title; an entry in the revenue record cannot override substantive title established under law.",
+        ikUrl: "https://indiankanoon.org/search/?formInput=Faqruddin%20Tajuddin%202008%208%20SCC%2012"
+      },
+      {
+        title: "Hinch Lal Tiwari v. Kamala Devi & Ors.",
+        cite: "Supreme Court of India • (2001) 6 SCC 496",
+        cat: "Gram Sabha & Public Land",
+        ratio: "Landmark UP revenue ruling: material resources of the community such as ponds, tanks, and public utility lands vested in the Gram Sabha must be preserved and restored; they cannot be allotted for private residential use.",
+        ikUrl: "https://indiankanoon.org/search/?formInput=Hinch%20Lal%20Tiwari%20Kamala%20Devi%202001%206%20SCC%20496"
+      },
+      {
+        title: "Jagpal Singh & Ors. v. State of Punjab & Ors.",
+        cite: "Supreme Court of India • (2011) 11 SCC 396",
+        cat: "Gram Sabha & Public Land",
+        ratio: "Directed State Governments to prepare schemes for prompt eviction of illegal/unauthorized occupants from Gram Sabha / village common lands; illegal encroachments should not be regularized.",
+        ikUrl: "https://indiankanoon.org/search/?formInput=Jagpal%20Singh%20State%20of%20Punjab%202011%2011%20SCC%20396"
+      },
+      {
+        title: "Rishipal Singh v. State of U.P. & Ors.",
+        cite: "Allahabad High Court • Section 67 U.P. Revenue Code, 2006",
+        cat: "Sec. 67 Eviction",
+        ratio: "Laid down mandatory procedural safeguards for Section 67 proceedings: proper notice (RC Form 20), opportunity to file objections and lead evidence, Lekhpal cross-examination where disputed, and a reasoned speaking order before eviction or damages.",
+        ikUrl: "https://indiankanoon.org/search/?formInput=Rishipal%20Singh%20State%20of%20UP%20Section%2067%20UP%20Revenue%20Code%20doctypes%3Aallahabad"
+      },
+      {
+        title: "Collector, Land Acquisition, Anantnag v. Mst. Katiji & Ors.",
+        cite: "Supreme Court of India • (1987) 2 SCC 107",
+        cat: "Limitation & Condonation",
+        ratio: "Courts should adopt a liberal, pragmatic, and justice-oriented approach when construing 'sufficient cause' under Section 5 of the Limitation Act, 1963; substantial justice should prevail over technicalities.",
+        ikUrl: "https://indiankanoon.org/search/?formInput=Collector%20Land%20Acquisition%20Anantnag%20Katiji%201987%202%20SCC%20107"
+      },
+      {
+        title: "Revisional Jurisdiction under Sec. 210 UPRC, 2006 / Sec. 333 UPZA&LR",
+        cite: "Allahabad High Court & Board of Revenue, UP • Case Law Search",
+        cat: "Revision & Appeal",
+        ratio: "Revisional power of the Commissioner / Board of Revenue is exercisable where a subordinate revenue court exercises jurisdiction not vested in it, fails to exercise vested jurisdiction, or acts illegally or with material irregularity.",
+        ikUrl: "https://indiankanoon.org/search/?formInput=Section%20210%20UP%20Revenue%20Code%202006%20revision%20doctypes%3Aallahabad"
+      }
+    ];
+
+    const BILINGUAL_QUOTES = [
+      { key: "gita", shloka: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।", hi: "तुम्हारा अधिकार केवल कर्म करने में है, फल की चिंता में कभी नहीं। निष्काम भाव से अपना कर्तव्य निभाओ।", en: "You have a right to perform your prescribed duty, but you are not entitled to the fruits of action. Act with dedication, free from attachment.", authorHi: "श्रीमद्भगवद्गीता (अध्याय 2, श्लोक 47)", authorEn: "Shreemad Bhagavad Gita (Ch. 2, Verse 47)" },
+      { key: "gita", shloka: "उद्धरेदात्मनात्मानं नात्मानमवसादयेत्।", hi: "मनुष्य को अपने मन और संकल्प से स्वयं अपना उद्धार करना चाहिए, अपने आपको कभी निराश या पतन में नहीं डालना चाहिए।", en: "Elevate yourself through the power of your own mind, and never degrade yourself. The mind can be the friend or the enemy of the self.", authorHi: "श्रीमद्भगवद्गीता (अध्याय 6, श्लोक 5)", authorEn: "Shreemad Bhagavad Gita (Ch. 6, Verse 5)" },
+      { key: "gita", shloka: "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय।", hi: "आसक्ति त्यागकर, सफलता और असफलता में समभाव रखते हुए अपने कर्म करो; यही समत्व योग कहलाता है।", en: "Be steadfast in duty, abandoning attachment, and remain balanced in success and failure. Evenness of mind is true Yoga.", authorHi: "श्रीमद्भगवद्गीता (अध्याय 2, श्लोक 48)", authorEn: "Shreemad Bhagavad Gita (Ch. 2, Verse 48)" },
+      { key: "gita", shloka: "श्रद्धावान् लभते ज्ञानं तत्परः संयतेन्द्रियः।", hi: "जो श्रद्धावान, तत्पर और संयमी है, वही सच्चे ज्ञान को प्राप्त करता है और ज्ञान से परम शांति मिलती है।", en: "One who is faithful, dedicated, and self-disciplined attains true wisdom, and through wisdom swiftly attains supreme peace.", authorHi: "श्रीमद्भगवद्गीता (अध्याय 4, श्लोक 39)", authorEn: "Shreemad Bhagavad Gita (Ch. 4, Verse 39)" },
+      { key: "kabir", shloka: "काल करे सो आज कर, आज करे सो अब।", hi: "जो काम कल करना है उसे आज करो, और जो आज करना है उसे अभी करो; क्योंकि पल में प्रलय हो सकती है, फिर अवसर कब मिलेगा?", en: "Do today what you planned for tomorrow, and do now what you planned for today; in a single moment everything can change—when else will you act?", authorHi: "संत कबीर दास", authorEn: "Sant Kabir Das" },
+      { key: "kabir", shloka: "धीरे-धीरे रे मना, धीरे सब कुछ होय।", hi: "हे मन, धैर्य रख; सब कुछ अपने समय पर धीरे-धीरे होता है। माली सौ घड़े सींचे, फिर भी फल ऋतु आने पर ही लगता है।", en: "Be patient, O mind—everything unfolds in its own time. Even if a gardener pours a hundred pots of water, fruit appears only when the season arrives.", authorHi: "संत कबीर दास", authorEn: "Sant Kabir Das" },
+      { key: "kabir", shloka: "ऐसी वाणी बोलिए, मन का आपा खोय।", hi: "अहंकार त्यागकर ऐसी मधुर और संयमित वाणी बोलो जिससे दूसरों को शीतलता मिले और तुम्हारा अपना मन भी शांत रहे।", en: "Speak words free from ego—words that bring calm to those who listen and peace to your own heart.", authorHi: "संत कबीर दास", authorEn: "Sant Kabir Das" },
+      { key: "kabir", shloka: "साँच बराबर तप नहीं, झूठ बराबर पाप।", hi: "सत्य के समान कोई तपस्या नहीं और असत्य के समान कोई पाप नहीं; जिसके हृदय में सत्य है, उसी के हृदय में ईश्वर का वास है।", en: "There is no austerity equal to truth, and no blemish equal to falsehood. In the heart where truth dwells, the Divine dwells.", authorHi: "संत कबीर दास", authorEn: "Sant Kabir Das" },
+      { key: "rahim", shloka: "रहिमन देखि बड़ेन को, लघु न दीजिए डारि।", hi: "बड़ों को देखकर छोटों की उपेक्षा मत करो; जहाँ सुई काम आती है, वहाँ तलवार कुछ नहीं कर सकती।", en: "Never disregard the small in the presence of the great; where a needle is needed, a sword is of no use.", authorHi: "रहीम दास", authorEn: "Rahim Das" },
+      { key: "rahim", shloka: "रहिमन निज मन की बिथा, मन ही राखो गोय।", hi: "अपने मन की व्यथा और कमजोरी को विवेकपूर्वक अपने भीतर ही रखो; हर किसी के सामने कहने से लोग सहानुभूति कम और उपहास अधिक करते हैं।", en: "Guard the sorrows of your heart with dignity and wisdom; exposing them indiscriminately invites mockery rather than help.", authorHi: "रहीम दास", authorEn: "Rahim Das" },
+      { key: "rahim", shloka: "बिगरी बात बने नहीं, लाख करो किन कोय।", hi: "एक बार बिगड़ी हुई बात या टूटा हुआ विश्वास लाख प्रयास से भी पहले जैसा नहीं बनता, जैसे फटे दूध को मथने से मक्खन नहीं निकलता।", en: "Once trust or words are spoiled, no amount of effort easily restores them—just as churning curdled milk yields no butter.", authorHi: "रहीम दास", authorEn: "Rahim Das" },
+      { key: "rumi", shloka: "", hi: "जिस चीज़ की तुम सच्चे मन से खोज कर रहे हो, वह भी तुम्हारी ही खोज में है।", en: "What you seek is seeking you.", authorHi: "जलालुद्दीन रूमी", authorEn: "Jalaluddin Rumi" },
+      { key: "rumi", shloka: "", hi: "घाव ही वह स्थान है जहाँ से तुम्हारे भीतर प्रकाश प्रवेश करता है।", en: "The wound is the place where the Light enters you.", authorHi: "जलालुद्दीन रूमी", authorEn: "Jalaluddin Rumi" },
+      { key: "rumi", shloka: "", hi: "कल मैं चतुर था, इसलिए दुनिया बदलना चाहता था। आज मैं ज्ञानी हूँ, इसलिए स्वयं को बदल रहा हूँ।", en: "Yesterday I was clever, so I wanted to change the world. Today I am wise, so I am changing myself.", authorHi: "जलालुद्दीन रूमी", authorEn: "Jalaluddin Rumi" },
+      { key: "rumi", shloka: "", hi: "अपने शब्दों को ऊँचा उठाओ, अपनी आवाज़ को नहीं; फूल बारिश से खिलते हैं, गरज से नहीं।", en: "Raise your words, not your voice. It is rain that grows flowers, not thunder.", authorHi: "जलालुद्दीन रूमी", authorEn: "Jalaluddin Rumi" },
+      { key: "tolstoy", shloka: "", hi: "दो सबसे शक्तिशाली योद्धा हैं—धैर्य और समय।", en: "The two most powerful warriors are patience and time.", authorHi: "लियो टॉल्स्टॉय", authorEn: "Leo Tolstoy" },
+      { key: "tolstoy", shloka: "", hi: "हर कोई दुनिया को बदलने की सोचता है, लेकिन कोई भी खुद को बदलने की नहीं सोचता।", en: "Everyone thinks of changing the world, but no one thinks of changing himself.", authorHi: "लियो टॉल्स्टॉय", authorEn: "Leo Tolstoy" },
+      { key: "tolstoy", shloka: "", hi: "सच्चा जीवन तभी जिया जाता है जब छोटे-छोटे सुधार प्रतिदिन किए जाते हैं।", en: "True life is lived when tiny changes occur every single day.", authorHi: "लियो टॉल्स्टॉय", authorEn: "Leo Tolstoy" },
+      { key: "freud", shloka: "", hi: "अपनी कमज़ोरियों के साथ ईमानदार होना ही सबसे बड़ी मानसिक शक्ति है।", en: "Being entirely honest with oneself is a good exercise and the foundation of inner strength.", authorHi: "सिगमंड फ्रायड", authorEn: "Sigmund Freud" },
+      { key: "freud", shloka: "", hi: "अपनी कमजोरियों से ही मनुष्य की सबसे बड़ी शक्ति जन्म लेती है।", en: "Out of your vulnerabilities will come your strength.", authorHi: "सिगमंड फ्रायड", authorEn: "Sigmund Freud" },
+      { key: "freud", shloka: "", hi: "एक दिन पीछे मुड़कर देखोगे तो संघर्ष के वर्ष तुम्हें अपने जीवन के सबसे सुंदर वर्ष लगेंगे।", en: "One day, in retrospect, the years of struggle will strike you as the most beautiful.", authorHi: "सिगमंड फ्रायड", authorEn: "Sigmund Freud" },
+      { key: "voltaire", shloka: "", hi: "किसी व्यक्ति को उसके उत्तरों से नहीं, बल्कि उसके प्रश्नों से परखो।", en: "Judge a man by his questions rather than by his answers.", authorHi: "वॉल्टेयर", authorEn: "Voltaire" },
+      { key: "voltaire", shloka: "", hi: "सामान्य बुद्धि (कॉमन सेंस) उतनी सामान्य नहीं होती जितना लोग समझते हैं।", en: "Common sense is not so common.", authorHi: "वॉल्टेयर", authorEn: "Voltaire" },
+      { key: "voltaire", shloka: "", hi: "उत्तम को अच्छे का शत्रु मत बनने दो; निरंतर प्रगति ही सफलता की कुंजी है।", en: "Do not let the perfect be the enemy of the good; steady progress wins the day.", authorHi: "वॉल्टेयर", authorEn: "Voltaire" },
+      { key: "other", shloka: "", hi: "न्याय और कानून की रक्षा के लिए निरंतर अध्ययन, धैर्य और सत्यनिष्ठा ही अधिवक्ता का सबसे बड़ा बल है।", en: "Educate, agitate, and organize — cultivate the mind, for the cultivation of the mind is the ultimate aim of human existence.", authorHi: "डॉ. भीमराव आंबेडकर", authorEn: "Dr. B.R. Ambedkar" },
+      { key: "other", shloka: "", hi: "किसी भी कार्य को आरंभ करने से पहले स्वयं से तीन प्रश्न पूछो—मैं यह क्यों कर रहा हूँ, इसका परिणाम क्या होगा, और क्या मैं सफल होऊँगा?", en: "Before you start some work, always ask yourself three questions—Why am I doing it, what the results might be, and will I be successful?", authorHi: "आचार्य चाणक्य", authorEn: "Acharya Chanakya" }
+    ];
+
+    const QUOTE_LANG_KEY = "rm_quote_lang_v1";
+    const QUOTE_LIVE_CACHE_KEY = "rm_quote_live_v1";
+    const GITA_POPULAR_VERSES = [[2,47],[2,48],[2,50],[2,62],[3,19],[3,21],[4,7],[4,39],[6,5],[6,26],[9,22],[12,13],[16,1],[18,45],[18,66]];
+    let quoteLang = "hi";
+    try { const sl = localStorage.getItem(QUOTE_LANG_KEY); if (sl === "hi" || sl === "en") quoteLang = sl; } catch (e) {}
+    let quoteAuthorFilter = "all";
+    let quoteIdx = 0;
+    let liveQuoteOverride = null;
+
+    function getFilteredQuotes() {
+      return quoteAuthorFilter === "all" ? BILINGUAL_QUOTES : BILINGUAL_QUOTES.filter(q => q.key === quoteAuthorFilter);
+    }
+
+    function initDailyQuoteIndex() {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), 0, 0);
+      const dayOfYear = Math.floor((now - start) / 86400000);
+      quoteIdx = dayOfYear % BILINGUAL_QUOTES.length;
+    }
+
+    function renderDailyQuote() {
+      const card = document.getElementById("daily-quote-card");
+      if (!card) return;
+      const bHi = document.getElementById("btn-qlang-hi");
+      const bEn = document.getElementById("btn-qlang-en");
+      if (bHi) bHi.classList.toggle("active", quoteLang === "hi");
+      if (bEn) bEn.classList.toggle("active", quoteLang === "en");
+      document.getElementById("quote-heading").textContent = quoteLang === "hi" ? "✨ आज का सुविचार • Daily Wisdom" : "✨ Daily Wisdom • आज का सुविचार";
+
+      const q = liveQuoteOverride || getFilteredQuotes()[quoteIdx % Math.max(1, getFilteredQuotes().length)] || BILINGUAL_QUOTES[0];
+      const shlokaEl = document.getElementById("quote-shloka");
+      if (q.shloka) {
+        shlokaEl.textContent = q.shloka;
+        shlokaEl.classList.remove("hidden");
+      } else {
+        shlokaEl.textContent = "";
+        shlokaEl.classList.add("hidden");
+      }
+      document.getElementById("quote-text").textContent = quoteLang === "hi" ? (q.hi || q.en) : (q.en || q.hi);
+      document.getElementById("quote-author").textContent = "— " + (quoteLang === "hi" ? (q.authorHi || q.authorEn) : (q.authorEn || q.authorHi));
+      document.getElementById("quote-src-badge").textContent = q.liveSrc ? `🌐 Live: ${q.liveSrc}` : (quoteLang === "hi" ? "ऑफ़लाइन संग्रह (द्विभाषी)" : "Bilingual Anthology");
+    }
+
+    async function fetchLiveQuoteFromInternet(silent) {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        if (!silent) toast("Offline — showing curated bilingual wisdom", "err");
+        return;
+      }
+      const badge = document.getElementById("quote-src-badge");
+      if (badge && !silent) badge.textContent = "Fetching live...";
+      try {
+        // Prefer live Shreemad Bhagavad Gita JSON API (Sanskrit + Hindi + English!) when 'gita' or on alternating fetches
+        const useGita = quoteAuthorFilter === "gita" || (quoteAuthorFilter === "all" && Math.random() < 0.6);
+        if (useGita) {
+          const pick = GITA_POPULAR_VERSES[Math.floor(Math.random() * GITA_POPULAR_VERSES.length)];
+          const resp = await fetch(`https://vedicscriptures.github.io/bhagavad-gita/${pick[0]}/${pick[1]}/`);
+          if (resp.ok) {
+            const d = await resp.json();
+            const hiTxt = (d.tej && d.tej.ht) || (d.rams && d.rams.ht) || "";
+            const enTxt = (d.siva && d.siva.et) || (d.purohit && d.purohit.et) || (d.gambir && d.gambir.et) || "";
+            if (hiTxt || enTxt) {
+              liveQuoteOverride = {
+                key: "gita",
+                shloka: (d.slok || "").trim(),
+                hi: hiTxt.trim() || enTxt.trim(),
+                en: enTxt.trim() || hiTxt.trim(),
+                authorHi: `श्रीमद्भगवद्गीता (अध्याय ${pick[0]}, श्लोक ${pick[1]})`,
+                authorEn: `Shreemad Bhagavad Gita (Ch. ${pick[0]}, Verse ${pick[1]})`,
+                liveSrc: "Bhagavad Gita API"
+              };
+              try { localStorage.setItem(QUOTE_LIVE_CACHE_KEY, JSON.stringify({ date: todayISO(), quote: liveQuoteOverride })); } catch (e) {}
+              renderDailyQuote();
+              if (!silent) toast("Fetched live Bhagavad Gita shloka (Hindi + English)", "ok");
+              return;
+            }
+          }
+        }
+        // Fallback / World Thinkers live quote fetch
+        const r2 = await fetch("https://dummyjson.com/quotes/random");
+        if (r2.ok) {
+          const d2 = await r2.json();
+          if (d2 && d2.quote) {
+            liveQuoteOverride = {
+              key: "live",
+              shloka: "",
+              hi: d2.quote + " (English Live Quote — हिन्दी हेतु कोई भी दार्शनिक चुनें)",
+              en: d2.quote,
+              authorHi: d2.author || "World Wisdom",
+              authorEn: d2.author || "World Wisdom",
+              liveSrc: "Internet Live"
+            };
+            renderDailyQuote();
+            if (!silent) toast("Fetched live motivational quote from internet", "ok");
+            return;
+          }
+        }
+        throw new Error("Live quote source unavailable");
+      } catch (e) {
+        if (!silent) toast("Using built-in bilingual quotes (internet unavailable)", "err");
+        renderDailyQuote();
+      }
+    }
+
+    let clSortMode = "mostrecent";
+
+    function openIndianKanoonSearch(customQuery) {
+      const qInp = document.getElementById("cl-query");
+      const courtSel = document.getElementById("cl-court");
+      const raw = (customQuery !== undefined ? customQuery : (qInp ? qInp.value : "")).trim() || "UP Revenue Code 2006";
+      const court = courtSel ? courtSel.value : "all";
+      let fullQ = raw;
+      if (court === "allahabad" && !fullQ.includes("doctypes:")) fullQ += " doctypes:allahabad";
+      else if (court === "supremecourt" && !fullQ.includes("doctypes:")) fullQ += " doctypes:supremecourt";
+      if (clSortMode === "mostrecent" && !fullQ.includes("sortby:")) fullQ += " sortby: mostrecent";
+      else if (clSortMode === "leastrecent" && !fullQ.includes("sortby:")) fullQ += " sortby: leastrecent";
+      const url = "https://indiankanoon.org/search/?formInput=" + encodeURIComponent(fullQ);
+      if (window.AndroidBridge) {
+        window.location.href = url;
+      } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    }
+
     function renderLegal() {
+      const clPanel = document.getElementById("caselaw-panel");
+      if (clPanel) clPanel.classList.toggle("hidden", state.legalTab !== "caselaw");
+      if (state.legalTab === "caselaw") {
+        const q = state.legalQuery.trim().toLowerCase();
+        const cats = ["All", ...new Set(REVENUE_CASE_LAWS.map(i => i.cat))];
+        document.getElementById("legal-cats").innerHTML = cats.map(c =>
+          `<button type="button" data-legal-cat="${esc(c)}" class="cat-btn ${state.legalCat === c ? "active" : ""}">${esc(c)}</button>`
+        ).join("");
+        const filtered = REVENUE_CASE_LAWS.filter(it => {
+          if (state.legalCat !== "All" && it.cat !== state.legalCat) return false;
+          if (!q) return true;
+          return (it.title + " " + it.cite + " " + it.cat + " " + it.ratio).toLowerCase().includes(q);
+        }).slice().sort((a, b) => {
+          const ya = Number((a.cite.match(/\b(19|20)\d{2}\b/) || [0])[0]);
+          const yb = Number((b.cite.match(/\b(19|20)\d{2}\b/) || [0])[0]);
+          if (clSortMode === "mostrecent") return yb - ya;
+          if (clSortMode === "leastrecent") return (ya || 9999) - (yb || 9999);
+          return 0;
+        });
+        document.getElementById("legal-count").textContent = `Showing ${filtered.length} landmark Indian revenue precedent(s) offline — use Search Indian Kanoon above for live full-text judgments`;
+        document.getElementById("legal-list").innerHTML = filtered.length ? filtered.map(it => `
+          <div class="cl-card">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:start;">
+              <div class="cl-title">${esc(it.title)}</div>
+              <span class="pill p-note">${esc(it.cat)}</span>
+            </div>
+            <div class="cl-cite">${esc(it.cite)}</div>
+            <p class="cl-ratio">${esc(it.ratio)}</p>
+            <a href="${esc(it.ikUrl)}" class="icon-btn" style="text-decoration:none;font-size:11px;display:inline-flex;">Read Full Judgment on Indian Kanoon &rarr;</a>
+          </div>`).join("") : '<p class="m-sub">No matching landmark precedent offline — tap <strong>Search Indian Kanoon</strong> above to search live online.</p>';
+        return;
+      }
       const allInTab = LEGAL_DATA[state.legalTab] || [];
       const cats = ["All", ...Array.from(new Set(allInTab.map(it => it.cat)))];
       if (!cats.includes(state.legalCat)) state.legalCat = "All";
@@ -1984,8 +2425,8 @@
     }
 
 
-    const APP_VERSION_DEFAULT = "9.0.0";
-    const APP_BUILD_DEFAULT = 17;
+    const APP_VERSION_DEFAULT = "9.1.0";
+    const APP_BUILD_DEFAULT = 19;
     const REPO_KEY = "ccv_update_repo_v1";
     // Tip for developer: you can replace the empty string below with your "username/repo-name" before building so all users have it pre-filled!
     const DEFAULT_GITHUB_REPO = "Rahulspiky/-up-revenue-court-calendar-law-2027";
@@ -2075,19 +2516,76 @@
       if (inp && !inp.value) inp.value = getConfiguredRepo();
     }
 
-    async function checkForAppUpdate() {
-      const repo = (document.getElementById("upd-repo-input").value || getConfiguredRepo()).trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/+$/, "").replace(/\.git$/i, "");
-      const box = document.getElementById("upd-status-box");
-      box.classList.remove("hidden");
-      if (!repo || !repo.includes("/")) {
-        box.style.borderLeft = "4px solid var(--amber)";
-        box.innerHTML = `<div style="font-size:12.5px;font-weight:700;color:var(--amber);">Set GitHub Repository First</div>
-          <div class="m-sub" style="margin-top:3px;">Enter your GitHub <code>username/repo-name</code> below and tap <strong>Save Source</strong>, then tap <strong>Check for Updates</strong>.</div>`;
+    const AUTO_UPD_CACHE_KEY = "rm_auto_upd_cache_v1";
+    const AUTO_UPD_DISMISS_KEY = "rm_auto_upd_dismissed_v1";
+    const AUTO_UPD_TTL_MS = 6 * 60 * 60 * 1000;
+    let detectedUpdateTag = "";
+
+    function showInAppUpdateBanner(info, forceShow) {
+      const tabBtn = document.getElementById("tab-update");
+      const banner = document.getElementById("auto-update-banner");
+      if (!info || !info.isNewer) {
+        if (tabBtn) tabBtn.classList.remove("has-update");
+        if (banner) banner.classList.add("hidden");
         return;
       }
-      try { localStorage.setItem(REPO_KEY, repo); } catch (e) {}
-      box.style.borderLeft = "4px solid var(--navy)";
-      box.innerHTML = `<div style="font-size:12.5px;font-weight:700;color:var(--navy);">Checking GitHub Releases for ${esc(repo)}...</div>`;
+      detectedUpdateTag = info.latestTag;
+      if (tabBtn) tabBtn.classList.add("has-update");
+      let dismissed = "";
+      try { dismissed = localStorage.getItem(AUTO_UPD_DISMISS_KEY) || ""; } catch (e) {}
+      if (!forceShow && dismissed === info.latestTag) return;
+      if (banner) {
+        document.getElementById("auto-update-title").textContent = `New Update Available: v${info.latestTag}`;
+        document.getElementById("auto-update-sub").textContent = `${info.name || "Rajaswa Mitra Update"} — Tap Update Now to install without losing your Case Diary.`;
+        const instBtn = document.getElementById("btn-auto-upd-install");
+        if (instBtn) instBtn.dataset.apkUrl = info.dlUrl;
+        banner.classList.remove("hidden");
+      }
+    }
+
+    function renderUpdateBoxFromInfo(info) {
+      const box = document.getElementById("upd-status-box");
+      if (!box || !info) return;
+      box.classList.remove("hidden");
+      if (info.isNewer) {
+        box.style.borderLeft = "4px solid var(--local)";
+        box.innerHTML = `
+          <div style="font-size:13.5px;font-weight:800;color:var(--local);">Update Available: v${esc(info.latestTag)}</div>
+          <div class="m-sub" style="margin:4px 0 8px;">${esc(info.name || "New Release")}${info.body ? " — " + esc(info.body.slice(0, 220)) : ""}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn-sync btn-install-apk" data-apk-url="${esc(info.dlUrl)}">&#11015; Download &amp; Install Update (.apk)</button>
+            <a href="${esc(info.htmlUrl || info.dlUrl)}" target="_blank" rel="noopener noreferrer" class="icon-btn" style="text-decoration:none;font-size:11.5px;">View Release Notes</a>
+          </div>`;
+      } else {
+        box.style.borderLeft = "4px solid var(--local)";
+        box.innerHTML = `
+          <div style="font-size:13px;font-weight:800;color:var(--local);">&#10003; You are on the latest version (v${esc(info.curVer)})</div>
+          <div class="m-sub" style="margin-top:3px;">Latest published release on GitHub: v${esc(info.latestTag || info.curVer)}.</div>
+          ${info.hasApk ? `<div style="margin-top:8px;"><button type="button" class="icon-btn btn-install-apk" style="font-size:11.5px;" data-apk-url="${esc(info.dlUrl)}">Re-download APK</button></div>` : ""}`;
+      }
+    }
+
+    async function checkForAppUpdate(silent) {
+      const inp = document.getElementById("upd-repo-input");
+      const repo = ((inp && inp.value) || getConfiguredRepo()).trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/+$/, "").replace(/\.git$/i, "");
+      const box = document.getElementById("upd-status-box");
+      if (!repo || !repo.includes("/")) {
+        if (!silent && box) {
+          box.classList.remove("hidden");
+          box.style.borderLeft = "4px solid var(--amber)";
+          box.innerHTML = `<div style="font-size:12.5px;font-weight:700;color:var(--amber);">Set GitHub Repository First</div>
+            <div class="m-sub" style="margin-top:3px;">Enter your GitHub <code>username/repo-name</code> below and tap <strong>Save Source</strong>, then tap <strong>Check for Updates</strong>.</div>`;
+        }
+        return;
+      }
+      if (!silent) {
+        try { localStorage.setItem(REPO_KEY, repo); } catch (e) {}
+        if (box) {
+          box.classList.remove("hidden");
+          box.style.borderLeft = "4px solid var(--navy)";
+          box.innerHTML = `<div style="font-size:12.5px;font-weight:700;color:var(--navy);">Checking GitHub Releases for ${esc(repo)}...</div>`;
+        }
+      }
 
       try {
         const resp = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: { "Accept": "application/vnd.github+json" } });
@@ -2099,29 +2597,50 @@
         const cur = getInstalledVersion();
         const apkAsset = (rel.assets || []).find(a => a.name && a.name.toLowerCase().endsWith(".apk"));
         const dlUrl = apkAsset ? apkAsset.browser_download_url : (rel.html_url || `https://github.com/${repo}/releases/latest`);
-        const isNewer = latestTag && compareSemver(latestTag, cur.versionName) > 0;
-
-        if (isNewer) {
-          box.style.borderLeft = "4px solid var(--local)";
-          box.innerHTML = `
-            <div style="font-size:13.5px;font-weight:800;color:var(--local);">Update Available: v${esc(latestTag)}</div>
-            <div class="m-sub" style="margin:4px 0 8px;">${esc(rel.name || "New Release")}${rel.body ? " — " + esc(rel.body.slice(0, 220)) : ""}</div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <button type="button" class="btn-sync btn-install-apk" data-apk-url="${esc(dlUrl)}">&#11015; Download &amp; Install Update (.apk)</button>
-              <a href="${esc(rel.html_url || dlUrl)}" target="_blank" rel="noopener noreferrer" class="icon-btn" style="text-decoration:none;font-size:11.5px;">View Release Notes</a>
-            </div>`;
-        } else {
-          box.style.borderLeft = "4px solid var(--local)";
-          box.innerHTML = `
-            <div style="font-size:13px;font-weight:800;color:var(--local);">&#10003; You are on the latest version (v${esc(cur.versionName)})</div>
-            <div class="m-sub" style="margin-top:3px;">Latest published release on GitHub: v${esc(latestTag || cur.versionName)}.</div>
-            ${apkAsset ? `<div style="margin-top:8px;"><button type="button" class="icon-btn btn-install-apk" style="font-size:11.5px;" data-apk-url="${esc(dlUrl)}">Re-download APK</button></div>` : ""}`;
-        }
+        const isNewer = Boolean(latestTag && compareSemver(latestTag, cur.versionName) > 0);
+        const info = {
+          checkedAt: Date.now(),
+          repo,
+          latestTag,
+          curVer: cur.versionName,
+          isNewer,
+          name: rel.name || "New Release",
+          body: (rel.body || "").slice(0, 220),
+          dlUrl,
+          htmlUrl: rel.html_url || dlUrl,
+          hasApk: Boolean(apkAsset)
+        };
+        try { localStorage.setItem(AUTO_UPD_CACHE_KEY, JSON.stringify(info)); } catch (e) {}
+        renderUpdateBoxFromInfo(info);
+        showInAppUpdateBanner(info, !silent);
       } catch (err) {
-        box.style.borderLeft = "4px solid var(--crimson)";
-        box.innerHTML = `<div style="font-size:12.5px;font-weight:700;color:var(--crimson);">Could not check for updates</div>
-          <div class="m-sub" style="margin-top:3px;">${esc(err.message || "Check your internet connection and repository name.")}</div>`;
+        if (!silent && box) {
+          box.style.borderLeft = "4px solid var(--crimson)";
+          box.innerHTML = `<div style="font-size:12.5px;font-weight:700;color:var(--crimson);">Could not check for updates</div>
+            <div class="m-sub" style="margin-top:3px;">${esc(err.message || "Check your internet connection and repository name.")}</div>`;
+        }
       }
+    }
+
+    function runAutoUpdateCheck() {
+      const cur = getInstalledVersion();
+      try {
+        const raw = localStorage.getItem(AUTO_UPD_CACHE_KEY);
+        if (raw) {
+          const cached = JSON.parse(raw);
+          if (cached && cached.latestTag) {
+            cached.curVer = cur.versionName;
+            cached.isNewer = compareSemver(cached.latestTag, cur.versionName) > 0;
+            if (cached.isNewer) {
+              renderUpdateBoxFromInfo(cached);
+              showInAppUpdateBanner(cached, false);
+            }
+            if (Date.now() - (cached.checkedAt || 0) < AUTO_UPD_TTL_MS) return;
+          }
+        }
+      } catch (e) {}
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+      checkForAppUpdate(true);
     }
 
     function triggerApkInstall(url) {
@@ -2231,7 +2750,15 @@
         });
       }
       populateYearSelects();
-      document.getElementById("btn-check-update").addEventListener("click", checkForAppUpdate);
+      document.getElementById("btn-check-update").addEventListener("click", () => checkForAppUpdate(false));
+      const btnUpdDetails = document.getElementById("btn-auto-upd-details");
+      if (btnUpdDetails) btnUpdDetails.addEventListener("click", () => { setView("update"); renderUpdateTab(); });
+      const btnUpdDismiss = document.getElementById("btn-auto-upd-dismiss");
+      if (btnUpdDismiss) btnUpdDismiss.addEventListener("click", () => {
+        const banner = document.getElementById("auto-update-banner");
+        if (banner) banner.classList.add("hidden");
+        if (detectedUpdateTag) { try { localStorage.setItem(AUTO_UPD_DISMISS_KEY, detectedUpdateTag); } catch (e) {} }
+      });
       const tLock = document.getElementById("btn-toggle-applock");
       if (tLock) tLock.addEventListener("click", () => {
         if (window.AndroidBridge && typeof window.AndroidBridge.setAppLockEnabled === "function") {
@@ -2476,7 +3003,57 @@
       if (calcStartEl) calcStartEl.value = _initISO;
       if (calcEndEl) calcEndEl.value = `${_initYear}-12-31`;
       try { window.history.replaceState({ view: "month" }, "", "#month"); } catch (e) {}
+      initDailyQuoteIndex();
+      try {
+        const cachedQ = JSON.parse(localStorage.getItem(QUOTE_LIVE_CACHE_KEY) || "null");
+        if (cachedQ && cachedQ.date === todayISO() && cachedQ.quote) liveQuoteOverride = cachedQ.quote;
+      } catch (e) {}
+      renderDailyQuote();
+
+      const bQHi = document.getElementById("btn-qlang-hi");
+      const bQEn = document.getElementById("btn-qlang-en");
+      if (bQHi) bQHi.addEventListener("click", () => { quoteLang = "hi"; try { localStorage.setItem(QUOTE_LANG_KEY, "hi"); } catch (e) {} renderDailyQuote(); });
+      if (bQEn) bQEn.addEventListener("click", () => { quoteLang = "en"; try { localStorage.setItem(QUOTE_LANG_KEY, "en"); } catch (e) {} renderDailyQuote(); });
+      const bQNext = document.getElementById("btn-quote-next");
+      if (bQNext) bQNext.addEventListener("click", () => { liveQuoteOverride = null; quoteIdx = (quoteIdx + 1) % Math.max(1, getFilteredQuotes().length); renderDailyQuote(); });
+      const bQLive = document.getElementById("btn-quote-live");
+      if (bQLive) bQLive.addEventListener("click", () => fetchLiveQuoteFromInternet(false));
+      const bQCopy = document.getElementById("btn-quote-copy");
+      if (bQCopy) bQCopy.addEventListener("click", () => {
+        const txt = (document.getElementById("quote-shloka").textContent ? document.getElementById("quote-shloka").textContent + "\n" : "")
+          + document.getElementById("quote-text").textContent + "\n" + document.getElementById("quote-author").textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => toast("Quote copied!", "ok")).catch(() => toast("Copied", "ok"));
+        } else {
+          toast("Quote ready to share", "ok");
+        }
+      });
+      document.querySelectorAll("[data-qauthor]").forEach(btn => btn.addEventListener("click", () => {
+        quoteAuthorFilter = btn.dataset.qauthor;
+        liveQuoteOverride = null;
+        quoteIdx = 0;
+        document.querySelectorAll("[data-qauthor]").forEach(x => x.classList.toggle("active", x === btn));
+        renderDailyQuote();
+      }));
+
+      const btnClIk = document.getElementById("btn-cl-ik");
+      if (btnClIk) btnClIk.addEventListener("click", () => openIndianKanoonSearch());
+      const clQueryInp = document.getElementById("cl-query");
+      if (clQueryInp) clQueryInp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); openIndianKanoonSearch(); } });
+      document.querySelectorAll("[data-cl-preset]").forEach(btn => btn.addEventListener("click", () => {
+        if (clQueryInp) clQueryInp.value = btn.dataset.clPreset;
+        openIndianKanoonSearch(btn.dataset.clPreset);
+      }));
+      document.querySelectorAll("[data-cl-sort]").forEach(btn => btn.addEventListener("click", () => {
+        clSortMode = btn.dataset.clSort;
+        document.querySelectorAll("[data-cl-sort]").forEach(x => x.classList.toggle("active", x === btn));
+        renderLegal();
+      }));
+
       renderAll();
+      setTimeout(() => { if (!liveQuoteOverride && navigator.onLine !== false) fetchLiveQuoteFromInternet(true); }, 3200);
+      setTimeout(runAutoUpdateCheck, 2500);
+      window.addEventListener("online", () => setTimeout(runAutoUpdateCheck, 1500));
       if (window.AndroidBridge && typeof window.AndroidBridge.consumePendingSync === "function") {
         try {
           const raw = window.AndroidBridge.consumePendingSync();
