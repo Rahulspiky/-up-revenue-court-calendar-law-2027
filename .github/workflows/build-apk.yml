@@ -27,16 +27,16 @@ jobs:
         run: |
           VER=$(grep -oP 'versionName\s+"\K[^"]+' app/build.gradle)
           echo "version=$VER" >> "$GITHUB_OUTPUT"
-          cp app/build/outputs/apk/release/app-release.apk "CCV-Calendar-v${VER}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "Rajaswa-Mitra-v${VER}.apk"
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: CCV-Calendar-Varanasi-release-apk
-          path: CCV-Calendar-v${{ steps.ver.outputs.version }}.apk
+          name: Rajaswa-Mitra-release-apk
+          path: Rajaswa-Mitra-v${{ steps.ver.outputs.version }}.apk
       - name: Publish GitHub Release (Powers In-App Updater)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.ver.outputs.version }}
-          name: CCV Calendar Varanasi v${{ steps.ver.outputs.version }}
+          name: Rajaswa Mitra v${{ steps.ver.outputs.version }}
           body: "Signed release APK for Commissioner's Court Varanasi App (Goodwill Initiative by Adv. Rahul Sharma). Installs seamlessly over previous signed releases without losing Case Diary data."
-          files: CCV-Calendar-v${{ steps.ver.outputs.version }}.apk
+          files: Rajaswa-Mitra-v${{ steps.ver.outputs.version }}.apk

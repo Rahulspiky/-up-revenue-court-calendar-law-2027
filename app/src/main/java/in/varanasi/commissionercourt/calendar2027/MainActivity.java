@@ -265,11 +265,11 @@ public class MainActivity extends AppCompatActivity {
                 try {
                     File dlDir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
                     if (dlDir != null && !dlDir.exists()) dlDir.mkdirs();
-                    String fileName = "CCV-Update-" + System.currentTimeMillis() + ".apk";
+                    String fileName = "Rajaswa-Mitra-Update-" + System.currentTimeMillis() + ".apk";
                     pendingApkFile = new File(dlDir, fileName);
 
                     DownloadManager.Request req = new DownloadManager.Request(Uri.parse(apkUrl));
-                    req.setTitle("CCV Calendar App Update");
+                    req.setTitle("Rajaswa Mitra App Update");
                     req.setDescription("Downloading latest version...");
                     req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
                     req.setMimeType("application/vnd.android.package-archive");
