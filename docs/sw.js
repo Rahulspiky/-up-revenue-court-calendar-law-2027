@@ -1,5 +1,5 @@
-// Rajaswa Mitra v9.0.0 (LTS) Offline-First Service Worker
-const CACHE_NAME = 'rajaswa-mitra-pwa-v9.6.0';
+// Rajaswa Mitra v10.0.0 (Final LTS) Offline-First Service Worker
+const CACHE_NAME = 'rajaswa-mitra-pwa-v10.0.0';
 const CORE_ASSETS = [
   './',
   './index.html',

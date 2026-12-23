@@ -651,6 +651,7 @@ class MainActivity : AppCompatActivity() {
     override fun onPause() {
         super.onPause()
         lastPausedAtMs = System.currentTimeMillis()
+        try { CookieManager.getInstance().flush() } catch (_: Exception) {}
     }
 
     override fun onResume() {
@@ -1673,11 +1674,11 @@ class MainActivity : AppCompatActivity() {
                 val pi = packageManager.getPackageInfo(packageName, 0)
                 val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
                 JSONObject().apply {
-                    put("versionName", pi.versionName ?: "9.6.0")
+                    put("versionName", pi.versionName ?: "10.0.0")
                     put("versionCode", code)
                 }.toString()
             } catch (_: Exception) {
-                """{"versionName":"9.6.0","versionCode":27}"""
+                """{"versionName":"10.0.0","versionCode":28}"""
             }
         }
 

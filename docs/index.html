@@ -2583,7 +2583,7 @@
     }
 
 
-    const APP_VERSION_DEFAULT = "9.6.0";
+    const APP_VERSION_DEFAULT = "10.0.0";
     const APP_BUILD_DEFAULT = 24;
     const REPO_KEY = "ccv_update_repo_v1";
     // Tip for developer: you can replace the empty string below with your "username/repo-name" before building so all users have it pre-filled!
@@ -2734,8 +2734,18 @@
         </div>`).join("");
     }
 
+    let waAwaitingPhotoOcr = false;
     window.onPaperDiaryOcrBase64 = function(b64) {
       try {
+        if (waAwaitingPhotoOcr) {
+          waAwaitingPhotoOcr = false;
+          const binW = atob(b64);
+          const bytesW = new Uint8Array(binW.length);
+          for (let i = 0; i < binW.length; i++) bytesW[i] = binW.charCodeAt(i);
+          const txtW = new TextDecoder("utf-8").decode(bytesW);
+          handleWhatsAppCauseListPayload({ source: "Cause List Photo", title: "OCR Extracted", text: txtW });
+          return;
+        }
         const bin = atob(b64);
         const bytes = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
@@ -3564,7 +3574,7 @@
       const bScanCam = document.getElementById("btn-scan-camera");
       if (bScanCam) bScanCam.addEventListener("click", () => {
         if (window.AndroidBridge && typeof window.AndroidBridge.scanPaperDiaryCamera === "function") {
-          window.AndroidBridge.scanPaperDiaryCamera();
+          waAwaitingPhotoOcr = false; window.AndroidBridge.scanPaperDiaryCamera();
         } else {
           toast("Camera OCR Scanner runs inside the Android app — paste text or upload CSV below.", "ok");
         }
@@ -3572,7 +3582,7 @@
       const bScanGal = document.getElementById("btn-scan-gallery");
       if (bScanGal) bScanGal.addEventListener("click", () => {
         if (window.AndroidBridge && typeof window.AndroidBridge.scanPaperDiaryGallery === "function") {
-          window.AndroidBridge.scanPaperDiaryGallery();
+          waAwaitingPhotoOcr = false; window.AndroidBridge.scanPaperDiaryGallery();
         } else {
           toast("Gallery OCR Scanner runs inside the Android app — paste text or upload CSV below.", "ok");
         }
@@ -3689,7 +3699,7 @@
       }
     });
 
-    /* ========= WHATSAPP COURT CAUSE LIST SYNC (v9.6.0) ========= */
+    /* ========= WHATSAPP COURT CAUSE LIST SYNC (v10.0.0) ========= */
     const WA_GROUPS_KEY = "rm_wa_groups_v1";
     const WA_ADV_KEY = "rm_wa_adv_filter_v1";
     const WA_DEFAULT_GROUPS = "Cause List, Commissioner Court, Revenue Court, Varanasi, वाद सूची, High Court";
@@ -4071,7 +4081,7 @@
 
     function handleWhatsAppCauseListPayload(payload) {
       if (!payload || !payload.text) return;
-      if (typeof switchView === "function") switchView("diary");
+      if (typeof setView === "function") setView("diary");
       const panel = document.getElementById("wa-causelist-panel");
       if (panel) panel.classList.remove("hidden");
       const meta = document.getElementById("wa-source-meta");
@@ -4083,6 +4093,9 @@
     }
 
     window.onWhatsAppCauseListBase64 = function(b64) {
+      if (window.AndroidBridge && typeof window.AndroidBridge.consumePendingWhatsAppShare === "function") {
+        try { window.AndroidBridge.consumePendingWhatsAppShare(); } catch (e) {}
+      }
       try {
         const bin = atob(b64);
         const bytes = new Uint8Array(bin.length);
@@ -4177,17 +4190,7 @@
 
       if (bPickPhoto) bPickPhoto.addEventListener("click", () => {
         if (window.AndroidBridge && typeof window.AndroidBridge.scanPaperDiaryGallery === "function") {
-          const prevCb = window.onPaperDiaryOcrBase64;
-          window.onPaperDiaryOcrBase64 = function(b64) {
-            window.onPaperDiaryOcrBase64 = prevCb;
-            try {
-              const bin = atob(b64);
-              const bytes = new Uint8Array(bin.length);
-              for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-              const txt = new TextDecoder("utf-8").decode(bytes);
-              handleWhatsAppCauseListPayload({ source: "Cause List Photo", title: "OCR Extracted", text: txt });
-            } catch (e) {}
-          };
+          waAwaitingPhotoOcr = true;
           window.AndroidBridge.scanPaperDiaryGallery();
         } else {
           toast("Offline Hindi + English photo OCR is available in the Android APK.", "ok");
@@ -4221,6 +4224,7 @@
           if (r.diaryMatchId) {
             const existing = state.diaryCases.find(c => c.id === r.diaryMatchId);
             if (existing) {
+              if (r.nextDate && existing.nextDate && r.nextDate !== existing.nextDate) { existing.prevDates = existing.prevDates || []; if (!existing.prevDates.includes(existing.nextDate)) existing.prevDates.push(existing.nextDate); }
               existing.nextDate = r.nextDate || existing.nextDate;
               if (r.stage) existing.stage = r.stage;
               if (r.court && !existing.court) existing.court = r.court;
@@ -4242,11 +4246,12 @@
             nextDate: r.nextDate || todayISO(),
             stage: (r.stage || "").trim() || "Cause List Hearing",
             notes: clTag,
+            prevDates: [],
             lastSynced: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
           });
           addedCount++;
         });
-        saveDiaryCases();
+        saveDiary();
         renderAll();
         waParsedRows = [];
         renderWhatsAppMatchRows();
