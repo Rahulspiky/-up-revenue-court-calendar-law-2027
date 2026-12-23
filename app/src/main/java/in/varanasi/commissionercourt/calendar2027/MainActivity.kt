@@ -7,9 +7,6 @@ import android.content.BroadcastReceiver
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.graphics.Color
 import androidx.browser.customtabs.CustomTabColorSchemeParams
 import androidx.browser.customtabs.CustomTabsIntent
 import android.content.Intent
@@ -2170,7 +2167,7 @@ class MainActivity : AppCompatActivity() {
                         ).show()
                     }
                     val colorParams = CustomTabColorSchemeParams.Builder()
-                        .setToolbarColor(Color.parseColor("#162d52"))
+                        .setToolbarColor(AndroidColor.parseColor("#162d52"))
                         .build()
                     val customTabsIntent = CustomTabsIntent.Builder()
                         .setDefaultColorSchemeParams(colorParams)
