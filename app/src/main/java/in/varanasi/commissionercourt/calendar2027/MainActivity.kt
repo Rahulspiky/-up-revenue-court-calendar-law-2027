@@ -1709,11 +1709,11 @@ class MainActivity : AppCompatActivity() {
                 val pi = packageManager.getPackageInfo(packageName, 0)
                 val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
                 JSONObject().apply {
-                    put("versionName", pi.versionName ?: "10.1.0")
+                    put("versionName", pi.versionName ?: "10.1.1")
                     put("versionCode", code)
                 }.toString()
             } catch (_: Exception) {
-                """{"versionName":"10.1.0","versionCode":34}"""
+                """{"versionName":"10.1.1","versionCode":35}"""
             }
         }
 

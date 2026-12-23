@@ -1,6 +1,6 @@
 # Commissioner's Court Varanasi 2027 (v3.0) — Android App Project
 
-**Goodwill Initiative by Adv. Rahul Sharma, Commissioner's Court, Varanasi**
+**Goodwill Initiative by Adv. Rahul Sharma, Chamber No. 25, Commissioner's Court, Varanasi • Mob. +91 9807394432**
 
 Complete Android WebView project bundling:
 - **Interactive 2027 Court Calendar (Offline)**: Month & Year views, Hearing Diary notes, up to 3 DM Varanasi Local Holidays, `.ics` export
