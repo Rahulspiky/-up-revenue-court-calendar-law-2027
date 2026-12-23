@@ -1706,11 +1706,11 @@ class MainActivity : AppCompatActivity() {
                 val pi = packageManager.getPackageInfo(packageName, 0)
                 val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
                 JSONObject().apply {
-                    put("versionName", pi.versionName ?: "10.0.4")
+                    put("versionName", pi.versionName ?: "10.0.5")
                     put("versionCode", code)
                 }.toString()
             } catch (_: Exception) {
-                """{"versionName":"10.0.4","versionCode":32}"""
+                """{"versionName":"10.0.5","versionCode":33}"""
             }
         }
 
@@ -2126,7 +2126,8 @@ class MainActivity : AppCompatActivity() {
                     FileOutputStream(outFile).use { it.write(bytes) }
                     val mime = (mimeType ?: "").lowercase(Locale.ROOT)
                     val isPdf = mime.contains("pdf") || safeName.lowercase(Locale.ROOT).endsWith(".pdf")
-                    val isImg = mime.startsWith("image/") || Regex("\.(jpg|jpeg|png|webp)$", RegexOption.IGNORE_CASE).containsMatchIn(safeName)
+                    val lowerName = safeName.lowercase(Locale.ROOT)
+                    val isImg = mime.startsWith("image/") || lowerName.endsWith(".jpg") || lowerName.endsWith(".jpeg") || lowerName.endsWith(".png") || lowerName.endsWith(".webp")
                     withContext(Dispatchers.Main) {
                         when {
                             isPdf -> extractTextFromPdfCauseList(Uri.fromFile(outFile), "WhatsApp PDF: $safeName")
