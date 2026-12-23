@@ -22,7 +22,12 @@ Complete Android WebView project bundling:
 3. Click **Build -> Build Bundle(s) / APK(s) -> Build APK(s)**.
 4. Your installable APK will be saved at `app/build/outputs/apk/debug/app-debug.apk`.
 
-## ✨ Built-in Gemini AI Legal Assistant (v10.2.4)
+## ✨ Built-in Gemini AI Legal Assistant (v10.4.1)
 - Dedicated **Gemini AI** tab and bottom-navigation shortcut tailored for UP Revenue Code 2006, UPRC Rules 2016, CPC 1908, and Limitation Act 1963.
 - **Bring Your Own Free API Key (BYOK)**: Zero hardcoded keys; each advocate saves their own free Google AI Studio key locally on-device.
 - Attach any case from **Case Diary** directly into Gemini AI for drafting appeals, delay condonation applications, stay grounds, or Hindi *Prarthana Patras*.
+
+
+### What's New in v10.4.1 (Build 44)
+- **Adv. Rahul Sharma Goodwill Portrait**: Embedded optimized circular portrait in the Top Header Goodwill Pill and Sidebar Goodwill Card.
+- **eCourts Services 2.0 Integration**: Full District & Taluka Courts of India hub (`https://ecourts.gov.in/ecourts2.0/?p=dist_court`) with 16-digit CNR quick-copy launcher, Case Status, Court Orders PDF, Daily Cause List, Caveat Search, Process/Summons Details, High Court Services, and 1-tap Case Diary `eCourts 2.0` date sync.

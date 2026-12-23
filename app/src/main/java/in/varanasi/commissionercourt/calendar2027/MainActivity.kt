@@ -151,6 +151,7 @@ class MainActivity : AppCompatActivity() {
     companion object {
         private const val HOME_URL = "file:///android_asset/index.html"
         private const val VAAD_PARTY_URL = "https://vaad.up.gov.in/Search_Party_Wise.aspx"
+        private const val ECOURTS_DIST_URL = "https://ecourts.gov.in/ecourts2.0/?p=dist_court"
         private const val PREFS_PRIVACY = "rajaswa_privacy_prefs"
         private const val KEY_APP_LOCK = "app_lock_enabled"
         private const val KEY_SCREEN_SHIELD = "screen_shield_enabled"
@@ -1579,6 +1580,10 @@ class MainActivity : AppCompatActivity() {
                             portalTitle = "eCourts Judgments"
                             showCaptureDate = false
                         }
+                        url.contains("ecourts.gov.in") || url.contains("dcourts.gov.in") -> {
+                            portalTitle = if (activeSyncCaseId != null) "eCourts Sync: $activeSyncCaseNo" else "eCourts 2.0 — District Courts"
+                            showCaptureDate = activeSyncCaseId != null
+                        }
                         url.contains("scr.sci.gov.in") || url.contains("sci.gov.in") -> {
                             portalTitle = "e-SCR Supreme Court"
                             showCaptureDate = false
@@ -2001,6 +2006,56 @@ class MainActivity : AppCompatActivity() {
         }
 
         @JavascriptInterface
+        fun openEcourtsForCase(caseId: String?, caseNo: String?, partyName: String?) {
+            if (!isOnLocalApp()) return
+            runOnUiThread {
+                activeSyncCaseId = caseId
+                activeSyncCaseNo = caseNo ?: ""
+                activeSyncParty = partyName ?: ""
+                val copyText = activeSyncCaseNo.trim().ifEmpty { activeSyncParty.trim() }
+                if (copyText.isNotEmpty()) {
+                    try {
+                        val cm = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                        cm?.setPrimaryClip(ClipData.newPlainText("eCourts Case / CNR", copyText))
+                    } catch (_: Exception) {}
+                }
+                val toastMsg = if (copyText.isNotEmpty()) {
+                    "Copied '$copyText'. Search on eCourts 2.0, then tap 'Capture Date' at top!"
+                } else {
+                    "Opening eCourts 2.0. Search your case, then tap 'Capture Date' at top!"
+                }
+                Toast.makeText(this@MainActivity, toastMsg, Toast.LENGTH_LONG).show()
+                showCaptureDate = true
+                portalTitle = "eCourts Sync: ${activeSyncCaseNo.ifBlank { "Case" }}"
+                webView?.loadUrl(ECOURTS_DIST_URL)
+            }
+        }
+
+        @JavascriptInterface
+        fun openEcourtsWithCnr(cnr: String?) {
+            if (!isOnLocalApp()) return
+            runOnUiThread {
+                val clean = (cnr ?: "").replace(Regex("[^A-Za-z0-9]"), "").uppercase()
+                if (clean.isNotEmpty()) {
+                    try {
+                        val cm = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                        cm?.setPrimaryClip(ClipData.newPlainText("eCourts CNR", clean))
+                    } catch (_: Exception) {}
+                    Toast.makeText(
+                        this@MainActivity,
+                        "Copied CNR $clean — paste into eCourts CNR search box.",
+                        Toast.LENGTH_LONG
+                    ).show()
+                    portalTitle = "eCourts 2.0 — CNR Search"
+                    webView?.loadUrl("https://services.ecourts.gov.in/ecourtindia_v6/")
+                } else {
+                    portalTitle = "eCourts 2.0 — District Courts"
+                    webView?.loadUrl(ECOURTS_DIST_URL)
+                }
+            }
+        }
+
+        @JavascriptInterface
         fun openVaadForCase(caseId: String?, caseNo: String?, partyName: String?) {
             if (!isOnLocalApp()) return
             runOnUiThread {
@@ -2310,22 +2365,39 @@ class MainActivity : AppCompatActivity() {
         val wv = webView ?: return
         val caseId = activeSyncCaseId ?: return
         val scraperJs = "(function(){" +
+            "var MO={jan:1,january:1,feb:2,february:2,mar:3,march:3,apr:4,april:4,may:5,jun:6,june:6,jul:7,july:7,aug:8,august:8,sep:9,sept:9,september:9,oct:10,october:10,nov:11,november:11,dec:12,december:12};" +
             "function toIso(d,m,y){return y+'-'+('0'+m).slice(-2)+'-'+('0'+d).slice(-2);}" +
-            "var dateRe=/\\b(0?[1-9]|[12][0-9]|3[01])[\\/-](0?[1-9]|1[012])[\\/-](20[2-9][0-9])\\b/g;" +
+            "var numRe=/\\b(0?[1-9]|[12][0-9]|3[01])[\\/-](0?[1-9]|1[012])[\\/-](20[2-9][0-9])\\b/g;" +
+            "var isoRe=/\\b(20[2-9][0-9])[\\/-](0?[1-9]|1[012])[\\/-](0?[1-9]|[12][0-9]|3[01])\\b/g;" +
+            "var monRe=/\\b(0?[1-9]|[12][0-9]|3[01])(?:st|nd|rd|th)?[\\s\\-\\/,]+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)[\\s\\-\\/,]+(20[2-9][0-9])\\b/ig;" +
+            "function pickDate(s){" +
+            "  if(!s) return '';" +
+            "  numRe.lastIndex=0; var m=numRe.exec(s); if(m) return toIso(m[1],m[2],m[3]);" +
+            "  isoRe.lastIndex=0; m=isoRe.exec(s); if(m) return toIso(m[3],m[2],m[1]);" +
+            "  monRe.lastIndex=0; m=monRe.exec(s); if(m && MO[m[2].toLowerCase()]) return toIso(m[1],MO[m[2].toLowerCase()],m[3]);" +
+            "  return '';" +
+            "}" +
             "var foundDate='', foundStage='';" +
-            "var cells=document.querySelectorAll('td,th,span,div');" +
+            "var docs=[document];" +
+            "document.querySelectorAll('iframe').forEach(function(fr){try{if(fr.contentDocument&&fr.contentDocument.body)docs.unshift(fr.contentDocument);}catch(e){}});" +
+            "var cells=[]; docs.forEach(function(d){d.querySelectorAll('td,th,span,div,p').forEach(function(el){cells.push(el);});});" +
             "for(var i=0;i<cells.length;i++){" +
             "  var t=(cells[i].innerText||'').trim();" +
-            "  if(/next\\s*(hearing)?\\s*date|अगली\\s*(सुनवाई|तिथि)/i.test(t)){" +
-            "    var m=dateRe.exec(t); dateRe.lastIndex=0;" +
-            "    if(!m && cells[i].nextElementSibling){ m=dateRe.exec(cells[i].nextElementSibling.innerText||''); dateRe.lastIndex=0; }" +
-            "    if(m){ foundDate=toIso(m[1],m[2],m[3]); break; }" +
+            "  if(!foundDate && t.length<120 && /next\\s*(hearing)?\\s*date|next\\s*listing|अगली\\s*(सुनवाई|तिथि|तारीख)/i.test(t)){" +
+            "    var d=pickDate(t);" +
+            "    if(!d && cells[i].nextElementSibling){ d=pickDate(cells[i].nextElementSibling.innerText||''); }" +
+            "    if(d){ foundDate=d; }" +
+            "  }" +
+            "  if(!foundStage && t.length<80 && /^(case\\s*stage|stage\\s*of\\s*case|purpose|स्थिति)/i.test(t)){" +
+            "    var st=cells[i].nextElementSibling?(cells[i].nextElementSibling.innerText||'').trim():'';" +
+            "    if(st && st.length<100){ foundStage=st; }" +
             "  }" +
             "}" +
             "if(!foundDate){" +
-            "  var bodyTxt=document.body?document.body.innerText:'';" +
+            "  var bodyTxt=docs.map(function(d){return d.body?d.body.innerText:'';}).join(' ');" +
             "  var all=[]; var m;" +
-            "  while((m=dateRe.exec(bodyTxt))!==null){ all.push(toIso(m[1],m[2],m[3])); }" +
+            "  numRe.lastIndex=0; while((m=numRe.exec(bodyTxt))!==null){ all.push(toIso(m[1],m[2],m[3])); }" +
+            "  monRe.lastIndex=0; while((m=monRe.exec(bodyTxt))!==null){ if(MO[m[2].toLowerCase()]) all.push(toIso(m[1],MO[m[2].toLowerCase()],m[3])); }" +
             "  if(all.length){ all.sort(); foundDate=all[all.length-1]; }" +
             "}" +
             "return JSON.stringify({date:foundDate, stage:foundStage});" +
@@ -2432,26 +2504,70 @@ class MainActivity : AppCompatActivity() {
             "var m=document.querySelector('meta[name=viewport]');" +
             "if(!m){m=document.createElement('meta');m.name='viewport';document.head.appendChild(m);}" +
             "m.content='width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes';" +
-            "if(!document.getElementById('ccv-mobile-fit')){" +
-            "var s=document.createElement('style');s.id='ccv-mobile-fit';" +
-            "s.textContent='html,body{width:100% !important;max-width:100% !important;min-width:0 !important;margin:0 !important;background:#ffffff !important;overflow-x:hidden !important;box-sizing:border-box !important;}'" +
+            "var cssText=" +
+            "'html,body{width:100% !important;max-width:100% !important;min-width:0 !important;margin:0 !important;background:#ffffff !important;overflow-x:hidden !important;box-sizing:border-box !important;}'" +
             "+'div,form,section,header,footer{max-width:100% !important;min-width:0 !important;box-sizing:border-box !important;}'" +
             "+'table{max-width:100% !important;width:100% !important;box-sizing:border-box !important;}'" +
             "+'input[type=text],input[type=date],select,textarea{max-width:100% !important;min-height:36px !important;font-size:14px !important;box-sizing:border-box !important;}'" +
             "+'img{max-width:100% !important;height:auto !important;}'" +
+            "+'iframe{width:100% !important;max-width:100% !important;min-height:72vh !important;border:0 !important;display:block !important;box-sizing:border-box !important;}'" +
+            "+'.modal-dialog,.modal-content,.modalPopup,.ui-dialog{width:96vw !important;max-width:96vw !important;min-width:0 !important;left:2vw !important;right:2vw !important;margin-left:0 !important;transform:none !important;box-sizing:border-box !important;}'" +
             "+'.ccv-rbl-wrap,.ccv-rbl-wrap tbody{display:block !important;width:100% !important;}'" +
             "+'.ccv-rbl-wrap tr{display:flex !important;flex-wrap:wrap !important;gap:6px 12px !important;width:100% !important;}'" +
             "+'.ccv-rbl-wrap td{display:inline-flex !important;align-items:center !important;width:auto !important;padding:3px 4px !important;white-space:nowrap !important;}'" +
             "+'.ccv-tbl-scroll{display:block !important;width:100% !important;overflow-x:auto !important;-webkit-overflow-scrolling:touch !important;}';" +
-            "document.head.appendChild(s);}" +
-            "document.querySelectorAll('table').forEach(function(t){" +
-            "  var radios=t.querySelectorAll('input[type=radio]');" +
-            "  if(radios.length>=2 && t.querySelectorAll('table').length===0){" +
-            "    t.classList.add('ccv-rbl-wrap');" +
-            "  } else if(t.scrollWidth > window.innerWidth + 10 && t.querySelectorAll('table').length===0){" +
-            "    t.classList.add('ccv-tbl-scroll');" +
-            "  }" +
-            "});" +
+            "function applyStyle(doc){" +
+            "  if(!doc||!doc.head)return;" +
+            "  var s=doc.getElementById('ccv-mobile-fit');" +
+            "  if(!s){s=doc.createElement('style');s.id='ccv-mobile-fit';doc.head.appendChild(s);}" +
+            "  s.textContent=cssText;" +
+            "  doc.querySelectorAll('table').forEach(function(t){" +
+            "    var radios=t.querySelectorAll('input[type=radio]');" +
+            "    if(radios.length>=2 && t.querySelectorAll('table').length===0){t.classList.add('ccv-rbl-wrap');}" +
+            "    else if(t.scrollWidth > window.innerWidth + 10 && t.querySelectorAll('table').length===0){t.classList.add('ccv-tbl-scroll');}" +
+            "  });" +
+            "}" +
+            "function fixPopups(){" +
+            "  var vw=window.innerWidth||360;" +
+            "  document.querySelectorAll('div,section').forEach(function(el){" +
+            "    var cs=window.getComputedStyle(el);" +
+            "    if(!cs||cs.display==='none'||cs.visibility==='hidden')return;" +
+            "    var pos=cs.position;" +
+            "    var z=parseInt(cs.zIndex,10)||0;" +
+            "    if((pos==='fixed'||pos==='absolute')&&z>=100){" +
+            "      var hasContent=el.querySelector('iframe,table')!==null||((el.innerText||'').trim().length>40);" +
+            "      var rect=el.getBoundingClientRect();" +
+            "      if(hasContent && (rect.width < vw*0.55 || rect.left > vw*0.18 || rect.right > vw+4)){" +
+            "        el.style.setProperty('position','fixed','important');" +
+            "        el.style.setProperty('left','2vw','important');" +
+            "        el.style.setProperty('right','2vw','important');" +
+            "        el.style.setProperty('top','4vh','important');" +
+            "        el.style.setProperty('width','96vw','important');" +
+            "        el.style.setProperty('max-width','96vw','important');" +
+            "        el.style.setProperty('max-height','88vh','important');" +
+            "        el.style.setProperty('margin-left','0px','important');" +
+            "        el.style.setProperty('transform','none','important');" +
+            "        el.style.setProperty('overflow','auto','important');" +
+            "        el.style.setProperty('background','#ffffff','important');" +
+            "      }" +
+            "    }" +
+            "  });" +
+            "  document.querySelectorAll('iframe').forEach(function(fr){" +
+            "    fr.style.setProperty('width','100%','important');" +
+            "    fr.style.setProperty('max-width','100%','important');" +
+            "    if(!fr.dataset.ccvHooked){" +
+            "      fr.dataset.ccvHooked='1';" +
+            "      fr.addEventListener('load',function(){try{applyStyle(fr.contentDocument);}catch(e){}});" +
+            "    }" +
+            "    try{if(fr.contentDocument&&fr.contentDocument.head)applyStyle(fr.contentDocument);}catch(e){}" +
+            "  });" +
+            "}" +
+            "applyStyle(document);" +
+            "fixPopups();" +
+            "if(!window.__ccvModalObs){" +
+            "  window.__ccvModalObs=new MutationObserver(function(){setTimeout(fixPopups,80);});" +
+            "  if(document.body)window.__ccvModalObs.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});" +
+            "}" +
             "})();"
         view.evaluateJavascript(js, null)
     }
