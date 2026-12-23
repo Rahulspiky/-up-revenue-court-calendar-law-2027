@@ -4,12 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.5, maximum-scale=3.5, user-scalable=yes">
   <meta name="theme-color" content="#0b172b">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Rajaswa Mitra">
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <title>Rajaswa Mitra (राजस्व मित्र) — Commissioner's Court Varanasi Advocate Companion</title>
   <style>
     :root {
@@ -549,24 +543,6 @@
     }
 
   
-    .ios-install-banner {
-      display: none;
-      background: linear-gradient(135deg, #162d52, #0b172b);
-      color: #fff;
-      border-bottom: 1px solid rgba(229, 184, 75, 0.45);
-      padding: 10px 14px;
-      font-size: 12px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .ios-install-banner strong { color: #f6d986; }
-    .ios-dismiss {
-      background: rgba(255,255,255,0.16); color: #fff; border: 0;
-      border-radius: 8px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; flex-shrink: 0;
-    }
-
-  
     /* ===== v8.2 DARK MODE CONTRAST & UX POLISH ===== */
     .callout-amber { background: var(--saffron-soft); border: 1px solid #fde68a; border-radius: 10px; padding: 10px; font-size: 11.5px; color: var(--amber); margin-top: 12px; }
     .callout-indigo { background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 10px; padding: 10px; }
@@ -790,13 +766,53 @@
     [data-theme="dark"] .cl-sort-tab.active {
       background: #e5b84b; color: #0b172b; border-color: #e5b84b;
     }
+    /* ===== v9.4 PAPER DIARY SCANNER & BULK IMPORTER ===== */
+    .bulk-import-box {
+      background: var(--surface-2); border: 1px solid var(--border); border-left: 4px solid var(--navy);
+      border-radius: 12px; padding: 12px; margin-bottom: 12px;
+    }
+    .bulk-import-box.hidden { display: none; }
+    .wa-box {
+      background: #f0fdf4; border: 1.5px dashed #16a34a; border-radius: 14px;
+      padding: 12px; margin-bottom: 12px;
+    }
+    .wa-box.hidden { display: none; }
+    .wa-pill-on {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px; background: #dcfce7; color: #166534; border: 1px solid #86efac;
+    }
+    .wa-pill-off {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+    }
+    .wa-inbox-item {
+      background: #fff; border: 1px solid #bbf7d0; border-radius: 10px; padding: 8px 10px;
+      margin-bottom: 6px; font-size: 12px;
+    }
+    .wa-row-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px;
+      margin-bottom: 6px; font-size: 11.5px;
+    }
+    .wa-row-card.matched-diary { border-left: 4px solid #16a34a; background: #f0fdf4; }
+    .wa-row-card.matched-adv { border-left: 4px solid var(--saffron); background: #fffbeb; }
+    .wa-badge-count {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 17px; height: 17px; padding: 0 5px; border-radius: 999px;
+      background: #16a34a; color: #fff; font-size: 10px; font-weight: 800; margin-left: 4px;
+    }
+    .wa-badge-count.hidden { display: none; }
+    .bulk-preview-row {
+      display: grid; grid-template-columns: 1fr 1.2fr 0.9fr auto; gap: 6px; align-items: center;
+      background: var(--card); border: 1px solid var(--border-soft); border-radius: 9px;
+      padding: 6px 8px; margin-bottom: 6px;
+    }
+    .bulk-preview-row input { font-size: 11.5px; padding: 4px 6px; width: 100%; }
+    @media (max-width: 720px) {
+      .bulk-preview-row { grid-template-columns: 1fr 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div id="ios-install-banner" class="ios-install-banner no-print">
-    <div><strong>Install Rajaswa Mitra on iPhone:</strong> Tap the Safari <strong>Share</strong> icon (&#8593;) below, then tap <strong>Add to Home Screen</strong> for full offline app mode.</div>
-    <button id="btn-ios-dismiss" type="button" class="ios-dismiss">Got it</button>
-  </div>
   <header class="header">
     <div class="wrap">
       <div class="head-row">
@@ -957,10 +973,108 @@
             <div style="font-size:16px; font-weight:800; color:var(--navy);">Advocate Case Diary &amp; Vaad UP 1-Click Date Sync</div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button id="btn-diary-toggle-form" type="button" class="btn btn-navy">+ Add New Case</button>
+              <button id="btn-bulk-open" type="button" class="btn-sync" style="font-size:11.5px;padding:6px 10px;">&#128247; Scan / Bulk Upload</button>
+              <button id="btn-wa-open" type="button" class="btn-sync" style="font-size:11.5px;padding:6px 10px;background:#15803d;border-color:#15803d;color:#fff;">&#128172; WhatsApp Cause List<span id="wa-unread-badge" class="wa-badge-count hidden">0</span></button>
               <button id="btn-diary-export" type="button" class="icon-btn" style="font-size:11.5px;">Export CSV</button>
             </div>
           </div>
           <p class="m-sub" style="margin:0 0 10px;">Maintain upcoming hearings offline. Tap <strong>Sync from Vaad UP</strong> on any case to open <code>vaad.up.gov.in</code> and update the next hearing date in one click.</p>
+
+          <div class="priv-row" style="margin-bottom:12px;flex-wrap:wrap;gap:8px;border-left:4px solid var(--saffron);">
+            <div style="flex:1;min-width:190px;">
+              <div style="font-size:12.5px;font-weight:800;color:var(--navy);">&#128276; Daily Court Hearing Alarm</div>
+              <div id="alarm-status-sub" class="m-sub" style="margin-top:2px;">Automatically rings &amp; notifies you each morning when you have hearings listed today.</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <input id="inp-alarm-time" type="time" value="08:30" aria-label="Daily Alarm Time" style="padding:4px 7px;font-size:12px;border-radius:8px;border:1px solid var(--border);">
+              <button id="btn-alarm-test" type="button" class="icon-btn" style="font-size:11px;padding:5px 9px;">Test Alert</button>
+              <button id="btn-toggle-alarm" type="button" class="priv-switch" aria-label="Toggle Daily Hearing Alarm"></button>
+            </div>
+          </div>
+
+          <div id="bulk-import-panel" class="bulk-import-box hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+              <div style="font-size:13.5px;font-weight:800;color:var(--navy);">&#128247; Bulk Upload Cases from Paper Diary / CSV / Excel</div>
+              <button id="btn-bulk-close" type="button" class="icon-btn" style="font-size:11px;padding:3px 8px;">Close</button>
+            </div>
+            <p class="m-sub" style="margin:0 0 8px;">Snap a photo of your physical paper diary page (100% offline Hindi + English OCR), upload a CSV/Excel-CSV file, or paste multiple cases (one per line) to import them all at once.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+              <button id="btn-scan-camera" type="button" class="btn btn-navy" style="font-size:11.5px;padding:7px 10px;">&#128247; Scan Paper Diary (Camera)</button>
+              <button id="btn-scan-gallery" type="button" class="btn-sync" style="font-size:11.5px;padding:7px 10px;">&#128444; Pick Diary Photo (Gallery)</button>
+              <label for="inp-bulk-csv" class="icon-btn" style="font-size:11.5px;padding:7px 10px;cursor:pointer;">&#128196; Upload CSV / Text File</label>
+              <input id="inp-bulk-csv" type="file" accept=".csv,.txt" class="hidden">
+            </div>
+            <textarea id="bulk-raw-text" rows="4" style="width:100%;font-size:12px;margin-bottom:6px;" placeholder="Scanned diary text appears here automatically — or paste cases (one per line), e.g.:&#10;Appeal 45/2026 | Ram Prasad vs State of UP | Commissioner's Court | 20/01/2027&#10;Rev 112/2025 | Mohan Lal vs Gram Sabha | 25-01-2027"></textarea>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+              <button id="btn-bulk-parse" type="button" class="btn btn-navy" style="font-size:11.5px;padding:6px 12px;">Parse Cases for Review</button>
+              <button id="btn-bulk-clear" type="button" class="icon-btn" style="font-size:11px;padding:6px 10px;">Clear</button>
+            </div>
+            <div id="bulk-preview-wrap" class="hidden">
+              <div id="bulk-preview-count" style="font-size:12px;font-weight:800;color:var(--local);margin-bottom:6px;"></div>
+              <div id="bulk-preview-list"></div>
+              <button id="btn-bulk-confirm" type="button" class="btn-sync" style="margin-top:6px;font-size:12.5px;padding:8px 14px;">&#10003; Import All Cases to Diary</button>
+            </div>
+          </div>
+
+          <div id="wa-causelist-panel" class="wa-box hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <div style="font-size:13.5px;font-weight:800;color:#14532d;">&#128172; WhatsApp Court Cause List Sync</div>
+                <span id="wa-listener-pill" class="wa-pill-off">&#9675; Auto-Capture Off</span>
+              </div>
+              <button id="btn-wa-close" type="button" class="icon-btn" style="font-size:11px;padding:3px 8px;">Close</button>
+            </div>
+            <p class="m-sub" style="margin:0 0 8px;color:#166534;">
+              <strong>1-Tap Share from WhatsApp:</strong> In your court WhatsApp group, long-press any daily Cause List <strong>PDF, Photo, or Text</strong> &rarr; tap <strong>Share</strong> &rarr; pick <strong>Rajaswa Mitra</strong>. Or enable <strong>Auto-Capture</strong> below to watch your subscribed groups automatically.
+            </p>
+
+            <div style="background:#fff;border:1px solid #bbf7d0;border-radius:10px;padding:9px;margin-bottom:8px;">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:8px;">
+                <div>
+                  <label class="m-sub" style="display:block;font-weight:700;margin-bottom:2px;color:#14532d;">Subscribed WhatsApp Group Names (comma-separated)</label>
+                  <input id="inp-wa-groups" type="text" placeholder="e.g., Commissioner Court Cause List, Varanasi Bar, वाद सूची" style="width:100%;font-size:12px;">
+                </div>
+                <div>
+                  <label class="m-sub" style="display:block;font-weight:700;margin-bottom:2px;color:#14532d;">My Advocate Name Filter (to highlight your cases)</label>
+                  <input id="inp-wa-advocate" type="text" placeholder="e.g., Rahul Sharma, राहुल शर्मा" style="width:100%;font-size:12px;">
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                <button id="btn-wa-save-cfg" type="button" class="btn btn-navy" style="font-size:11px;padding:6px 10px;">Save Group &amp; Name Filter</button>
+                <button id="btn-wa-enable-listener" type="button" class="btn-sync" style="font-size:11px;padding:6px 10px;background:#15803d;border-color:#15803d;color:#fff;">&#128276; Enable Group Auto-Capture</button>
+                <button id="btn-wa-open-app" type="button" class="icon-btn" style="font-size:11px;padding:6px 10px;">&#128172; Open WhatsApp</button>
+              </div>
+            </div>
+
+            <div id="wa-inbox-wrap" class="hidden" style="margin-bottom:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <div style="font-size:12px;font-weight:800;color:#14532d;">&#128229; Auto-Captured WhatsApp Group Cause Lists</div>
+                <button id="btn-wa-clear-inbox" type="button" class="icon-btn" style="font-size:10.5px;padding:2px 7px;">Clear Inbox</button>
+              </div>
+              <div id="wa-inbox-list"></div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+              <button id="btn-wa-pick-pdf" type="button" class="btn btn-navy" style="font-size:11.5px;padding:7px 10px;">&#128196; Open Cause List PDF</button>
+              <button id="btn-wa-pick-photo" type="button" class="btn-sync" style="font-size:11.5px;padding:7px 10px;">&#128444; Open Cause List Photo</button>
+              <button id="btn-wa-analyze" type="button" class="btn-sync" style="font-size:11.5px;padding:7px 10px;background:#15803d;border-color:#15803d;color:#fff;">&#128269; Match My Cases</button>
+              <button id="btn-wa-clear-text" type="button" class="icon-btn" style="font-size:11px;padding:7px 10px;">Clear</button>
+            </div>
+            <div id="wa-source-meta" class="m-sub" style="margin-bottom:4px;font-weight:700;color:#166534;"></div>
+            <textarea id="wa-raw-text" rows="4" style="width:100%;font-size:12px;margin-bottom:6px;" placeholder="Shared or auto-captured WhatsApp Cause List text appears here automatically — or paste today's WhatsApp Cause List message here to instantly find &amp; sync your cases."></textarea>
+
+            <div id="wa-match-wrap" class="hidden">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+                <div id="wa-match-summary" style="font-size:12px;font-weight:800;color:#14532d;"></div>
+                <div style="display:flex;gap:4px;">
+                  <button id="btn-wa-filter-mine" type="button" class="icon-btn" style="font-size:11px;padding:3px 8px;background:#15803d;color:#fff;border-color:#15803d;">My Matches Only</button>
+                  <button id="btn-wa-filter-all" type="button" class="icon-btn" style="font-size:11px;padding:3px 8px;">All Rows</button>
+                </div>
+              </div>
+              <div id="wa-match-list"></div>
+              <button id="btn-wa-sync-confirm" type="button" class="btn-sync" style="margin-top:6px;font-size:12.5px;padding:8px 14px;background:#15803d;border-color:#15803d;color:#fff;">&#10003; Sync Selected Cases to My Diary</button>
+            </div>
+          </div>
 
           <form id="diary-form" class="entry-box hidden" style="background:var(--navy-light); border-color:var(--navy); padding:12px; margin-bottom:12px;">
             <input id="df-id" type="hidden">
@@ -1458,6 +1572,7 @@
     }
     function saveDiary() {
       try { localStorage.setItem(DIARY_KEY, JSON.stringify(state.diaryCases)); } catch (e) {}
+      syncDiaryToNativeAlarm();
       scheduleAutoCloudBackup();
     }
     function getDiaryOnDate(iso) {
@@ -2027,6 +2142,131 @@
               };
               try { localStorage.setItem(QUOTE_LIVE_CACHE_KEY, JSON.stringify({ date: todayISO(), quote: liveQuoteOverride })); } catch (e) {}
               renderDailyQuote();
+      syncDiaryToNativeAlarm();
+      window.refreshAlarmUI();
+      const bBulkOpen = document.getElementById("btn-bulk-open");
+      const bulkPanel = document.getElementById("bulk-import-panel");
+      if (bBulkOpen && bulkPanel) bBulkOpen.addEventListener("click", () => bulkPanel.classList.toggle("hidden"));
+      const bBulkClose = document.getElementById("btn-bulk-close");
+      if (bBulkClose && bulkPanel) bBulkClose.addEventListener("click", () => bulkPanel.classList.add("hidden"));
+      const bScanCam = document.getElementById("btn-scan-camera");
+      if (bScanCam) bScanCam.addEventListener("click", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.scanPaperDiaryCamera === "function") {
+          window.AndroidBridge.scanPaperDiaryCamera();
+        } else {
+          toast("Camera OCR Scanner runs inside the Android app — paste text or upload CSV below.", "ok");
+        }
+      });
+      const bScanGal = document.getElementById("btn-scan-gallery");
+      if (bScanGal) bScanGal.addEventListener("click", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.scanPaperDiaryGallery === "function") {
+          window.AndroidBridge.scanPaperDiaryGallery();
+        } else {
+          toast("Gallery OCR Scanner runs inside the Android app — paste text or upload CSV below.", "ok");
+        }
+      });
+      const inpBulkCsv = document.getElementById("inp-bulk-csv");
+      if (inpBulkCsv) inpBulkCsv.addEventListener("change", ev => {
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const ta = document.getElementById("bulk-raw-text");
+          if (ta) ta.value = String(r.result || "");
+          parsedBulkCases = parsePaperDiaryText(String(r.result || ""));
+          renderBulkPreview();
+          toast(`Loaded ${parsedBulkCases.length} case(s) from ${f.name}`, "ok");
+        };
+        r.readAsText(f);
+        ev.target.value = "";
+      });
+      const bBulkParse = document.getElementById("btn-bulk-parse");
+      if (bBulkParse) bBulkParse.addEventListener("click", () => {
+        const ta = document.getElementById("bulk-raw-text");
+        parsedBulkCases = parsePaperDiaryText(ta ? ta.value : "");
+        renderBulkPreview();
+        if (!parsedBulkCases.length) toast("Paste or scan at least one case line first.", "err");
+      });
+      const bBulkClear = document.getElementById("btn-bulk-clear");
+      if (bBulkClear) bBulkClear.addEventListener("click", () => {
+        const ta = document.getElementById("bulk-raw-text");
+        if (ta) ta.value = "";
+        parsedBulkCases = [];
+        renderBulkPreview();
+      });
+      const bulkList = document.getElementById("bulk-preview-list");
+      if (bulkList) {
+        bulkList.addEventListener("input", ev => {
+          const row = ev.target.closest("[data-bulk-idx]");
+          const fld = ev.target.dataset.bulkField;
+          if (row && fld && parsedBulkCases[Number(row.dataset.bulkIdx)]) {
+            parsedBulkCases[Number(row.dataset.bulkIdx)][fld] = ev.target.value;
+          }
+        });
+        bulkList.addEventListener("click", ev => {
+          const rm = ev.target.closest("[data-bulk-rm]");
+          if (rm) {
+            parsedBulkCases.splice(Number(rm.dataset.bulkRm), 1);
+            renderBulkPreview();
+          }
+        });
+      }
+      const bBulkConfirm = document.getElementById("btn-bulk-confirm");
+      if (bBulkConfirm) bBulkConfirm.addEventListener("click", () => {
+        if (!parsedBulkCases.length) return;
+        const nowTs = Date.now();
+        let added = 0;
+        parsedBulkCases.forEach((c, idx) => {
+          if (!c.caseNo && !c.party) return;
+          state.diaryCases.push({
+            id: "c_" + (nowTs + idx),
+            caseNo: (c.caseNo || `Case-${idx + 1}`).trim(),
+            party: (c.party || "Party").trim(),
+            court: (c.court || "Commissioner's Court, Varanasi").trim(),
+            section: (c.section || "").trim(),
+            nextDate: c.nextDate || "",
+            stage: (c.stage || "").trim(),
+            notes: (c.notes || "Imported from Paper Diary").trim(),
+            prevDates: []
+          });
+          added++;
+        });
+        saveDiary();
+        parsedBulkCases = [];
+        const ta = document.getElementById("bulk-raw-text");
+        if (ta) ta.value = "";
+        renderBulkPreview();
+        if (bulkPanel) bulkPanel.classList.add("hidden");
+        renderAll();
+        toast(`Imported ${added} case(s) into Rajaswa Mitra Case Diary!`, "ok");
+      });
+      const bToggleAlarm = document.getElementById("btn-toggle-alarm");
+      if (bToggleAlarm) bToggleAlarm.addEventListener("click", () => {
+        const cur = getLocalAlarmState();
+        saveHearingAlarmConfig(!cur.enabled);
+      });
+      const inpAlarmTime = document.getElementById("inp-alarm-time");
+      if (inpAlarmTime) inpAlarmTime.addEventListener("change", () => {
+        const cur = getLocalAlarmState();
+        if (cur.enabled) saveHearingAlarmConfig(true);
+        else {
+          const parts = inpAlarmTime.value.split(":");
+          const h = parseInt(parts[0], 10) || 8, m = parseInt(parts[1], 10) || 30;
+          try { localStorage.setItem(ALARM_LOCAL_KEY, JSON.stringify({ enabled: false, hour: h, minute: m })); } catch (e) {}
+          window.refreshAlarmUI();
+        }
+      });
+      const bAlarmTest = document.getElementById("btn-alarm-test");
+      if (bAlarmTest) bAlarmTest.addEventListener("click", () => {
+        syncDiaryToNativeAlarm();
+        if (window.AndroidBridge && typeof window.AndroidBridge.testHearingAlarmNow === "function") {
+          window.AndroidBridge.testHearingAlarmNow();
+        } else {
+          const today = todayISO();
+          const due = (state.diaryCases || []).filter(c => c.nextDate === today);
+          toast(due.length ? `⚖ ${due.length} hearing(s) today! Native sound alarm runs in Android app.` : "Test OK — Native morning alarms run in the Android app.", "ok");
+        }
+      });
               if (!silent) toast("Fetched live Bhagavad Gita shloka (Hindi + English)", "ok");
               return;
             }
@@ -2376,6 +2616,7 @@
           </div>
           <div class="diary-actions">
             <button type="button" class="btn-sync" data-vaad-sync="${esc(c.id)}">&#8635; Sync Date from Vaad UP</button>
+            <button type="button" class="icon-btn" style="font-size:11px;padding:4px 8px;" data-diary-alarm="${esc(c.id)}">&#9200; Alarm</button>
             <button type="button" class="icon-btn" style="font-size:11px;padding:4px 8px;" data-diary-edit="${esc(c.id)}">Edit</button>
             ${c.nextDate ? `<button type="button" class="icon-btn" style="font-size:11px;padding:4px 8px;" data-select-date="${esc(c.nextDate)}">View on Calendar</button>` : ""}
             <button type="button" class="icon-btn" style="font-size:11px;padding:4px 8px;color:var(--crimson);" data-diary-del="${esc(c.id)}">Delete</button>
@@ -2458,8 +2699,8 @@
     }
 
 
-    const APP_VERSION_DEFAULT = "9.2.1";
-    const APP_BUILD_DEFAULT = 21;
+    const APP_VERSION_DEFAULT = "9.5.0";
+    const APP_BUILD_DEFAULT = 24;
     const REPO_KEY = "ccv_update_repo_v1";
     // Tip for developer: you can replace the empty string below with your "username/repo-name" before building so all users have it pre-filled!
     const DEFAULT_GITHUB_REPO = "Rahulspiky/-up-revenue-court-calendar-law-2027";
@@ -2493,6 +2734,194 @@
       return 0;
     }
 
+
+
+
+    let parsedBulkCases = [];
+
+    function normalizeFlexibleDate(str) {
+      if (!str) return "";
+      const s = str.trim();
+      let m = s.match(/\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b/);
+      if (m) return `${m[1]}-${pad2(Number(m[2]))}-${pad2(Number(m[3]))}`;
+      m = s.match(/\b(\d{1,2})[-/.](\d{1,2})[-/.](20\d{2})\b/);
+      if (m) return `${m[3]}-${pad2(Number(m[2]))}-${pad2(Number(m[1]))}`;
+      m = s.match(/\b(\d{1,2})[-/.](\d{1,2})[-/.](\d{2})\b/);
+      if (m) return `20${m[3]}-${pad2(Number(m[2]))}-${pad2(Number(m[1]))}`;
+      return "";
+    }
+
+    function parseCsvRow(line) {
+      const out = [];
+      let cur = "", inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+          else inQ = !inQ;
+        } else if (ch === ',' && !inQ) {
+          out.push(cur.trim()); cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    function parsePaperDiaryText(rawText) {
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(l => l.length >= 3);
+      if (!lines.length) return [];
+      const results = [];
+      // Detect CSV header exported from Rajaswa Mitra or Excel
+      const firstLower = lines[0].toLowerCase();
+      const isCsv = firstLower.includes("case no") || (lines[0].split(",").length >= 3 && !lines[0].includes("|"));
+      const startIdx = (firstLower.includes("case no") || firstLower.includes("party name")) ? 1 : 0;
+
+      for (let i = startIdx; i < lines.length; i++) {
+        const line = lines[i];
+        if (isCsv) {
+          const cols = parseCsvRow(line);
+          if (cols.length >= 2 && (cols[0] || cols[1])) {
+            results.push({
+              caseNo: cols[0] || `Case #${i + 1}`,
+              party: cols[1] || "Party Name",
+              court: cols[2] || "Commissioner's Court, Varanasi",
+              section: cols[3] || "",
+              nextDate: normalizeFlexibleDate(cols[4] || line),
+              stage: cols[5] || "",
+              notes: cols[6] || ""
+            });
+            continue;
+          }
+        }
+        if (line.includes("|") || line.includes("\t")) {
+          const parts = line.split(/\||\t/).map(x => x.trim()).filter(Boolean);
+          const dt = normalizeFlexibleDate(line);
+          const nonDate = parts.filter(p => !normalizeFlexibleDate(p) || p.length > 14);
+          results.push({
+            caseNo: nonDate[0] || `Case #${i + 1}`,
+            party: nonDate[1] || nonDate[0] || "Party Name",
+            court: nonDate[2] || "Commissioner's Court, Varanasi",
+            section: "",
+            nextDate: dt,
+            stage: nonDate[3] || "",
+            notes: "Imported from Paper Diary"
+          });
+          continue;
+        }
+        // Free-form paper diary line (English or Hindi)
+        const dt = normalizeFlexibleDate(line);
+        const cleaned = line.replace(/\b(20\d{2}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.](?:20)?\d{2})\b/g, "").trim();
+        const caseMatch = cleaned.match(/\b([CT]\d{10,20}|(?:Appeal|Rev\.?|Revision|Case|Suit|Misc\.?|WP|मु\.?सं\.?)\s*[-#:]?\s*\d+(?:\/\d{2,4})?|\d+\/\d{2,4})\b/i);
+        const caseNo = caseMatch ? caseMatch[0].trim() : `Diary-${pad2(results.length + 1)}`;
+        let party = cleaned.replace(caseNo, "").replace(/^[-:,.\s]+|[-:,.\s]+$/g, "");
+        if (!party) party = cleaned || "Case Party";
+        results.push({
+          caseNo,
+          party: party.slice(0, 100),
+          court: "Commissioner's Court, Varanasi",
+          section: "",
+          nextDate: dt,
+          stage: "",
+          notes: "Scanned from Paper Diary"
+        });
+      }
+      return results;
+    }
+
+    function renderBulkPreview() {
+      const wrap = document.getElementById("bulk-preview-wrap");
+      const list = document.getElementById("bulk-preview-list");
+      const cnt = document.getElementById("bulk-preview-count");
+      if (!wrap || !list) return;
+      if (!parsedBulkCases.length) {
+        wrap.classList.add("hidden");
+        return;
+      }
+      wrap.classList.remove("hidden");
+      cnt.textContent = `Ready to import ${parsedBulkCases.length} case(s) — review or edit any field below:`;
+      list.innerHTML = parsedBulkCases.map((c, idx) => `
+        <div class="bulk-preview-row" data-bulk-idx="${idx}">
+          <input type="text" data-bulk-field="caseNo" value="${esc(c.caseNo)}" placeholder="Case No.">
+          <input type="text" data-bulk-field="party" value="${esc(c.party)}" placeholder="Party Name">
+          <input type="date" data-bulk-field="nextDate" value="${esc(c.nextDate || "")}">
+          <button type="button" class="icon-btn" data-bulk-rm="${idx}" style="font-size:11px;padding:4px 7px;color:var(--crimson);">&#10005;</button>
+        </div>`).join("");
+    }
+
+    window.onPaperDiaryOcrBase64 = function(b64) {
+      try {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const text = new TextDecoder("utf-8").decode(bytes);
+        setView("diary");
+        const panel = document.getElementById("bulk-import-panel");
+        if (panel) panel.classList.remove("hidden");
+        const ta = document.getElementById("bulk-raw-text");
+        if (ta) ta.value = text;
+        parsedBulkCases = parsePaperDiaryText(text);
+        renderBulkPreview();
+        toast(`Scanned ${parsedBulkCases.length} case line(s) from paper diary!`, "ok");
+      } catch (e) {
+        toast("Could not decode scanned diary text.", "err");
+      }
+    };
+
+    const ALARM_LOCAL_KEY = "rm_hearing_alarm_v1";
+
+    function getLocalAlarmState() {
+      if (window.AndroidBridge && typeof window.AndroidBridge.getHearingAlarmState === "function") {
+        try { return JSON.parse(window.AndroidBridge.getHearingAlarmState()); } catch (e) {}
+      }
+      try {
+        const s = JSON.parse(localStorage.getItem(ALARM_LOCAL_KEY) || "null");
+        if (s) return s;
+      } catch (e) {}
+      return { enabled: false, hour: 8, minute: 30 };
+    }
+
+    function syncDiaryToNativeAlarm() {
+      if (window.AndroidBridge && typeof window.AndroidBridge.syncHearingAlarmsData === "function") {
+        try { window.AndroidBridge.syncHearingAlarmsData(JSON.stringify(state.diaryCases || [])); } catch (e) {}
+      }
+    }
+
+    window.refreshAlarmUI = function() {
+      const st = getLocalAlarmState();
+      const sw = document.getElementById("btn-toggle-alarm");
+      const tm = document.getElementById("inp-alarm-time");
+      const sub = document.getElementById("alarm-status-sub");
+      if (sw) sw.classList.toggle("on", !!st.enabled);
+      const hh = pad2(Number(st.hour ?? 8));
+      const mm = pad2(Number(st.minute ?? 30));
+      if (tm) tm.value = `${hh}:${mm}`;
+      if (sub) {
+        const hNum = Number(st.hour ?? 8);
+        const h12 = hNum % 12 === 0 ? 12 : hNum % 12;
+        const ampm = hNum >= 12 ? "PM" : "AM";
+        sub.textContent = st.enabled
+          ? `Active — Rings & notifies at ${h12}:${mm} ${ampm} on mornings when you have hearings scheduled today.`
+          : "OFF — Turn ON to get a daily morning alarm notification whenever you have hearings today.";
+      }
+    };
+
+    function saveHearingAlarmConfig(enabled) {
+      const tm = document.getElementById("inp-alarm-time");
+      const parts = (tm && tm.value ? tm.value : "08:30").split(":");
+      const hour = Math.min(23, Math.max(0, parseInt(parts[0], 10) || 8));
+      const minute = Math.min(59, Math.max(0, parseInt(parts[1], 10) || 30));
+      try { localStorage.setItem(ALARM_LOCAL_KEY, JSON.stringify({ enabled, hour, minute })); } catch (e) {}
+      syncDiaryToNativeAlarm();
+      scheduleAutoCloudBackup();
+      if (window.AndroidBridge && typeof window.AndroidBridge.setHearingAlarmConfig === "function") {
+        window.AndroidBridge.setHearingAlarmConfig(enabled, hour, minute);
+      } else {
+        window.refreshAlarmUI();
+        toast(enabled ? `Alarm preference saved (${pad2(hour)}:${pad2(minute)}) — Full native alarms run in the Android app.` : "Daily Hearing Alarm OFF", "ok");
+      }
+    }
 
     window.refreshPrivacyUI = function() {
       let st = { appLock: false, screenShield: false, googleClientConfigured: true, signedIn: false, userName: "", userEmail: "" };
@@ -2529,23 +2958,36 @@
       }
     };
 
-    let _cloudSyncTimer = null;
+    const CLOUD_DIRTY_KEY = "rm_cloud_dirty_v1";
+
     function buildCloudVaultPayload() {
       return JSON.stringify({
         app: "Rajaswa Mitra",
-        schema: 1,
+        schema: 2,
         updatedAt: new Date().toISOString(),
         diaryCases: state.diaryCases || [],
-        customEntries: state.customEntries || []
+        customEntries: state.customEntries || [],
+        alarmConfig: getLocalAlarmState(),
+        quoteLang: quoteLang,
+        waGroups: getLocalWaGroups(),
+        waAdvocateFilter: getLocalWaAdvocateFilter()
       });
     }
 
     function scheduleAutoCloudBackup() {
       if (!window.AndroidBridge || typeof window.AndroidBridge.syncCloudBackup !== "function") return;
-      clearTimeout(_cloudSyncTimer);
-      _cloudSyncTimer = setTimeout(() => {
-        try { window.AndroidBridge.syncCloudBackup(buildCloudVaultPayload(), false); } catch (e) {}
-      }, 2500);
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        try { localStorage.setItem(CLOUD_DIRTY_KEY, "1"); } catch (e) {}
+        return;
+      }
+      try {
+        localStorage.removeItem(CLOUD_DIRTY_KEY);
+        const cMeta = document.getElementById("cloud-sync-meta");
+        if (cMeta && cMeta.textContent) cMeta.textContent = "☁ Syncing latest update to Google Drive...";
+        window.AndroidBridge.syncCloudBackup(buildCloudVaultPayload(), false);
+      } catch (e) {
+        try { localStorage.setItem(CLOUD_DIRTY_KEY, "1"); } catch (err) {}
+      }
     }
 
     window.onCloudBackupStatus = function(msg, isErr) {
@@ -2583,6 +3025,29 @@
           });
           if (addedNotes > 0) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.customEntries)); } catch (e) {} }
         }
+        if (data.alarmConfig && typeof data.alarmConfig === "object") {
+          try { localStorage.setItem(ALARM_LOCAL_KEY, JSON.stringify(data.alarmConfig)); } catch (e) {}
+          if (window.AndroidBridge && typeof window.AndroidBridge.setHearingAlarmConfig === "function" && data.alarmConfig.enabled) {
+            window.AndroidBridge.setHearingAlarmConfig(true, Number(data.alarmConfig.hour ?? 8), Number(data.alarmConfig.minute ?? 30));
+          }
+          if (typeof window.refreshAlarmUI === "function") window.refreshAlarmUI();
+        }
+        if (data.quoteLang === "hi" || data.quoteLang === "en") {
+          quoteLang = data.quoteLang;
+          try { localStorage.setItem(QUOTE_LANG_KEY, quoteLang); } catch (e) {}
+          renderDailyQuote();
+        }
+        if (typeof data.waGroups === "string" && data.waGroups.trim()) {
+          try { localStorage.setItem(WA_GROUPS_KEY, data.waGroups.trim()); } catch (e) {}
+          if (window.AndroidBridge && typeof window.AndroidBridge.setWatchedWhatsAppGroups === "function") {
+            try { window.AndroidBridge.setWatchedWhatsAppGroups(data.waGroups.trim()); } catch (e) {}
+          }
+        }
+        if (typeof data.waAdvocateFilter === "string" && data.waAdvocateFilter.trim()) {
+          try { localStorage.setItem(WA_ADV_KEY, data.waAdvocateFilter.trim()); } catch (e) {}
+        }
+        if (typeof refreshWhatsAppUI === "function") refreshWhatsAppUI();
+        syncDiaryToNativeAlarm();
         renderAll();
         if (addedCases > 0 || addedNotes > 0) {
           toast(`☁ Restored ${addedCases} case(s) & ${addedNotes} note(s) from Google Drive!`, "ok");
@@ -2827,24 +3292,6 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-
-      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      }
-      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      const iosBanner = document.getElementById('ios-install-banner');
-      if (isIOS && !isStandalone && iosBanner && !localStorage.getItem('rm_ios_banner_dismissed')) {
-        iosBanner.style.display = 'flex';
-      }
-      const iosDismiss = document.getElementById('btn-ios-dismiss');
-      if (iosDismiss && iosBanner) {
-        iosDismiss.addEventListener('click', () => {
-          iosBanner.style.display = 'none';
-          try { localStorage.setItem('rm_ios_banner_dismissed', '1'); } catch (e) {}
-        });
-      }
-
       try { applyTheme(localStorage.getItem(THEME_KEY) || "light"); } catch (e) {}
       try {
         const savedZoom = parseInt(localStorage.getItem(ZOOM_KEY) || "100", 10);
@@ -3114,6 +3561,20 @@
         if (ob) { state.month = Number(ob.dataset.openMonth); setView("month"); return; }
         const vs = e.target.closest("[data-vaad-sync]");
         if (vs) { syncCaseFromVaad(vs.dataset.vaadSync); return; }
+        const da = e.target.closest("[data-diary-alarm]");
+        if (da) {
+          const c = state.diaryCases.find(x => x.id === da.dataset.diaryAlarm);
+          if (c) {
+            const st = getLocalAlarmState();
+            const label = `⚖ ${c.caseNo} — ${c.party}${c.court ? " (" + c.court + ")" : ""}`;
+            if (window.AndroidBridge && typeof window.AndroidBridge.setPhoneClockAlarm === "function") {
+              window.AndroidBridge.setPhoneClockAlarm(label, Number(st.hour ?? 8), Number(st.minute ?? 30));
+            } else {
+              toast("1-tap Phone Clock Alarm works inside the Android app.", "ok");
+            }
+          }
+          return;
+        }
         const de = e.target.closest("[data-diary-edit]");
         if (de) { const c = state.diaryCases.find(x => x.id === de.dataset.diaryEdit); if (c) openDiaryForm(c); return; }
         const dd = e.target.closest("[data-diary-del]");
@@ -3196,7 +3657,10 @@
       renderAll();
       setTimeout(() => { if (!liveQuoteOverride && navigator.onLine !== false) fetchLiveQuoteFromInternet(true); }, 3200);
       setTimeout(runAutoUpdateCheck, 2500);
-      window.addEventListener("online", () => setTimeout(runAutoUpdateCheck, 1500));
+      window.addEventListener("online", () => {
+        setTimeout(runAutoUpdateCheck, 1500);
+        try { if (localStorage.getItem(CLOUD_DIRTY_KEY) === "1") scheduleAutoCloudBackup(); } catch (e) {}
+      });
       if (window.AndroidBridge && typeof window.AndroidBridge.consumePendingSync === "function") {
         try {
           const raw = window.AndroidBridge.consumePendingSync();
@@ -3206,7 +3670,516 @@
           }
         } catch (e) {}
       }
+      initWhatsAppCauseListFeature();
+      if (window.AndroidBridge && typeof window.AndroidBridge.consumePendingWhatsAppShare === "function") {
+        try {
+          const rawWa = window.AndroidBridge.consumePendingWhatsAppShare();
+          if (rawWa) handleWhatsAppCauseListPayload(JSON.parse(rawWa));
+        } catch (e) {}
+      }
     });
+
+    /* ========= WHATSAPP COURT CAUSE LIST SYNC (v9.5.0) ========= */
+    const WA_GROUPS_KEY = "rm_wa_groups_v1";
+    const WA_ADV_KEY = "rm_wa_adv_filter_v1";
+    const WA_DEFAULT_GROUPS = "Cause List, Commissioner Court, Revenue Court, Varanasi, वाद सूची, High Court";
+    let waParsedRows = [];
+    let waShowOnlyMine = true;
+
+    function getLocalWaGroups() {
+      if (window.AndroidBridge && typeof window.AndroidBridge.getWatchedWhatsAppGroups === "function") {
+        try {
+          const g = window.AndroidBridge.getWatchedWhatsAppGroups();
+          if (g && g.trim()) return g.trim();
+        } catch (e) {}
+      }
+      try { return localStorage.getItem(WA_GROUPS_KEY) || WA_DEFAULT_GROUPS; } catch (e) { return WA_DEFAULT_GROUPS; }
+    }
+
+    function getLocalWaAdvocateFilter() {
+      try { return localStorage.getItem(WA_ADV_KEY) || "Rahul Sharma, राहुल शर्मा"; } catch (e) { return "Rahul Sharma, राहुल शर्मा"; }
+    }
+
+    function normalizeCaseTokens(str) {
+      return String(str || "").toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, " ").trim();
+    }
+
+    function extractCaseDigits(str) {
+      const m = String(str || "").match(/\d{2,}(?:\/\d{2,4})?/g);
+      return m ? m.map(x => x.replace(/^0+/, "")) : [];
+    }
+
+    function findDiaryMatchForRow(caseNo, party, rawLine) {
+      const cases = state.diaryCases || [];
+      const rowDigits = extractCaseDigits(caseNo + " " + rawLine);
+      const normLine = normalizeCaseTokens(caseNo + " " + party + " " + rawLine);
+      for (let i = 0; i < cases.length; i++) {
+        const dc = cases[i];
+        const dcNo = normalizeCaseTokens(dc.caseNo);
+        if (dcNo && dcNo.length >= 4 && normLine.includes(dcNo)) return dc;
+        const dcDigits = extractCaseDigits(dc.caseNo);
+        if (dcDigits.length && rowDigits.length) {
+          for (const d of dcDigits) {
+            if (d.length >= 4 && rowDigits.includes(d)) return dc;
+          }
+        }
+        const dcPartyWords = normalizeCaseTokens(dc.party)
+          .split(" ")
+          .filter(w => w.length >= 4 && !["state", "gram", "sabha", "others", "ors", "versus", "बनाम", "राज्य", "सरकार", "उप्र"].includes(w));
+        if (dcPartyWords.length >= 2) {
+          const hits = dcPartyWords.filter(w => normLine.includes(w)).length;
+          if (hits >= 2) return dc;
+        }
+      }
+      return null;
+    }
+
+    function matchesAdvocateFilter(text) {
+      const filterStr = getLocalWaAdvocateFilter();
+      const tokens = filterStr.split(/[,;\n]+/).map(s => s.trim().toLowerCase()).filter(s => s.length >= 3);
+      if (!tokens.length) return false;
+      const lower = String(text || "").toLowerCase();
+      return tokens.some(tok => lower.includes(tok));
+    }
+
+    function extractCauseListDateFromHeader(fullText) {
+      const m = String(fullText || "").match(/\b(0?[1-9]|[12][0-9]|3[01])[\/.-](0?[1-9]|1[012])[\/.-](20[2-9][0-9])\b/);
+      if (m) return `${m[3]}-${String(m[2]).padStart(2, "0")}-${String(m[1]).padStart(2, "0")}`;
+      const mIso = String(fullText || "").match(/\b(20[2-9][0-9])-(0?[1-9]|1[012])-(0?[1-9]|[12][0-9]|3[01])\b/);
+      if (mIso) return `${mIso[1]}-${String(mIso[2]).padStart(2, "0")}-${String(mIso[3]).padStart(2, "0")}`;
+      return todayISO();
+    }
+
+    function parseWhatsAppCauseListText(rawText) {
+      const defaultDate = extractCauseListDateFromHeader(rawText);
+      const lines = String(rawText || "").split(/\r?\n/).map(l => l.trim()).filter(l => l.length >= 4);
+      const rows = [];
+      let detectedCourt = "Commissioner's Court, Varanasi";
+      const courtHintRe = /(commissioner|board of revenue|collector|sub.?divisional|sdm|tehsildar|additional commissioner|आयुक्त|राजस्व परिषद|जिलाधिकारी|उपजिलाधिकारी|तहसीलदार)/i;
+      const caseNoRe = /\b([CTD]20\d{12,18}|(?:appeal|rev|revision|case|suit|misc|writ|stay|वाद|अपील|निगरानी)\s*(?:no\.?|संख्या)?\s*[:#-]?\s*\d{1,6}\s*[\/-]\s*(?:19|20)?\d{2,4}|\d{1,5}\s*\/\s*(?:20\d{2}|\d{2}))\b/i;
+      const vsRe = /\b(?:vs\.?|v\/s|versus)\b|बनाम/i;
+      const dateRe = /\b(0?[1-9]|[12][0-9]|3[01])[\/.-](0?[1-9]|1[012])[\/.-](20[2-9][0-9])\b/;
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        if (/^---\s*Page\s+\d+\s*---$/i.test(line)) continue;
+        if (courtHintRe.test(line) && line.length < 95 && !caseNoRe.test(line) && !vsRe.test(line)) {
+          detectedCourt = line.replace(/^court\s*[:\-]\s*/i, "").trim();
+          continue;
+        }
+        const srMatch = line.match(/^(\d{1,3})\s*[.)\-:]\s*(.+)$/);
+        const hasCaseNo = caseNoRe.test(line);
+        const hasVs = vsRe.test(line);
+        const hasPipe = line.includes("|") || line.includes("\t");
+        if (!hasCaseNo && !hasVs && !hasPipe && !srMatch) continue;
+        if (srMatch && !hasCaseNo && !hasVs && line.length < 14) continue;
+
+        let srNo = srMatch ? srMatch[1] : "";
+        let working = srMatch ? srMatch[2] : line;
+        // Merge next line if it looks like a continuation (party name or advocate) without its own Sr No or Case No
+        if (i + 1 < lines.length) {
+          const nxt = lines[i + 1];
+          if (!/^(\d{1,3})\s*[.)\-:]/.test(nxt) && !caseNoRe.test(nxt) && (vsRe.test(nxt) || matchesAdvocateFilter(nxt))) {
+            working += " | " + nxt;
+            i++;
+          }
+        }
+
+        const cMatch = working.match(caseNoRe);
+        let caseNo = cMatch ? cMatch[0].trim() : "";
+        const dMatch = working.match(dateRe);
+        const nextDate = dMatch
+          ? `${dMatch[3]}-${String(dMatch[2]).padStart(2, "0")}-${String(dMatch[1]).padStart(2, "0")}`
+          : defaultDate;
+
+        let party = working;
+        if (caseNo) party = party.replace(caseNo, " ");
+        if (dMatch) party = party.replace(dMatch[0], " ");
+        party = party.replace(/\s*\|\s*/g, " — ").replace(/\s{2,}/g, " ").replace(/^[-–—:,\s]+|[-–—:,\s]+$/g, "").trim();
+        if (!caseNo && !party) continue;
+
+        const diaryMatch = findDiaryMatchForRow(caseNo, party, working);
+        const advMatch = matchesAdvocateFilter(working);
+        let stage = "Cause List Hearing";
+        if (/argument|बहस/i.test(working)) stage = "Arguments / बहस";
+        else if (/admission|ग्राह्यता/i.test(working)) stage = "Admission";
+        else if (/stay|स्थगन/i.test(working)) stage = "Stay Hearing";
+        else if (/order|आदेश/i.test(working)) stage = "Orders / आदेश";
+        else if (/evidence|साक्ष्य/i.test(working)) stage = "Evidence / साक्ष्य";
+
+        rows.push({
+          srNo,
+          caseNo: caseNo || (diaryMatch ? diaryMatch.caseNo : "CL-" + (rows.length + 1)),
+          party: party || (diaryMatch ? diaryMatch.party : "Listed Case"),
+          court: diaryMatch ? (diaryMatch.court || detectedCourt) : detectedCourt,
+          nextDate,
+          stage,
+          diaryMatchId: diaryMatch ? diaryMatch.id : null,
+          diaryMatchNo: diaryMatch ? diaryMatch.caseNo : "",
+          advMatch,
+          checked: Boolean(diaryMatch || advMatch)
+        });
+      }
+
+      // Sort: My Diary Matches first, then Advocate Name Matches, then rest
+      rows.sort((a, b) => {
+        const sa = a.diaryMatchId ? 2 : (a.advMatch ? 1 : 0);
+        const sb = b.diaryMatchId ? 2 : (b.advMatch ? 1 : 0);
+        return sb - sa;
+      });
+      return rows;
+    }
+
+    function renderWhatsAppMatchRows() {
+      const wrap = document.getElementById("wa-match-wrap");
+      const list = document.getElementById("wa-match-list");
+      const sum = document.getElementById("wa-match-summary");
+      const bMine = document.getElementById("btn-wa-filter-mine");
+      const bAll = document.getElementById("btn-wa-filter-all");
+      if (!wrap || !list || !sum) return;
+
+      if (!waParsedRows.length) {
+        wrap.classList.add("hidden");
+        return;
+      }
+      wrap.classList.remove("hidden");
+
+      const myCount = waParsedRows.filter(r => r.diaryMatchId || r.advMatch).length;
+      const diaryCount = waParsedRows.filter(r => r.diaryMatchId).length;
+      if (myCount === 0 && waShowOnlyMine) waShowOnlyMine = false;
+
+      if (bMine && bAll) {
+        bMine.style.background = waShowOnlyMine ? "#15803d" : "";
+        bMine.style.color = waShowOnlyMine ? "#fff" : "";
+        bAll.style.background = !waShowOnlyMine ? "#15803d" : "";
+        bAll.style.color = !waShowOnlyMine ? "#fff" : "";
+      }
+
+      sum.textContent = `Parsed ${waParsedRows.length} cause list row(s) — ${diaryCount} matched in My Diary, ${myCount - diaryCount} matched your Name.`;
+      const visible = waParsedRows
+        .map((r, idx) => ({ r, idx }))
+        .filter(x => !waShowOnlyMine || x.r.diaryMatchId || x.r.advMatch);
+
+      if (!visible.length) {
+        list.innerHTML = `<div class="m-sub" style="padding:8px;">No direct matches found. Tap <strong>All Rows</strong> to review and pick cases manually.</div>`;
+        return;
+      }
+
+      list.innerHTML = visible.map(({ r, idx }) => {
+        const cls = r.diaryMatchId ? "matched-diary" : (r.advMatch ? "matched-adv" : "");
+        const badge = r.diaryMatchId
+          ? `<span style="background:#15803d;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;">&#9989; IN MY DIARY (Will Update)</span>`
+          : (r.advMatch
+            ? `<span style="background:var(--saffron);color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;">&#9878; MY NAME MATCH (Add New)</span>`
+            : `<span style="background:#e2e8f0;color:#334155;font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px;">Cause List Row</span>`);
+        return `
+          <div class="wa-row-card ${cls}" data-wa-idx="${idx}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;flex-wrap:wrap;">
+              <label style="display:flex;align-items:center;gap:6px;font-weight:800;cursor:pointer;">
+                <input type="checkbox" class="wa-chk" ${r.checked ? "checked" : ""}>
+                ${r.srNo ? `<span>Sr. #${esc(r.srNo)}</span>` : `<span>Case</span>`}
+              </label>
+              ${badge}
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:5px;margin-bottom:5px;">
+              <input type="text" class="wa-cno" value="${esc(r.caseNo)}" placeholder="Case No." style="font-size:11.5px;padding:4px 6px;">
+              <input type="text" class="wa-party" value="${esc(r.party)}" placeholder="Party Name" style="font-size:11.5px;padding:4px 6px;">
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;">
+              <input type="date" class="wa-date" value="${esc(r.nextDate)}" style="font-size:11px;padding:4px 6px;">
+              <input type="text" class="wa-stage" value="${esc(r.stage)}" placeholder="Stage" style="font-size:11px;padding:4px 6px;">
+              <input type="text" class="wa-court" value="${esc(r.court)}" placeholder="Court" style="font-size:11px;padding:4px 6px;">
+            </div>
+          </div>`;
+      }).join("");
+
+      list.querySelectorAll(".wa-row-card").forEach(card => {
+        const idx = Number(card.dataset.waIdx);
+        const row = waParsedRows[idx];
+        if (!row) return;
+        card.querySelector(".wa-chk").addEventListener("change", e => { row.checked = e.target.checked; });
+        card.querySelector(".wa-cno").addEventListener("input", e => { row.caseNo = e.target.value; });
+        card.querySelector(".wa-party").addEventListener("input", e => { row.party = e.target.value; });
+        card.querySelector(".wa-date").addEventListener("change", e => { row.nextDate = e.target.value; });
+        card.querySelector(".wa-stage").addEventListener("input", e => { row.stage = e.target.value; });
+        card.querySelector(".wa-court").addEventListener("input", e => { row.court = e.target.value; });
+      });
+    }
+
+    function runWhatsAppCauseListAnalysis() {
+      const ta = document.getElementById("wa-raw-text");
+      const raw = ta ? ta.value.trim() : "";
+      if (!raw) {
+        toast("Paste, share, or pick a Cause List PDF/photo first.", "err");
+        return;
+      }
+      waParsedRows = parseWhatsAppCauseListText(raw);
+      waShowOnlyMine = waParsedRows.some(r => r.diaryMatchId || r.advMatch);
+      renderWhatsAppMatchRows();
+      if (!waParsedRows.length) {
+        toast("No structured case rows detected. Check that case numbers or 'vs' lines are present.", "err");
+      } else {
+        const myCnt = waParsedRows.filter(r => r.diaryMatchId || r.advMatch).length;
+        toast(myCnt ? `Found ${myCnt} of your case(s) in this Cause List!` : `Parsed ${waParsedRows.length} cause list row(s).`, "ok");
+      }
+    }
+
+    function refreshWhatsAppUI() {
+      const pill = document.getElementById("wa-listener-pill");
+      const btnEn = document.getElementById("btn-wa-enable-listener");
+      const inpG = document.getElementById("inp-wa-groups");
+      const inpA = document.getElementById("inp-wa-advocate");
+      const badge = document.getElementById("wa-unread-badge");
+      const inboxWrap = document.getElementById("wa-inbox-wrap");
+      const inboxList = document.getElementById("wa-inbox-list");
+
+      if (inpG && document.activeElement !== inpG) inpG.value = getLocalWaGroups();
+      if (inpA && document.activeElement !== inpA) inpA.value = getLocalWaAdvocateFilter();
+
+      let enabled = false;
+      if (window.AndroidBridge && typeof window.AndroidBridge.isWhatsAppListenerEnabled === "function") {
+        try { enabled = Boolean(window.AndroidBridge.isWhatsAppListenerEnabled()); } catch (e) {}
+      }
+      if (pill) {
+        pill.className = enabled ? "wa-pill-on" : "wa-pill-off";
+        pill.textContent = enabled ? "● Auto-Capture Active" : "○ Auto-Capture Off";
+      }
+      if (btnEn) {
+        btnEn.textContent = enabled ? "✓ Notification Access Enabled" : "🔔 Enable Group Auto-Capture";
+      }
+
+      let items = [];
+      if (window.AndroidBridge && typeof window.AndroidBridge.getWhatsAppInbox === "function") {
+        try { items = JSON.parse(window.AndroidBridge.getWhatsAppInbox() || "[]"); } catch (e) { items = []; }
+      }
+      if (badge) {
+        if (items.length > 0) {
+          badge.textContent = String(items.length);
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
+      }
+      if (inboxWrap && inboxList) {
+        if (!items.length) {
+          inboxWrap.classList.add("hidden");
+        } else {
+          inboxWrap.classList.remove("hidden");
+          inboxList.innerHTML = items.slice(0, 8).map(it => {
+            const snippet = String(it.text || "").slice(0, 140) + ((it.text || "").length > 140 ? "..." : "");
+            return `
+              <div class="wa-inbox-item">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;">
+                  <strong style="color:#14532d;">${esc(it.group || "WhatsApp Group")}</strong>
+                  <span class="m-sub" style="font-size:10.5px;">${esc(it.receivedAt || "")}</span>
+                </div>
+                <div class="m-sub" style="margin-bottom:6px;white-space:pre-line;">${esc(snippet)}</div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="btn-sync wa-use-inbox" data-id="${esc(it.id)}" style="font-size:11px;padding:4px 9px;background:#15803d;border-color:#15803d;color:#fff;">&#128269; Analyze &amp; Match</button>
+                  <button type="button" class="icon-btn wa-del-inbox" data-id="${esc(it.id)}" style="font-size:10.5px;padding:4px 8px;">Dismiss</button>
+                </div>
+              </div>`;
+          }).join("");
+
+          inboxList.querySelectorAll(".wa-use-inbox").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const found = items.find(x => x.id === btn.dataset.id);
+              if (found) handleWhatsAppCauseListPayload({
+                source: found.source || "WhatsApp Group",
+                title: found.group || "WhatsApp Cause List",
+                text: found.text || "",
+                receivedAt: found.receivedAt || ""
+              });
+            });
+          });
+          inboxList.querySelectorAll(".wa-del-inbox").forEach(btn => {
+            btn.addEventListener("click", () => {
+              if (window.AndroidBridge && typeof window.AndroidBridge.deleteWhatsAppInboxItem === "function") {
+                window.AndroidBridge.deleteWhatsAppInboxItem(btn.dataset.id);
+              }
+              refreshWhatsAppUI();
+            });
+          });
+        }
+      }
+    }
+
+    function handleWhatsAppCauseListPayload(payload) {
+      if (!payload || !payload.text) return;
+      if (typeof switchView === "function") switchView("diary");
+      const panel = document.getElementById("wa-causelist-panel");
+      if (panel) panel.classList.remove("hidden");
+      const meta = document.getElementById("wa-source-meta");
+      if (meta) meta.textContent = `Loaded from ${payload.source || "WhatsApp"} • ${payload.title || "Cause List"}${payload.receivedAt ? " (" + payload.receivedAt + ")" : ""}`;
+      const ta = document.getElementById("wa-raw-text");
+      if (ta) ta.value = payload.text;
+      runWhatsAppCauseListAnalysis();
+      if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    window.onWhatsAppCauseListBase64 = function(b64) {
+      try {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const jsonStr = new TextDecoder("utf-8").decode(bytes);
+        handleWhatsAppCauseListPayload(JSON.parse(jsonStr));
+      } catch (e) {
+        toast("Could not decode shared WhatsApp Cause List.", "err");
+      }
+    };
+
+    window.onWhatsAppInboxUpdated = function() {
+      refreshWhatsAppUI();
+    };
+
+    function initWhatsAppCauseListFeature() {
+      const panel = document.getElementById("wa-causelist-panel");
+      const bOpen = document.getElementById("btn-wa-open");
+      const bClose = document.getElementById("btn-wa-close");
+      const bSaveCfg = document.getElementById("btn-wa-save-cfg");
+      const bEnable = document.getElementById("btn-wa-enable-listener");
+      const bOpenWa = document.getElementById("btn-wa-open-app");
+      const bClearInbox = document.getElementById("btn-wa-clear-inbox");
+      const bPickPdf = document.getElementById("btn-wa-pick-pdf");
+      const bPickPhoto = document.getElementById("btn-wa-pick-photo");
+      const bAnalyze = document.getElementById("btn-wa-analyze");
+      const bClearText = document.getElementById("btn-wa-clear-text");
+      const bMine = document.getElementById("btn-wa-filter-mine");
+      const bAll = document.getElementById("btn-wa-filter-all");
+      const bConfirm = document.getElementById("btn-wa-sync-confirm");
+
+      if (bOpen && panel) bOpen.addEventListener("click", () => {
+        panel.classList.toggle("hidden");
+        if (!panel.classList.contains("hidden")) refreshWhatsAppUI();
+      });
+      if (bClose && panel) bClose.addEventListener("click", () => panel.classList.add("hidden"));
+
+      if (bSaveCfg) bSaveCfg.addEventListener("click", () => {
+        const gVal = (document.getElementById("inp-wa-groups")?.value || "").trim() || WA_DEFAULT_GROUPS;
+        const aVal = (document.getElementById("inp-wa-advocate")?.value || "").trim();
+        try {
+          localStorage.setItem(WA_GROUPS_KEY, gVal);
+          localStorage.setItem(WA_ADV_KEY, aVal);
+        } catch (e) {}
+        if (window.AndroidBridge && typeof window.AndroidBridge.setWatchedWhatsAppGroups === "function") {
+          window.AndroidBridge.setWatchedWhatsAppGroups(gVal);
+        }
+        scheduleAutoCloudBackup();
+        toast("Saved WhatsApp group watch list & advocate filter!", "ok");
+        if (waParsedRows.length) runWhatsAppCauseListAnalysis();
+      });
+
+      if (bEnable) bEnable.addEventListener("click", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.openNotificationListenerSettings === "function") {
+          window.AndroidBridge.openNotificationListenerSettings();
+        } else {
+          toast("Auto-Capture from WhatsApp notifications is available in the Android APK. On iPhone, copy & paste the WhatsApp Cause List here.", "ok");
+        }
+      });
+
+      if (bOpenWa) bOpenWa.addEventListener("click", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.openWhatsAppApp === "function") {
+          window.AndroidBridge.openWhatsAppApp();
+        } else {
+          window.open("https://wa.me/", "_blank");
+        }
+      });
+
+      if (bClearInbox) bClearInbox.addEventListener("click", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.clearWhatsAppInbox === "function") {
+          window.AndroidBridge.clearWhatsAppInbox();
+        }
+        refreshWhatsAppUI();
+        toast("WhatsApp Cause List inbox cleared.", "ok");
+      });
+
+      if (bPickPdf) bPickPdf.addEventListener("click", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.pickCauseListPdf === "function") {
+          window.AndroidBridge.pickCauseListPdf();
+        } else {
+          toast("Direct PDF OCR is available in the Android APK. On web/iPhone, copy text from the PDF and paste below.", "ok");
+        }
+      });
+
+      if (bPickPhoto) bPickPhoto.addEventListener("click", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.scanPaperDiaryGallery === "function") {
+          const prevCb = window.onPaperDiaryOcrBase64;
+          window.onPaperDiaryOcrBase64 = function(b64) {
+            window.onPaperDiaryOcrBase64 = prevCb;
+            try {
+              const bin = atob(b64);
+              const bytes = new Uint8Array(bin.length);
+              for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+              const txt = new TextDecoder("utf-8").decode(bytes);
+              handleWhatsAppCauseListPayload({ source: "Cause List Photo", title: "OCR Extracted", text: txt });
+            } catch (e) {}
+          };
+          window.AndroidBridge.scanPaperDiaryGallery();
+        } else {
+          toast("Offline Hindi + English photo OCR is available in the Android APK.", "ok");
+        }
+      });
+
+      if (bAnalyze) bAnalyze.addEventListener("click", runWhatsAppCauseListAnalysis);
+      if (bClearText) bClearText.addEventListener("click", () => {
+        const ta = document.getElementById("wa-raw-text");
+        if (ta) ta.value = "";
+        const meta = document.getElementById("wa-source-meta");
+        if (meta) meta.textContent = "";
+        waParsedRows = [];
+        renderWhatsAppMatchRows();
+      });
+
+      if (bMine) bMine.addEventListener("click", () => { waShowOnlyMine = true; renderWhatsAppMatchRows(); });
+      if (bAll) bAll.addEventListener("click", () => { waShowOnlyMine = false; renderWhatsAppMatchRows(); });
+
+      if (bConfirm) bConfirm.addEventListener("click", () => {
+        const selected = waParsedRows.filter(r => r.checked);
+        if (!selected.length) {
+          toast("Select at least one case to sync.", "err");
+          return;
+        }
+        let updatedCount = 0, addedCount = 0;
+        selected.forEach(r => {
+          const clTag = `WhatsApp Cause List${r.srNo ? " (Sr. #" + r.srNo + ")" : ""}`;
+          if (r.diaryMatchId) {
+            const existing = state.diaryCases.find(c => c.id === r.diaryMatchId);
+            if (existing) {
+              existing.nextDate = r.nextDate || existing.nextDate;
+              if (r.stage) existing.stage = r.stage;
+              if (r.court && !existing.court) existing.court = r.court;
+              const prevNotes = existing.notes || "";
+              if (!prevNotes.includes(clTag)) {
+                existing.notes = (prevNotes ? prevNotes + " | " : "") + clTag;
+              }
+              existing.lastSynced = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+              updatedCount++;
+              return;
+            }
+          }
+          state.diaryCases.push({
+            id: "wa_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            caseNo: (r.caseNo || "").trim() || "Cause List Case",
+            party: (r.party || "").trim() || "Listed Party",
+            court: (r.court || "").trim() || "Commissioner's Court, Varanasi",
+            section: "",
+            nextDate: r.nextDate || todayISO(),
+            stage: (r.stage || "").trim() || "Cause List Hearing",
+            notes: clTag,
+            lastSynced: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
+          });
+          addedCount++;
+        });
+        saveDiaryCases();
+        renderAll();
+        waParsedRows = [];
+        renderWhatsAppMatchRows();
+        toast(`Synced from WhatsApp Cause List: ${updatedCount} updated, ${addedCount} added!`, "ok");
+      });
+
+      refreshWhatsAppUI();
+    }
   </script>
 </body>
 </html>

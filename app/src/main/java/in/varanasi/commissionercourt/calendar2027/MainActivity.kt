@@ -9,13 +9,21 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ActivityInfo
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color as AndroidColor
+import android.graphics.pdf.PdfRenderer
+import android.os.ParcelFileDescriptor
+import com.google.android.gms.tasks.Tasks
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.print.PrintAttributes
 import android.print.PrintManager
+import android.Manifest
+import android.content.pm.PackageManager
+import android.provider.AlarmClock
 import android.provider.Settings
 import android.view.ViewGroup
 import android.view.WindowManager
@@ -39,6 +47,10 @@ import android.util.Base64
 import com.google.android.gms.auth.api.identity.AuthorizationRequest
 import com.google.android.gms.auth.api.identity.Identity
 import com.google.android.gms.common.api.Scope
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.devanagari.DevanagariTextRecognizerOptions
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.BufferedReader
@@ -159,6 +171,319 @@ class MainActivity : AppCompatActivity() {
     private var downloadReceiver: BroadcastReceiver? = null
     private var lastPausedAtMs: Long = 0L
     private var pendingCloudAction: ((String) -> Unit)? = null
+    private var pendingNotifAction: (() -> Unit)? = null
+    private var pendingScanPhotoUri: Uri? = null
+
+    private val scanCameraLauncher = registerForActivityResult(
+        ActivityResultContracts.TakePicture()
+    ) { ok ->
+        val uri = pendingScanPhotoUri
+        pendingScanPhotoUri = null
+        if (ok && uri != null) {
+            runPaperDiaryOcr(uri)
+        } else {
+            Toast.makeText(this, "Diary photo capture cancelled.", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private val scanGalleryLauncher = registerForActivityResult(
+        ActivityResultContracts.GetContent()
+    ) { uri ->
+        if (uri != null) {
+            runPaperDiaryOcr(uri)
+        }
+    }
+
+    private fun launchPaperDiaryCamera() {
+        try {
+            val scanFile = File(cacheDir, "paper_diary_scan.jpg")
+            val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", scanFile)
+            pendingScanPhotoUri = uri
+            scanCameraLauncher.launch(uri)
+        } catch (e: Exception) {
+            Toast.makeText(this, "Could not open camera: ${e.localizedMessage ?: "Use Gallery instead"}", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun runPaperDiaryOcr(uri: Uri) {
+        Toast.makeText(this, "Reading paper diary page offline (Hindi + English)...", Toast.LENGTH_SHORT).show()
+        try {
+            val image = InputImage.fromFilePath(this, uri)
+            val devaRecognizer = TextRecognition.getClient(DevanagariTextRecognizerOptions.Builder().build())
+            devaRecognizer.process(image)
+                .addOnSuccessListener { result ->
+                    val text = result.text.trim()
+                    if (text.isNotEmpty()) {
+                        deliverOcrTextToWeb(text)
+                    } else {
+                        val latinRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+                        latinRecognizer.process(image)
+                            .addOnSuccessListener { latRes ->
+                                deliverOcrTextToWeb(latRes.text.trim())
+                            }
+                            .addOnFailureListener {
+                                Toast.makeText(this, "Could not read text from image. Try a clearer photo.", Toast.LENGTH_LONG).show()
+                            }
+                    }
+                }
+                .addOnFailureListener { e ->
+                    Toast.makeText(this, "OCR failed: ${e.localizedMessage ?: "Try a clearer photo"}", Toast.LENGTH_LONG).show()
+                }
+        } catch (e: Exception) {
+            Toast.makeText(this, "Could not open image: ${e.localizedMessage ?: "Error"}", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun deliverOcrTextToWeb(rawText: String) {
+        if (rawText.isBlank()) {
+            Toast.makeText(this, "No readable text detected. Try better lighting or closer photo.", Toast.LENGTH_LONG).show()
+            return
+        }
+        val b64 = Base64.encodeToString(rawText.toByteArray(Charsets.UTF_8), Base64.NO_WRAP)
+        runOnUiThread {
+            webView?.evaluateJavascript(
+                "window.onPaperDiaryOcrBase64 && window.onPaperDiaryOcrBase64('$b64');",
+                null
+            )
+        }
+    }
+
+    private var pendingWhatsAppShareJson: String? = null
+    private var waBroadcastReceiver: BroadcastReceiver? = null
+
+    private val pickCauseListPdfLauncher = registerForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            extractTextFromPdfCauseList(uri, "Cause List PDF")
+        }
+    }
+
+    private fun registerWhatsAppInboxReceiver() {
+        waBroadcastReceiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                runOnUiThread {
+                    webView?.evaluateJavascript(
+                        "window.onWhatsAppInboxUpdated && window.onWhatsAppInboxUpdated();",
+                        null
+                    )
+                }
+            }
+        }
+        val filter = IntentFilter(WhatsAppCauseListListener.ACTION_WA_CAUSELIST_CAPTURED)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(waBroadcastReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            @Suppress("DEPRECATION")
+            registerReceiver(waBroadcastReceiver, filter)
+        }
+    }
+
+    private fun handleIncomingShareIntent(intent: Intent?) {
+        if (intent == null) return
+        val action = intent.action ?: return
+        val mime = intent.type ?: ""
+        when (action) {
+            Intent.ACTION_SEND -> {
+                when {
+                    mime.startsWith("text/") -> {
+                        val sharedText = intent.getStringExtra(Intent.EXTRA_TEXT)?.trim().orEmpty()
+                        val subject = intent.getStringExtra(Intent.EXTRA_SUBJECT)?.trim().orEmpty()
+                        if (sharedText.isNotEmpty()) {
+                            deliverWhatsAppCauseListToWeb(
+                                source = "WhatsApp Share (Text)",
+                                title = subject.ifEmpty { "Shared Cause List" },
+                                rawText = sharedText
+                            )
+                        }
+                    }
+                    mime == "application/pdf" || mime.endsWith("/pdf") -> {
+                        @Suppress("DEPRECATION")
+                        val uri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                            intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+                        } else {
+                            intent.getParcelableExtra(Intent.EXTRA_STREAM)
+                        }
+                        if (uri != null) {
+                            extractTextFromPdfCauseList(uri, "WhatsApp Share (PDF)")
+                        }
+                    }
+                    mime.startsWith("image/") -> {
+                        @Suppress("DEPRECATION")
+                        val uri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                            intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+                        } else {
+                            intent.getParcelableExtra(Intent.EXTRA_STREAM)
+                        }
+                        if (uri != null) {
+                            extractTextFromSharedImages(listOf(uri), "WhatsApp Share (Photo)")
+                        }
+                    }
+                }
+            }
+            Intent.ACTION_SEND_MULTIPLE -> {
+                if (mime.startsWith("image/")) {
+                    @Suppress("DEPRECATION")
+                    val uris = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java)
+                    } else {
+                        intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM)
+                    }
+                    if (!uris.isNullOrEmpty()) {
+                        extractTextFromSharedImages(uris.take(10), "WhatsApp Share (${uris.size} Photos)")
+                    }
+                }
+            }
+        }
+    }
+
+    private fun extractTextFromSharedImages(uris: List<Uri>, sourceLabel: String) {
+        Toast.makeText(this, "Reading Cause List image(s) offline (Hindi + English)...", Toast.LENGTH_SHORT).show()
+        lifecycleScope.launch(Dispatchers.IO) {
+            val sb = StringBuilder()
+            val devaRecognizer = TextRecognition.getClient(DevanagariTextRecognizerOptions.Builder().build())
+            val latinRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+            try {
+                for ((idx, uri) in uris.withIndex()) {
+                    try {
+                        val image = InputImage.fromFilePath(this@MainActivity, uri)
+                        var txt = Tasks.await(devaRecognizer.process(image)).text.trim()
+                        if (txt.isEmpty()) {
+                            txt = Tasks.await(latinRecognizer.process(image)).text.trim()
+                        }
+                        if (txt.isNotEmpty()) {
+                            if (uris.size > 1) sb.append("--- Page ${idx + 1} ---\n")
+                            sb.append(txt).append("\n")
+                        }
+                    } catch (_: Exception) {
+                    }
+                }
+            } finally {
+                try { devaRecognizer.close() } catch (_: Exception) {}
+                try { latinRecognizer.close() } catch (_: Exception) {}
+            }
+            val resultText = sb.toString().trim()
+            withContext(Dispatchers.Main) {
+                if (resultText.isNotEmpty()) {
+                    deliverWhatsAppCauseListToWeb(sourceLabel, "WhatsApp Cause List", resultText)
+                } else {
+                    Toast.makeText(this@MainActivity, "Could not read text from shared image(s).", Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+    }
+
+    private fun extractTextFromPdfCauseList(uri: Uri, sourceLabel: String) {
+        Toast.makeText(this, "Reading Cause List PDF offline (Hindi + English)...", Toast.LENGTH_LONG).show()
+        lifecycleScope.launch(Dispatchers.IO) {
+            val tmpPdf = File(cacheDir, "shared_causelist_${System.currentTimeMillis()}.pdf")
+            val sb = StringBuilder()
+            val devaRecognizer = TextRecognition.getClient(DevanagariTextRecognizerOptions.Builder().build())
+            val latinRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+            var pfd: ParcelFileDescriptor? = null
+            var renderer: PdfRenderer? = null
+            try {
+                contentResolver.openInputStream(uri)?.use { input ->
+                    FileOutputStream(tmpPdf).use { output -> input.copyTo(output) }
+                }
+                pfd = ParcelFileDescriptor.open(tmpPdf, ParcelFileDescriptor.MODE_READ_ONLY)
+                renderer = PdfRenderer(pfd)
+                val maxPages = minOf(renderer.pageCount, 12)
+                for (i in 0 until maxPages) {
+                    val page = renderer.openPage(i)
+                    try {
+                        val scale = 2
+                        val w = (page.width * scale).coerceIn(600, 2200)
+                        val h = (page.height * scale).coerceIn(800, 3200)
+                        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+                        try {
+                            val canvas = Canvas(bmp)
+                            canvas.drawColor(AndroidColor.WHITE)
+                            page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                            val inputImg = InputImage.fromBitmap(bmp, 0)
+                            var txt = Tasks.await(devaRecognizer.process(inputImg)).text.trim()
+                            if (txt.isEmpty()) {
+                                txt = Tasks.await(latinRecognizer.process(inputImg)).text.trim()
+                            }
+                            if (txt.isNotEmpty()) {
+                                sb.append("--- Page ${i + 1} ---\n").append(txt).append("\n")
+                            }
+                        } finally {
+                            bmp.recycle()
+                        }
+                    } finally {
+                        page.close()
+                    }
+                }
+            } catch (e: Exception) {
+                withContext(Dispatchers.Main) {
+                    Toast.makeText(this@MainActivity, "Could not read PDF: ${e.localizedMessage ?: "Unsupported file"}", Toast.LENGTH_LONG).show()
+                }
+            } finally {
+                try { renderer?.close() } catch (_: Exception) {}
+                try { pfd?.close() } catch (_: Exception) {}
+                try { tmpPdf.delete() } catch (_: Exception) {}
+                try { devaRecognizer.close() } catch (_: Exception) {}
+                try { latinRecognizer.close() } catch (_: Exception) {}
+            }
+            val resultText = sb.toString().trim()
+            withContext(Dispatchers.Main) {
+                if (resultText.isNotEmpty()) {
+                    deliverWhatsAppCauseListToWeb(sourceLabel, "Cause List PDF", resultText)
+                } else {
+                    Toast.makeText(this@MainActivity, "No readable text found in PDF.", Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+    }
+
+    private fun deliverWhatsAppCauseListToWeb(source: String, title: String, rawText: String) {
+        val payload = JSONObject().apply {
+            put("source", source)
+            put("title", title)
+            put("text", rawText)
+            put("receivedAt", SimpleDateFormat("dd MMM, hh:mm a", Locale.ENGLISH).format(Date()))
+        }.toString()
+        pendingWhatsAppShareJson = payload
+        val b64 = Base64.encodeToString(payload.toByteArray(Charsets.UTF_8), Base64.NO_WRAP)
+        runOnUiThread {
+            val wv = webView
+            if (wv != null) {
+                wv.evaluateJavascript(
+                    "window.onWhatsAppCauseListBase64 && window.onWhatsAppCauseListBase64('$b64');",
+                    null
+                )
+            }
+        }
+    }
+
+    private val notifPermLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        val act = pendingNotifAction
+        pendingNotifAction = null
+        if (granted) {
+            act?.invoke()
+        } else {
+            Toast.makeText(this, "Allow Notification permission to receive daily hearing reminders.", Toast.LENGTH_LONG).show()
+            webView?.evaluateJavascript("window.refreshAlarmUI && window.refreshAlarmUI();", null)
+        }
+    }
+
+    private fun ensureNotificationPermissionAndRun(action: () -> Unit) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val granted = ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+            if (!granted) {
+                pendingNotifAction = action
+                notifPermLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                return
+            }
+        }
+        action()
+    }
 
     private val driveAuthLauncher = registerForActivityResult(
         ActivityResultContracts.StartIntentSenderForResult()
@@ -208,6 +533,8 @@ class MainActivity : AppCompatActivity() {
         }
 
         registerApkDownloadReceiver()
+        registerWhatsAppInboxReceiver()
+        handleIncomingShareIntent(intent)
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
@@ -255,6 +582,12 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleIncomingShareIntent(intent)
+    }
+
     override fun onPause() {
         super.onPause()
         lastPausedAtMs = System.currentTimeMillis()
@@ -280,6 +613,7 @@ class MainActivity : AppCompatActivity() {
                 Toast.makeText(this, "Enable 'Allow from this source' for Rajaswa Mitra to install updates.", Toast.LENGTH_LONG).show()
             }
         }
+        webView?.evaluateJavascript("window.onWhatsAppInboxUpdated && window.onWhatsAppInboxUpdated();", null)
     }
 
     private fun applyScreenShield(enabled: Boolean) {
@@ -1167,6 +1501,10 @@ class MainActivity : AppCompatActivity() {
             try { unregisterReceiver(it) } catch (_: Exception) {}
         }
         downloadReceiver = null
+        waBroadcastReceiver?.let {
+            try { unregisterReceiver(it) } catch (_: Exception) {}
+        }
+        waBroadcastReceiver = null
         webView?.let { wv ->
             try {
                 (wv.parent as? ViewGroup)?.removeView(wv)
@@ -1242,11 +1580,11 @@ class MainActivity : AppCompatActivity() {
                 val pi = packageManager.getPackageInfo(packageName, 0)
                 val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
                 JSONObject().apply {
-                    put("versionName", pi.versionName ?: "9.2.1")
+                    put("versionName", pi.versionName ?: "9.5.0")
                     put("versionCode", code)
                 }.toString()
             } catch (_: Exception) {
-                """{"versionName":"9.2.1","versionCode":21}"""
+                """{"versionName":"9.5.0","versionCode":25}"""
             }
         }
 
@@ -1284,6 +1622,95 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun restoreCloudBackup(interactive: Boolean) {
             runOnUiThread { triggerCloudRestore(interactive) }
+        }
+
+        @JavascriptInterface
+        fun getHearingAlarmState(): String {
+            val p = getSharedPreferences(HearingAlarmScheduler.PREFS_ALARM, Context.MODE_PRIVATE)
+            return JSONObject().apply {
+                put("enabled", p.getBoolean(HearingAlarmScheduler.KEY_ENABLED, false))
+                put("hour", p.getInt(HearingAlarmScheduler.KEY_HOUR, 8))
+                put("minute", p.getInt(HearingAlarmScheduler.KEY_MINUTE, 30))
+            }.toString()
+        }
+
+        @JavascriptInterface
+        fun setHearingAlarmConfig(enabled: Boolean, hour: Int, minute: Int) {
+            runOnUiThread {
+                val applySave = {
+                    val p = getSharedPreferences(HearingAlarmScheduler.PREFS_ALARM, Context.MODE_PRIVATE)
+                    p.edit()
+                        .putBoolean(HearingAlarmScheduler.KEY_ENABLED, enabled)
+                        .putInt(HearingAlarmScheduler.KEY_HOUR, hour.coerceIn(0, 23))
+                        .putInt(HearingAlarmScheduler.KEY_MINUTE, minute.coerceIn(0, 59))
+                        .apply()
+                    HearingAlarmScheduler.ensureChannel(this@MainActivity)
+                    HearingAlarmScheduler.scheduleDailyAlarm(this@MainActivity)
+                    val hh = hour.coerceIn(0, 23)
+                    val mm = minute.coerceIn(0, 59).toString().padStart(2, '0')
+                    val ampm = if (hh >= 12) "PM" else "AM"
+                    val h12 = if (hh % 12 == 0) 12 else hh % 12
+                    Toast.makeText(
+                        this@MainActivity,
+                        if (enabled) "Daily Hearing Alarm ON ($h12:$mm $ampm)" else "Daily Hearing Alarm OFF",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    webView?.evaluateJavascript("window.refreshAlarmUI && window.refreshAlarmUI();", null)
+                }
+                if (enabled) ensureNotificationPermissionAndRun { applySave() } else applySave()
+            }
+        }
+
+        @JavascriptInterface
+        fun syncHearingAlarmsData(diaryJson: String) {
+            val p = getSharedPreferences(HearingAlarmScheduler.PREFS_ALARM, Context.MODE_PRIVATE)
+            p.edit().putString(HearingAlarmScheduler.KEY_DIARY_JSON, diaryJson).apply()
+            if (p.getBoolean(HearingAlarmScheduler.KEY_ENABLED, false)) {
+                HearingAlarmScheduler.scheduleDailyAlarm(this@MainActivity)
+            }
+        }
+
+        @JavascriptInterface
+        fun testHearingAlarmNow() {
+            runOnUiThread {
+                ensureNotificationPermissionAndRun {
+                    HearingAlarmScheduler.fireTodayCasesNotification(this@MainActivity, isTest = true)
+                    Toast.makeText(this@MainActivity, "Sent Hearing Alarm Notification!", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun scanPaperDiaryCamera() {
+            runOnUiThread { launchPaperDiaryCamera() }
+        }
+
+        @JavascriptInterface
+        fun scanPaperDiaryGallery() {
+            runOnUiThread {
+                try {
+                    scanGalleryLauncher.launch("image/*")
+                } catch (_: Exception) {
+                    Toast.makeText(this@MainActivity, "Could not open gallery.", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun setPhoneClockAlarm(title: String, hour: Int, minute: Int) {
+            runOnUiThread {
+                try {
+                    val intent = Intent(AlarmClock.ACTION_SET_ALARM).apply {
+                        putExtra(AlarmClock.EXTRA_MESSAGE, title.take(80))
+                        putExtra(AlarmClock.EXTRA_HOUR, hour.coerceIn(0, 23))
+                        putExtra(AlarmClock.EXTRA_MINUTES, minute.coerceIn(0, 59))
+                        putExtra(AlarmClock.EXTRA_SKIP_UI, false)
+                    }
+                    startActivity(intent)
+                } catch (_: Exception) {
+                    Toast.makeText(this@MainActivity, "Could not open phone Clock app.", Toast.LENGTH_SHORT).show()
+                }
+            }
         }
 
         @JavascriptInterface
@@ -1448,6 +1875,90 @@ class MainActivity : AppCompatActivity() {
             val out = pendingSyncJson
             pendingSyncJson = null
             return out
+        }
+
+        @JavascriptInterface
+        fun consumePendingWhatsAppShare(): String? {
+            val out = pendingWhatsAppShareJson
+            pendingWhatsAppShareJson = null
+            return out
+        }
+
+        @JavascriptInterface
+        fun isWhatsAppListenerEnabled(): Boolean {
+            return WhatsAppCauseListListener.isListenerEnabled(this@MainActivity)
+        }
+
+        @JavascriptInterface
+        fun openNotificationListenerSettings() {
+            runOnUiThread {
+                try {
+                    startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+                    Toast.makeText(
+                        this@MainActivity,
+                        "Enable 'Rajaswa Mitra' to auto-capture Cause Lists from your WhatsApp groups.",
+                        Toast.LENGTH_LONG
+                    ).show()
+                } catch (_: Exception) {
+                    Toast.makeText(this@MainActivity, "Open Android Settings -> Notification Access -> Rajaswa Mitra.", Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun getWatchedWhatsAppGroups(): String {
+            return WhatsAppCauseListListener.getWatchedGroups(this@MainActivity)
+        }
+
+        @JavascriptInterface
+        fun setWatchedWhatsAppGroups(csv: String?) {
+            WhatsAppCauseListListener.setWatchedGroups(this@MainActivity, csv ?: "")
+        }
+
+        @JavascriptInterface
+        fun getWhatsAppInbox(): String {
+            return WhatsAppCauseListListener.getInboxJson(this@MainActivity)
+        }
+
+        @JavascriptInterface
+        fun clearWhatsAppInbox() {
+            WhatsAppCauseListListener.clearInbox(this@MainActivity)
+        }
+
+        @JavascriptInterface
+        fun deleteWhatsAppInboxItem(id: String?) {
+            if (!id.isNullOrBlank()) {
+                WhatsAppCauseListListener.deleteInboxItem(this@MainActivity, id)
+            }
+        }
+
+        @JavascriptInterface
+        fun pickCauseListPdf() {
+            runOnUiThread {
+                try {
+                    pickCauseListPdfLauncher.launch(arrayOf("application/pdf"))
+                } catch (_: Exception) {
+                    Toast.makeText(this@MainActivity, "Could not open PDF file picker.", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun openWhatsAppApp() {
+            runOnUiThread {
+                try {
+                    val pm = packageManager
+                    val waIntent = pm.getLaunchIntentForPackage("com.whatsapp")
+                        ?: pm.getLaunchIntentForPackage("com.whatsapp.w4b")
+                    if (waIntent != null) {
+                        startActivity(waIntent)
+                    } else {
+                        Toast.makeText(this@MainActivity, "WhatsApp is not installed on this device.", Toast.LENGTH_SHORT).show()
+                    }
+                } catch (_: Exception) {
+                    Toast.makeText(this@MainActivity, "Could not open WhatsApp.", Toast.LENGTH_SHORT).show()
+                }
+            }
         }
     }
 
