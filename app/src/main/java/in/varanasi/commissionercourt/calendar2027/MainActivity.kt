@@ -1,5 +1,6 @@
 package `in`.varanasi.commissionercourt.calendar2027
 
+import android.accounts.Account
 import android.annotation.SuppressLint
 import android.app.DownloadManager
 import android.content.BroadcastReceiver
@@ -505,11 +506,14 @@ class MainActivity : AppCompatActivity() {
         val b64 = Base64.encodeToString(payload.toByteArray(Charsets.UTF_8), Base64.NO_WRAP)
         runOnUiThread {
             val wv = webView
-            if (wv != null) {
+            val cur = wv?.url ?: ""
+            if (wv != null && cur.startsWith("file:///android_asset/")) {
                 wv.evaluateJavascript(
                     "window.onWhatsAppCauseListBase64 && window.onWhatsAppCauseListBase64('$b64');",
                     null
                 )
+            } else if (wv != null) {
+                returnToHome()
             }
         }
     }
@@ -715,7 +719,7 @@ class MainActivity : AppCompatActivity() {
                     getSharedPreferences(PREFS_PRIVACY, Context.MODE_PRIVATE).edit()
                         .putString(KEY_GOOGLE_EMAIL, email)
                         .putString(KEY_GOOGLE_NAME, name)
-                        .apply()
+                        .commit()
                     Toast.makeText(this@MainActivity, "Signed in as $name — checking private Cloud Backup...", Toast.LENGTH_SHORT).show()
                     webView?.evaluateJavascript("window.refreshPrivacyUI && window.refreshPrivacyUI();", null)
                     triggerCloudRestore(interactive = true)
@@ -737,7 +741,7 @@ class MainActivity : AppCompatActivity() {
             .remove(KEY_GOOGLE_EMAIL)
             .remove(KEY_GOOGLE_NAME)
             .remove(KEY_LAST_CLOUD_SYNC)
-            .apply()
+            .commit()
         val credentialManager = CredentialManager.create(this)
         lifecycleScope.launch {
             try {
@@ -769,6 +773,7 @@ class MainActivity : AppCompatActivity() {
         }
         val authReq = AuthorizationRequest.builder()
             .setRequestedScopes(listOf(Scope(DRIVE_APPDATA_SCOPE)))
+            .setAccount(Account(email, "com.google"))
             .build()
         Identity.getAuthorizationClient(this)
             .authorize(authReq)
@@ -1455,7 +1460,31 @@ class MainActivity : AppCompatActivity() {
         }
 
         wv.setDownloadListener { url, userAgent, contentDisposition, mimetype, _ ->
-            if (url == null || !(url.startsWith("http://") || url.startsWith("https://"))) return@setDownloadListener
+            if (url == null) return@setDownloadListener
+            if (url.startsWith("blob:")) {
+                val safeName = URLUtil.guessFileName(url, contentDisposition, mimetype)
+                    .replace("'", "")
+                    .ifBlank { "WhatsApp_Cause_List.pdf" }
+                val safeMime = (mimetype ?: "application/pdf").replace("'", "")
+                val safeUrl = url.replace("'", "")
+                Toast.makeText(this, "Opening $safeName from WhatsApp...", Toast.LENGTH_SHORT).show()
+                val blobJs = "(function(){" +
+                    "fetch('$safeUrl').then(function(r){return r.blob();}).then(function(b){" +
+                    "  var fr=new FileReader();" +
+                    "  fr.onloadend=function(){" +
+                    "    var res=String(fr.result||'');" +
+                    "    var b64=res.indexOf(',')>=0?res.slice(res.indexOf(',')+1):res;" +
+                    "    if(window.AndroidBridge && window.AndroidBridge.receiveWhatsAppBlobFile){" +
+                    "      window.AndroidBridge.receiveWhatsAppBlobFile(b64,'$safeName',b.type||'$safeMime');" +
+                    "    }" +
+                    "  };" +
+                    "  fr.readAsDataURL(b);" +
+                    "}).catch(function(){});" +
+                    "})();"
+                wv.evaluateJavascript(blobJs, null)
+                return@setDownloadListener
+            }
+            if (!(url.startsWith("http://") || url.startsWith("https://"))) return@setDownloadListener
             try {
                 val fileName = URLUtil.guessFileName(url, contentDisposition, mimetype)
                 val req = DownloadManager.Request(Uri.parse(url)).apply {
@@ -1525,6 +1554,7 @@ class MainActivity : AppCompatActivity() {
                         view?.clearHistory()
                         clearHistoryOnNextLoad = false
                     }
+                    view?.evaluateJavascript("window.refreshPrivacyUI && window.refreshPrivacyUI();", null)
                 } else if (url != null) {
                     when {
                         url.contains("vaad.up.gov.in") -> {
@@ -1676,11 +1706,11 @@ class MainActivity : AppCompatActivity() {
                 val pi = packageManager.getPackageInfo(packageName, 0)
                 val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
                 JSONObject().apply {
-                    put("versionName", pi.versionName ?: "10.0.2")
+                    put("versionName", pi.versionName ?: "10.0.4")
                     put("versionCode", code)
                 }.toString()
             } catch (_: Exception) {
-                """{"versionName":"10.0.2","versionCode":30}"""
+                """{"versionName":"10.0.4","versionCode":32}"""
             }
         }
 
@@ -2084,6 +2114,33 @@ class MainActivity : AppCompatActivity() {
                 wv.loadUrl("https://web.whatsapp.com/")
             }
         }
+
+        @JavascriptInterface
+        fun receiveWhatsAppBlobFile(base64Data: String?, fileName: String?, mimeType: String?) {
+            if (base64Data.isNullOrBlank()) return
+            lifecycleScope.launch(Dispatchers.IO) {
+                try {
+                    val bytes = Base64.decode(base64Data, Base64.DEFAULT)
+                    val safeName = (fileName ?: "WhatsApp_Cause_List.pdf").replace(Regex("[^a-zA-Z0-9._-]"), "_")
+                    val outFile = File(cacheDir, "wa_blob_${System.currentTimeMillis()}_$safeName")
+                    FileOutputStream(outFile).use { it.write(bytes) }
+                    val mime = (mimeType ?: "").lowercase(Locale.ROOT)
+                    val isPdf = mime.contains("pdf") || safeName.lowercase(Locale.ROOT).endsWith(".pdf")
+                    val isImg = mime.startsWith("image/") || Regex("\.(jpg|jpeg|png|webp)$", RegexOption.IGNORE_CASE).containsMatchIn(safeName)
+                    withContext(Dispatchers.Main) {
+                        when {
+                            isPdf -> extractTextFromPdfCauseList(Uri.fromFile(outFile), "WhatsApp PDF: $safeName")
+                            isImg -> extractTextFromSharedImages(listOf(Uri.fromFile(outFile)), "WhatsApp Photo: $safeName")
+                            else -> Toast.makeText(this@MainActivity, "Saved $safeName", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                } catch (e: Exception) {
+                    withContext(Dispatchers.Main) {
+                        Toast.makeText(this@MainActivity, "Could not open WhatsApp file: ${e.localizedMessage ?: "Error"}", Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+        }
     }
 
     private fun captureDateFromVaadPage() {
@@ -2258,6 +2315,8 @@ class MainActivity : AppCompatActivity() {
             "    document.body.classList.toggle('rm-wa-chat', mode==='chat');" +
             "    document.body.classList.toggle('rm-wa-list', mode==='list');" +
             "    children.forEach(function(ch){" +
+            "      var isRail=(ch!==p.sidePane && ch!==p.mainPane && ch.offsetWidth>0 && ch.offsetWidth<95);" +
+            "      if(isRail){ ch.style.setProperty('display','none','important'); return; }" +
             "      if(mode==='chat'){" +
             "        if(ch===p.mainPane){" +
             "          ch.style.setProperty('display','flex','important');" +
@@ -2265,7 +2324,7 @@ class MainActivity : AppCompatActivity() {
             "          ch.style.setProperty('max-width','100vw','important');" +
             "          ch.style.setProperty('min-width','0','important');" +
             "          ch.style.setProperty('flex','1 1 100vw','important');" +
-            "        } else {" +
+            "        } else if(ch===p.sidePane){" +
             "          ch.style.setProperty('display','none','important');" +
             "        }" +
             "      } else {" +
@@ -2275,7 +2334,7 @@ class MainActivity : AppCompatActivity() {
             "          ch.style.setProperty('max-width','100vw','important');" +
             "          ch.style.setProperty('min-width','0','important');" +
             "          ch.style.setProperty('flex','1 1 100vw','important');" +
-            "        } else {" +
+            "        } else if(ch===p.mainPane){" +
             "          ch.style.setProperty('display','none','important');" +
             "        }" +
             "      }" +
@@ -2285,7 +2344,7 @@ class MainActivity : AppCompatActivity() {
             "        var box=el.closest('div'); if(box && box.offsetHeight < 90) box.style.display='none';" +
             "      }" +
             "    });" +
-            "    window.scrollTo(0,0);" +
+            "    if(window.__rmWaLastMode!==mode){ window.__rmWaLastMode=mode; window.scrollTo(0,0); }" +
             "  };" +
             "  document.addEventListener('click',function(ev){" +
             "    if(ev.target && ev.target.closest && ev.target.closest('#side [role=\"listitem\"], #side [role=\"row\"], #pane-side [role=\"listitem\"], #pane-side [role=\"row\"]')){" +
