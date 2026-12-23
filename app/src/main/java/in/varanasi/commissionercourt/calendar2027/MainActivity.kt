@@ -48,7 +48,9 @@ import com.google.android.gms.auth.api.identity.AuthorizationRequest
 import com.google.android.gms.auth.api.identity.Identity
 import com.google.android.gms.common.api.Scope
 import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.Text
 import com.google.mlkit.vision.text.TextRecognition
+import kotlin.math.abs
 import com.google.mlkit.vision.text.devanagari.DevanagariTextRecognizerOptions
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import kotlinx.coroutines.Dispatchers
@@ -205,6 +207,61 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Reconstructs true horizontal table rows from ML Kit Text.Line bounding boxes
+     * so multi-column court cause list PDFs & paper diary tables keep Sr. No.,
+     * Case No., Party Names, and Advocate Names aligned on the same row.
+     */
+    private fun extractTableAwareText(visionText: Text): String {
+        data class LineItem(val text: String, val left: Int, val yCenter: Float, val height: Int)
+        val items = mutableListOf<LineItem>()
+        for (block in visionText.textBlocks) {
+            for (line in block.lines) {
+                val t = line.text.trim()
+                val box = line.boundingBox
+                if (t.isNotEmpty() && box != null) {
+                    val yc = (box.top + box.bottom) / 2f
+                    val h = (box.bottom - box.top).coerceAtLeast(10)
+                    items.add(LineItem(t, box.left, yc, h))
+                }
+            }
+        }
+        if (items.isEmpty()) return visionText.text.trim()
+
+        items.sortWith(compareBy<LineItem> { it.yCenter }.thenBy { it.left })
+
+        data class RowCluster(val cells: MutableList<LineItem>, var avgY: Float, var avgH: Float)
+        val rows = mutableListOf<RowCluster>()
+        for (it in items) {
+            var placed = false
+            for (r in rows.asReversed()) {
+                val tol = maxOf(14f, r.avgH * 0.65f)
+                if (abs(it.yCenter - r.avgY) <= tol) {
+                    r.cells.add(it)
+                    val n = r.cells.size
+                    r.avgY = ((r.avgY * (n - 1)) + it.yCenter) / n
+                    r.avgH = ((r.avgH * (n - 1)) + it.height) / n
+                    placed = true
+                    break
+                }
+                if (it.yCenter - r.avgY > tol * 2.5f) break
+            }
+            if (!placed) {
+                rows.add(RowCluster(mutableListOf(it), it.yCenter, it.height.toFloat()))
+            }
+        }
+
+        val sb = StringBuilder()
+        for (r in rows) {
+            r.cells.sortBy { it.left }
+            val lineStr = r.cells.joinToString(" | ") { it.text }
+            if (lineStr.isNotBlank()) {
+                sb.append(lineStr).append("\n")
+            }
+        }
+        return sb.toString().trim()
+    }
+
     private fun runPaperDiaryOcr(uri: Uri) {
         Toast.makeText(this, "Reading paper diary page offline (Hindi + English)...", Toast.LENGTH_SHORT).show()
         try {
@@ -212,14 +269,14 @@ class MainActivity : AppCompatActivity() {
             val devaRecognizer = TextRecognition.getClient(DevanagariTextRecognizerOptions.Builder().build())
             devaRecognizer.process(image)
                 .addOnSuccessListener { result ->
-                    val text = result.text.trim()
+                    val text = extractTableAwareText(result)
                     if (text.isNotEmpty()) {
                         deliverOcrTextToWeb(text)
                     } else {
                         val latinRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
                         latinRecognizer.process(image)
                             .addOnSuccessListener { latRes ->
-                                deliverOcrTextToWeb(latRes.text.trim())
+                                deliverOcrTextToWeb(extractTableAwareText(latRes))
                             }
                             .addOnFailureListener {
                                 Toast.makeText(this, "Could not read text from image. Try a clearer photo.", Toast.LENGTH_LONG).show()
@@ -347,9 +404,9 @@ class MainActivity : AppCompatActivity() {
                 for ((idx, uri) in uris.withIndex()) {
                     try {
                         val image = InputImage.fromFilePath(this@MainActivity, uri)
-                        var txt = Tasks.await(devaRecognizer.process(image)).text.trim()
+                        var txt = extractTableAwareText(Tasks.await(devaRecognizer.process(image)))
                         if (txt.isEmpty()) {
-                            txt = Tasks.await(latinRecognizer.process(image)).text.trim()
+                            txt = extractTableAwareText(Tasks.await(latinRecognizer.process(image)))
                         }
                         if (txt.isNotEmpty()) {
                             if (uris.size > 1) sb.append("--- Page ${idx + 1} ---\n")
@@ -401,9 +458,9 @@ class MainActivity : AppCompatActivity() {
                             canvas.drawColor(AndroidColor.WHITE)
                             page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
                             val inputImg = InputImage.fromBitmap(bmp, 0)
-                            var txt = Tasks.await(devaRecognizer.process(inputImg)).text.trim()
+                            var txt = extractTableAwareText(Tasks.await(devaRecognizer.process(inputImg)))
                             if (txt.isEmpty()) {
-                                txt = Tasks.await(latinRecognizer.process(inputImg)).text.trim()
+                                txt = extractTableAwareText(Tasks.await(latinRecognizer.process(inputImg)))
                             }
                             if (txt.isNotEmpty()) {
                                 sb.append("--- Page ${i + 1} ---\n").append(txt).append("\n")
@@ -1580,11 +1637,11 @@ class MainActivity : AppCompatActivity() {
                 val pi = packageManager.getPackageInfo(packageName, 0)
                 val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
                 JSONObject().apply {
-                    put("versionName", pi.versionName ?: "9.5.0")
+                    put("versionName", pi.versionName ?: "9.5.1")
                     put("versionCode", code)
                 }.toString()
             } catch (_: Exception) {
-                """{"versionName":"9.5.0","versionCode":25}"""
+                """{"versionName":"9.5.1","versionCode":26}"""
             }
         }
 

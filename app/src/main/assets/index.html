@@ -774,8 +774,13 @@
     .bulk-import-box.hidden { display: none; }
     .wa-box {
       background: #f0fdf4; border: 1.5px dashed #16a34a; border-radius: 14px;
-      padding: 12px; margin-bottom: 12px;
+      padding: 11px; margin-bottom: 12px; max-width: 100%; overflow-x: hidden; box-sizing: border-box;
     }
+    .wa-box *, .wa-row-card * { box-sizing: border-box; max-width: 100%; }
+    .wa-box input, .wa-box textarea { min-width: 0; width: 100%; }
+    .wa-cfg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-bottom: 8px; }
+    .wa-card-grid2 { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 5px; margin-bottom: 5px; }
+    .wa-card-grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 5px; }
     .wa-box.hidden { display: none; }
     .wa-pill-on {
       display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800;
@@ -1029,7 +1034,7 @@
             </p>
 
             <div style="background:#fff;border:1px solid #bbf7d0;border-radius:10px;padding:9px;margin-bottom:8px;">
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:8px;">
+              <div class="wa-cfg-grid">
                 <div>
                   <label class="m-sub" style="display:block;font-weight:700;margin-bottom:2px;color:#14532d;">Subscribed WhatsApp Group Names (comma-separated)</label>
                   <input id="inp-wa-groups" type="text" placeholder="e.g., Commissioner Court Cause List, Varanasi Bar, वाद सूची" style="width:100%;font-size:12px;">
@@ -1064,8 +1069,11 @@
             <textarea id="wa-raw-text" rows="4" style="width:100%;font-size:12px;margin-bottom:6px;" placeholder="Shared or auto-captured WhatsApp Cause List text appears here automatically — or paste today's WhatsApp Cause List message here to instantly find &amp; sync your cases."></textarea>
 
             <div id="wa-match-wrap" class="hidden">
+              <div style="margin-bottom:6px;">
+                <input id="inp-wa-search" type="search" placeholder="&#128269; Search Case No., Party, or Advocate in this Cause List..." style="width:100%;font-size:12px;padding:7px 10px;border-radius:9px;border:1px solid #86efac;background:#fff;">
+              </div>
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-                <div id="wa-match-summary" style="font-size:12px;font-weight:800;color:#14532d;"></div>
+                <div id="wa-match-summary" style="font-size:12px;font-weight:800;color:#14532d;word-break:break-word;"></div>
                 <div style="display:flex;gap:4px;">
                   <button id="btn-wa-filter-mine" type="button" class="icon-btn" style="font-size:11px;padding:3px 8px;background:#15803d;color:#fff;border-color:#15803d;">My Matches Only</button>
                   <button id="btn-wa-filter-all" type="button" class="icon-btn" style="font-size:11px;padding:3px 8px;">All Rows</button>
@@ -2699,7 +2707,7 @@
     }
 
 
-    const APP_VERSION_DEFAULT = "9.5.0";
+    const APP_VERSION_DEFAULT = "9.5.1";
     const APP_BUILD_DEFAULT = 24;
     const REPO_KEY = "ccv_update_repo_v1";
     // Tip for developer: you can replace the empty string below with your "username/repo-name" before building so all users have it pre-filled!
@@ -3679,7 +3687,7 @@
       }
     });
 
-    /* ========= WHATSAPP COURT CAUSE LIST SYNC (v9.5.0) ========= */
+    /* ========= WHATSAPP COURT CAUSE LIST SYNC (v9.5.1) ========= */
     const WA_GROUPS_KEY = "rm_wa_groups_v1";
     const WA_ADV_KEY = "rm_wa_adv_filter_v1";
     const WA_DEFAULT_GROUPS = "Cause List, Commissioner Court, Revenue Court, Varanasi, वाद सूची, High Court";
@@ -3750,62 +3758,114 @@
       return todayISO();
     }
 
+    let waSearchQuery = "";
+
     function parseWhatsAppCauseListText(rawText) {
       const defaultDate = extractCauseListDateFromHeader(rawText);
-      const lines = String(rawText || "").split(/\r?\n/).map(l => l.trim()).filter(l => l.length >= 4);
+      const lines = String(rawText || "").split(/\r?\n/).map(l => l.trim()).filter(l => l.length >= 2);
       const rows = [];
       let detectedCourt = "Commissioner's Court, Varanasi";
       const courtHintRe = /(commissioner|board of revenue|collector|sub.?divisional|sdm|tehsildar|additional commissioner|आयुक्त|राजस्व परिषद|जिलाधिकारी|उपजिलाधिकारी|तहसीलदार)/i;
-      const caseNoRe = /\b([CTD]20\d{12,18}|(?:appeal|rev|revision|case|suit|misc|writ|stay|वाद|अपील|निगरानी)\s*(?:no\.?|संख्या)?\s*[:#-]?\s*\d{1,6}\s*[\/-]\s*(?:19|20)?\d{2,4}|\d{1,5}\s*\/\s*(?:20\d{2}|\d{2}))\b/i;
+      // Match UP Revenue Court Hindi/English case prefixes + number/year (e.g. अ0 1063/2023, नि0 2033/2024, Appeal 45/2026, C202414000001234)
+      const caseNoRe = /(?:(?:अपील|निगरानी|पुनर्स्थापन|वाद|अ[0०.]|नि[0०.]|पु[0०.]|वा[0०.]|appeal|rev\.?|revision|case|suit|misc\.?|writ|stay)\s*(?:no\.?|सं[0०.]?|संख्या)?\s*[:#-]?\s*)?(?:[CTD]20\d{12,18}|\d{1,5}\s*\/\s*(?:19|20)\d{2}|\d{1,5}\s*\/\s*\d{2})\b/i;
       const vsRe = /\b(?:vs\.?|v\/s|versus)\b|बनाम/i;
       const dateRe = /\b(0?[1-9]|[12][0-9]|3[01])[\/.-](0?[1-9]|1[012])[\/.-](20[2-9][0-9])\b/;
+      const headerNoiseRe = /^(?:क्र[0०.\s]|क्रम|वाद\s*संख्या|पक्षकार|अधिवक्ता|sr\.?\s*no|sl\.?\s*no|case\s*no|party\s*name|cause\s*list|वाद\s*सूची)/i;
 
       for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
         if (/^---\s*Page\s+\d+\s*---$/i.test(line)) continue;
-        if (courtHintRe.test(line) && line.length < 95 && !caseNoRe.test(line) && !vsRe.test(line)) {
-          detectedCourt = line.replace(/^court\s*[:\-]\s*/i, "").trim();
+        if (headerNoiseRe.test(line) && !caseNoRe.test(line)) continue;
+        if (courtHintRe.test(line) && line.length < 110 && !caseNoRe.test(line) && !vsRe.test(line)) {
+          detectedCourt = line.replace(/^court\s*[:\-]\s*/i, "").replace(/\|/g, " ").trim();
           continue;
         }
-        const srMatch = line.match(/^(\d{1,3})\s*[.)\-:]\s*(.+)$/);
+
         const hasCaseNo = caseNoRe.test(line);
         const hasVs = vsRe.test(line);
-        const hasPipe = line.includes("|") || line.includes("\t");
-        if (!hasCaseNo && !hasVs && !hasPipe && !srMatch) continue;
-        if (srMatch && !hasCaseNo && !hasVs && line.length < 14) continue;
 
-        let srNo = srMatch ? srMatch[1] : "";
-        let working = srMatch ? srMatch[2] : line;
-        // Merge next line if it looks like a continuation (party name or advocate) without its own Sr No or Case No
-        if (i + 1 < lines.length) {
-          const nxt = lines[i + 1];
-          if (!/^(\d{1,3})\s*[.)\-:]/.test(nxt) && !caseNoRe.test(nxt) && (vsRe.test(nxt) || matchesAdvocateFilter(nxt))) {
-            working += " | " + nxt;
-            i++;
+        // If this line has NO case number, it might be a wrapped continuation of the previous row's party/advocate name
+        if (!hasCaseNo && rows.length > 0) {
+          const prev = rows[rows.length - 1];
+          const cleanCont = line.replace(/\|/g, " ").replace(/\s{2,}/g, " ").trim();
+          if (cleanCont.length >= 3 && !/^\d{1,3}$/.test(cleanCont) && (hasVs || prev.party === "Listed Case" || prev.party.length < 28 || matchesAdvocateFilter(cleanCont))) {
+            prev.party = prev.party === "Listed Case" ? cleanCont : (prev.party + " " + cleanCont).trim();
+            prev.rawLine += " " + cleanCont;
+            if (!prev.diaryMatchId) {
+              const dm = findDiaryMatchForRow(prev.caseNo, prev.party, prev.rawLine);
+              if (dm) { prev.diaryMatchId = dm.id; prev.diaryMatchNo = dm.caseNo; prev.checked = true; }
+            }
+            if (!prev.advMatch && matchesAdvocateFilter(prev.rawLine)) {
+              prev.advMatch = true; prev.checked = true;
+            }
+            continue;
           }
         }
 
-        const cMatch = working.match(caseNoRe);
-        let caseNo = cMatch ? cMatch[0].trim() : "";
-        const dMatch = working.match(dateRe);
-        const nextDate = dMatch
-          ? `${dMatch[3]}-${String(dMatch[2]).padStart(2, "0")}-${String(dMatch[1]).padStart(2, "0")}`
-          : defaultDate;
+        if (!hasCaseNo && !hasVs) continue;
 
-        let party = working;
-        if (caseNo) party = party.replace(caseNo, " ");
-        if (dMatch) party = party.replace(dMatch[0], " ");
-        party = party.replace(/\s*\|\s*/g, " — ").replace(/\s{2,}/g, " ").replace(/^[-–—:,\s]+|[-–—:,\s]+$/g, "").trim();
+        // Parse pipe-separated columns from table-aware OCR
+        const cols = line.split("|").map(c => c.trim()).filter(Boolean);
+        let srNo = "";
+        let caseNo = "";
+        let partyParts = [];
+        let stage = "Cause List Hearing";
+        let nextDate = defaultDate;
+
+        const dMatchAll = line.match(dateRe);
+        if (dMatchAll) {
+          nextDate = `${dMatchAll[3]}-${String(dMatchAll[2]).padStart(2, "0")}-${String(dMatchAll[1]).padStart(2, "0")}`;
+        }
+
+        if (cols.length >= 2) {
+          cols.forEach((col, cIdx) => {
+            if (cIdx === 0 && /^\d{1,3}[.)]?$/.test(col)) {
+              srNo = col.replace(/[.)]/g, "");
+              return;
+            }
+            const cm = col.match(caseNoRe);
+            if (!caseNo && cm) {
+              caseNo = cm[0].replace(/\s+/g, " ").trim();
+              const rem = col.replace(cm[0], " ").replace(/^[-–—:,\s]+|[-–—:,\s]+$/g, "").trim();
+              if (rem.length >= 3 && !/^(?:अ[0०.]|नि[0०.]|पु[0०.]|वा[0०.])$/i.test(rem)) {
+                partyParts.push(rem);
+              }
+              return;
+            }
+            if (dateRe.test(col) && col.length <= 14) return;
+            if (/^(?:अ[0०.]|नि[0०.]|पु[0०.]|वा[0०.])$/i.test(col)) {
+              if (caseNo && !caseNo.includes(col)) caseNo = col + " " + caseNo;
+              return;
+            }
+            partyParts.push(col);
+          });
+        } else {
+          const srMatch = line.match(/^(\d{1,3})\s*[.)\-:]\s*(.+)$/);
+          let working = srMatch ? srMatch[2] : line;
+          if (srMatch) srNo = srMatch[1];
+          const cm = working.match(caseNoRe);
+          if (cm) {
+            caseNo = cm[0].replace(/\s+/g, " ").trim();
+            working = working.replace(cm[0], " ");
+          }
+          if (dMatchAll) working = working.replace(dMatchAll[0], " ");
+          const cleaned = working.replace(/^[-–—:,\s]+|[-–—:,\s]+$/g, "").replace(/\s{2,}/g, " ").trim();
+          if (cleaned && !/^(?:अ[0०.]|नि[0०.]|पु[0०.]|वा[0०.])$/i.test(cleaned)) {
+            partyParts.push(cleaned);
+          }
+        }
+
+        let party = partyParts.join(" — ").replace(/\s{2,}/g, " ").trim();
         if (!caseNo && !party) continue;
 
-        const diaryMatch = findDiaryMatchForRow(caseNo, party, working);
-        const advMatch = matchesAdvocateFilter(working);
-        let stage = "Cause List Hearing";
-        if (/argument|बहस/i.test(working)) stage = "Arguments / बहस";
-        else if (/admission|ग्राह्यता/i.test(working)) stage = "Admission";
-        else if (/stay|स्थगन/i.test(working)) stage = "Stay Hearing";
-        else if (/order|आदेश/i.test(working)) stage = "Orders / आदेश";
-        else if (/evidence|साक्ष्य/i.test(working)) stage = "Evidence / साक्ष्य";
+        if (/argument|बहस/i.test(line)) stage = "Arguments / बहस";
+        else if (/admission|ग्राह्यता/i.test(line)) stage = "Admission";
+        else if (/stay|स्थगन/i.test(line)) stage = "Stay Hearing";
+        else if (/order|आदेश/i.test(line)) stage = "Orders / आदेश";
+        else if (/evidence|साक्ष्य/i.test(line)) stage = "Evidence / साक्ष्य";
+
+        const diaryMatch = findDiaryMatchForRow(caseNo, party, line);
+        const advMatch = matchesAdvocateFilter(line);
 
         rows.push({
           srNo,
@@ -3814,6 +3874,7 @@
           court: diaryMatch ? (diaryMatch.court || detectedCourt) : detectedCourt,
           nextDate,
           stage,
+          rawLine: line,
           diaryMatchId: diaryMatch ? diaryMatch.id : null,
           diaryMatchNo: diaryMatch ? diaryMatch.caseNo : "",
           advMatch,
@@ -3821,7 +3882,6 @@
         });
       }
 
-      // Sort: My Diary Matches first, then Advocate Name Matches, then rest
       rows.sort((a, b) => {
         const sa = a.diaryMatchId ? 2 : (a.advMatch ? 1 : 0);
         const sb = b.diaryMatchId ? 2 : (b.advMatch ? 1 : 0);
@@ -3855,37 +3915,40 @@
         bAll.style.color = !waShowOnlyMine ? "#fff" : "";
       }
 
-      sum.textContent = `Parsed ${waParsedRows.length} cause list row(s) — ${diaryCount} matched in My Diary, ${myCount - diaryCount} matched your Name.`;
+      const q = (waSearchQuery || "").trim().toLowerCase();
       const visible = waParsedRows
         .map((r, idx) => ({ r, idx }))
-        .filter(x => !waShowOnlyMine || x.r.diaryMatchId || x.r.advMatch);
+        .filter(x => (!waShowOnlyMine || x.r.diaryMatchId || x.r.advMatch) &&
+          (!q || (x.r.caseNo + " " + x.r.party + " " + x.r.court + " " + (x.r.rawLine || "")).toLowerCase().includes(q)));
+
+      sum.textContent = `Parsed ${waParsedRows.length} row(s) • ${diaryCount} in My Diary • ${myCount - diaryCount} Name match${q ? " • Showing " + visible.length : ""}`;
 
       if (!visible.length) {
-        list.innerHTML = `<div class="m-sub" style="padding:8px;">No direct matches found. Tap <strong>All Rows</strong> to review and pick cases manually.</div>`;
+        list.innerHTML = `<div class="m-sub" style="padding:8px;">No matching rows found. Clear search or tap <strong>All Rows</strong>.</div>`;
         return;
       }
 
       list.innerHTML = visible.map(({ r, idx }) => {
         const cls = r.diaryMatchId ? "matched-diary" : (r.advMatch ? "matched-adv" : "");
         const badge = r.diaryMatchId
-          ? `<span style="background:#15803d;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;">&#9989; IN MY DIARY (Will Update)</span>`
+          ? `<span style="background:#15803d;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;">&#9989; IN MY DIARY</span>`
           : (r.advMatch
-            ? `<span style="background:var(--saffron);color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;">&#9878; MY NAME MATCH (Add New)</span>`
-            : `<span style="background:#e2e8f0;color:#334155;font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px;">Cause List Row</span>`);
+            ? `<span style="background:var(--saffron);color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;">&#9878; MY NAME MATCH</span>`
+            : `<span style="background:#e2e8f0;color:#334155;font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px;">Cause List</span>`);
         return `
           <div class="wa-row-card ${cls}" data-wa-idx="${idx}">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;flex-wrap:wrap;">
               <label style="display:flex;align-items:center;gap:6px;font-weight:800;cursor:pointer;">
-                <input type="checkbox" class="wa-chk" ${r.checked ? "checked" : ""}>
+                <input type="checkbox" class="wa-chk" style="width:auto;" ${r.checked ? "checked" : ""}>
                 ${r.srNo ? `<span>Sr. #${esc(r.srNo)}</span>` : `<span>Case</span>`}
               </label>
               ${badge}
             </div>
-            <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:5px;margin-bottom:5px;">
-              <input type="text" class="wa-cno" value="${esc(r.caseNo)}" placeholder="Case No." style="font-size:11.5px;padding:4px 6px;">
-              <input type="text" class="wa-party" value="${esc(r.party)}" placeholder="Party Name" style="font-size:11.5px;padding:4px 6px;">
+            <div class="wa-card-grid2">
+              <input type="text" class="wa-cno" value="${esc(r.caseNo)}" placeholder="Case No." style="font-size:11.5px;padding:5px 6px;">
+              <input type="text" class="wa-party" value="${esc(r.party)}" placeholder="Party Name" style="font-size:11.5px;padding:5px 6px;">
             </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;">
+            <div class="wa-card-grid3">
               <input type="date" class="wa-date" value="${esc(r.nextDate)}" style="font-size:11px;padding:4px 6px;">
               <input type="text" class="wa-stage" value="${esc(r.stage)}" placeholder="Stage" style="font-size:11px;padding:4px 6px;">
               <input type="text" class="wa-court" value="${esc(r.court)}" placeholder="Court" style="font-size:11px;padding:4px 6px;">
@@ -4131,6 +4194,8 @@
         renderWhatsAppMatchRows();
       });
 
+      const inpWaSearch = document.getElementById("inp-wa-search");
+      if (inpWaSearch) inpWaSearch.addEventListener("input", e => { waSearchQuery = e.target.value || ""; renderWhatsAppMatchRows(); });
       if (bMine) bMine.addEventListener("click", () => { waShowOnlyMine = true; renderWhatsAppMatchRows(); });
       if (bAll) bAll.addEventListener("click", () => { waShowOnlyMine = false; renderWhatsAppMatchRows(); });
 
