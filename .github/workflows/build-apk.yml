@@ -50,5 +50,5 @@ jobs:
         with:
           tag_name: v${{ steps.ver.outputs.version }}
           name: Rajaswa Mitra v${{ steps.ver.outputs.version }}
-          body: "Signed release APK for Commissioner's Court Varanasi App (Goodwill Initiative by Adv. Rahul Sharma, Chamber No. 25, Commissioner's Court, Varanasi | Mob. +91 9807394432). Installs seamlessly over previous signed releases without losing Case Diary data."
+          body: "Signed release APK for Commissioner's Court Varanasi App (Goodwill Initiative by Adv. Rahul Sharma, Chamber No. 25, Commissioner's Court, Varanasi | Mob. +91 9807394432 | LinkedIn: https://www.linkedin.com/in/advrahulsharma). Installs seamlessly over previous signed releases without losing Case Diary data."
           files: Rajaswa-Mitra-v${{ steps.ver.outputs.version }}.apk

@@ -1,6 +1,6 @@
 # Commissioner's Court Varanasi 2027 (v3.0) — Android App Project
 
-**Goodwill Initiative by Adv. Rahul Sharma, Chamber No. 25, Commissioner's Court, Varanasi • Mob. +91 9807394432**
+**[Goodwill Initiative by Adv. Rahul Sharma, Chamber No. 25, Commissioner's Court, Varanasi • Mob. +91 9807394432](https://www.linkedin.com/in/advrahulsharma)**
 
 Complete Android WebView project bundling:
 - **Interactive 2027 Court Calendar (Offline)**: Month & Year views, Hearing Diary notes, up to 3 DM Varanasi Local Holidays, `.ics` export
@@ -21,3 +21,8 @@ Complete Android WebView project bundling:
 2. Wait for Gradle Sync to finish.
 3. Click **Build -> Build Bundle(s) / APK(s) -> Build APK(s)**.
 4. Your installable APK will be saved at `app/build/outputs/apk/debug/app-debug.apk`.
+
+## ✨ Built-in Gemini AI Legal Assistant (v10.2.2)
+- Dedicated **Gemini AI** tab and bottom-navigation shortcut tailored for UP Revenue Code 2006, UPRC Rules 2016, CPC 1908, and Limitation Act 1963.
+- **Bring Your Own Free API Key (BYOK)**: Zero hardcoded keys; each advocate saves their own free Google AI Studio key locally on-device.
+- Attach any case from **Case Diary** directly into Gemini AI for drafting appeals, delay condonation applications, stay grounds, or Hindi *Prarthana Patras*.

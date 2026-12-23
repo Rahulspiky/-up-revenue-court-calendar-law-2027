@@ -506,7 +506,7 @@
       padding: 4px 2px; cursor: pointer; font-family: inherit;
     }
     .m3-nav-pill {
-      width: 52px; height: 28px; border-radius: 999px;
+      width: 44px; height: 26px; border-radius: 999px;
       display: flex; align-items: center; justify-content: center;
       transition: background 0.18s ease, color 0.18s ease;
     }
@@ -518,7 +518,7 @@
       background: rgba(229, 184, 75, 0.22);
       color: var(--gold-light);
     }
-    .m3-nav-lbl { font-size: 10.5px; font-weight: 700; }
+    .m3-nav-lbl { font-size: 9.5px; font-weight: 700; white-space: nowrap; }
     .m3-nav-btn.active .m3-nav-lbl { color: #162d52; }
     [data-theme="dark"] .m3-nav-btn.active .m3-nav-lbl { color: var(--gold-light); }
 
@@ -815,6 +815,145 @@
     @media (max-width: 720px) {
       .bulk-preview-row { grid-template-columns: 1fr 1fr; }
     }
+
+    /* Gemini AI Legal Assistant Tab */
+    .ai-hero {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;
+      padding: 12px 14px; border-radius: 12px; margin-bottom: 12px;
+      background: linear-gradient(135deg, rgba(22,45,82,0.08), rgba(79,70,229,0.09), rgba(201,151,42,0.10));
+      border: 1px solid var(--border);
+    }
+    [data-theme="dark"] .ai-hero {
+      background: linear-gradient(135deg, rgba(30,58,138,0.32), rgba(79,70,229,0.22), rgba(229,184,75,0.12));
+    }
+    .ai-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff;
+    }
+    .ai-setup-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-bottom: 12px;
+    }
+    .ai-setup-grid {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px;
+    }
+    .ai-setup-grid input[type="password"], .ai-setup-grid input[type="text"], .ai-setup-grid select {
+      flex: 1 1 200px; min-width: 0; width: 100%;
+    }
+    .ai-context-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      margin-bottom: 10px; padding: 8px 10px; border-radius: 10px;
+      background: var(--bg); border: 1px solid var(--border-soft);
+    }
+    .ai-context-bar select { flex: 1 1 180px; min-width: 0; font-size: 12px; padding: 6px 8px; }
+    .ai-chips {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+    }
+    .ai-chip {
+      border: 1px solid var(--border); background: var(--card); color: var(--ink);
+      border-radius: 999px; padding: 6px 10px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; font-family: inherit; transition: all 0.15s ease;
+    }
+    .ai-chip:hover { border-color: #4f46e5; color: #4f46e5; }
+    [data-theme="dark"] .ai-chip:hover { border-color: var(--gold-light); color: var(--gold-light); }
+    .ai-chat-log {
+      display: flex; flex-direction: column; gap: 10px;
+      min-height: 180px; max-height: 58vh; overflow-y: auto;
+      padding: 10px; border-radius: 12px; border: 1px solid var(--border-soft);
+      background: var(--bg); margin-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ai-msg {
+      max-width: 92%; padding: 10px 12px; border-radius: 12px;
+      font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; word-break: break-word;
+    }
+    .ai-msg-user {
+      align-self: flex-end; background: var(--navy); color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    [data-theme="dark"] .ai-msg-user { background: #1e3a6e; color: #f8fafc; }
+    .ai-msg-model {
+      align-self: flex-start; background: var(--card); color: var(--ink);
+      border: 1px solid var(--border); border-bottom-left-radius: 4px;
+    }
+    .ai-msg-meta {
+      font-size: 10.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .ai-msg-user .ai-msg-meta { color: rgba(255,255,255,0.78); }
+    .ai-msg-body h3, .ai-msg-body h4 { margin: 8px 0 4px; font-size: 13.5px; color: var(--navy); }
+    [data-theme="dark"] .ai-msg-body h3, [data-theme="dark"] .ai-msg-body h4 { color: var(--gold-light); }
+    .ai-msg-body ul, .ai-msg-body ol { margin: 4px 0 6px 18px; padding: 0; }
+    .ai-msg-body li { margin-bottom: 3px; }
+    .ai-msg-body p { margin: 0 0 6px; }
+    .ai-msg-body p:last-child { margin-bottom: 0; }
+    .ai-msg-body code {
+      background: rgba(100,116,139,0.14); padding: 1px 5px; border-radius: 4px; font-size: 12px;
+    }
+    .ai-msg-actions {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-top: 7px;
+      border-top: 1px dashed var(--border-soft);
+    }
+    .ai-composer {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .ai-composer textarea {
+      width: 100%; min-height: 62px; max-height: 160px; resize: vertical;
+      border-radius: 12px; border: 1px solid var(--border); padding: 10px 12px;
+      font-family: inherit; font-size: 13.5px; background: var(--card); color: var(--ink);
+      box-sizing: border-box;
+    }
+    .ai-composer-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .ai-disclaimer {
+      font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.4;
+    }
+
+
+    .ai-mode-tabs {
+      display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .ai-mode-btn {
+      flex: 1 1 150px; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+      font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .ai-mode-btn.active {
+      background: linear-gradient(135deg, #162d52, #2563eb); color: #fff; border-color: transparent;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+    }
+    [data-theme="dark"] .ai-mode-btn.active {
+      background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff;
+    }
+    .ai-acct-card {
+      background: linear-gradient(135deg, rgba(37,99,235,0.08), rgba(124,58,237,0.08));
+      border: 1px solid rgba(37,99,235,0.28); border-radius: 12px;
+      padding: 14px; margin-bottom: 12px;
+    }
+    [data-theme="dark"] .ai-acct-card {
+      background: linear-gradient(135deg, rgba(37,99,235,0.20), rgba(124,58,237,0.18));
+      border-color: rgba(147,197,253,0.28);
+    }
+    .ai-feature-pills {
+      display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px;
+    }
+    .ai-feat-pill {
+      font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border); color: var(--ink);
+    }
+    .ai-btn-gemini-primary {
+      width: 100%; justify-content: center; padding: 11px 16px; border-radius: 11px;
+      border: 0; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+      color: #fff; background: linear-gradient(135deg, #1a73e8, #6d28d9);
+      box-shadow: 0 6px 16px rgba(26, 115, 232, 0.28);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .ai-btn-gemini-primary:active { transform: scale(0.98); }
+
   </style>
 </head>
 <body>
@@ -831,7 +970,7 @@
           <div>
           <h1>Rajaswa Mitra (राजस्व मित्र) &mdash; Commissioner's Court, Varanasi</h1>
           <p class="sub">न्यायालय आयुक्त, वाराणसी मंडल &bull; Gregorian &amp; Hindu Calendar (2026–2099) &bull; UPRC 2006 &amp; Rules 2016, CPC 1908, Limitation Act 1963</p>
-          <div class="goodwill-pill">&#9878; Goodwill Initiative by Adv. Rahul Sharma, Chamber No. 25, Commissioner's Court, Varanasi &bull; Mob. +91 9807394432</div>
+          <a href="https://www.linkedin.com/in/advrahulsharma" target="_blank" rel="noopener noreferrer" data-linkedin-profile class="goodwill-pill" style="text-decoration:none;cursor:pointer;" title="Connect with Adv. Rahul Sharma on LinkedIn">&#9878; Goodwill Initiative by Adv. Rahul Sharma, Chamber No. 25, Commissioner's Court, Varanasi &bull; Mob. +91 9807394432 &#8599;</a>
           </div>
         </div>
         <div class="head-actions no-print">
@@ -861,6 +1000,7 @@
         <button id="tab-month" type="button" data-view="month" class="tab-btn active">Month</button>
         <button id="tab-year" type="button" data-view="year" class="tab-btn">Full Year</button>
         <button id="tab-diary" type="button" data-view="diary" class="tab-btn">Case Diary</button>
+        <button id="tab-ai" type="button" data-view="ai" class="tab-btn">&#10024; Gemini AI</button>
         <button id="tab-hindu" type="button" data-view="hindu" class="tab-btn">Hindu Panchang</button>
         <button id="tab-legal" type="button" data-view="legal" class="tab-btn">Acts &amp; Case Law</button>
         <button id="tab-calc" type="button" data-view="calc" class="tab-btn">Limitation Calc</button>
@@ -1322,7 +1462,7 @@
         <!-- UPDATE APP VIEW -->
         <div id="view-update" class="card hidden">
           <div style="font-size:16px; font-weight:800; color:var(--navy); margin-bottom:4px;">App Updates (Direct In-App Installer)</div>
-          <p class="m-sub" style="margin:0 0 12px;">Check for newer versions published by <strong>Adv. Rahul Sharma, Chamber No. 25, Commissioner's Court, Varanasi (Mob. +91 9807394432)</strong> and install updates directly while keeping all your Case Diary entries and notes intact.</p>
+          <p class="m-sub" style="margin:0 0 12px;">Check for newer versions published by <a href="https://www.linkedin.com/in/advrahulsharma" target="_blank" rel="noopener noreferrer" data-linkedin-profile style="color:inherit;font-weight:800;text-decoration:underline;">Adv. Rahul Sharma, Chamber No. 25, Commissioner's Court, Varanasi (Mob. +91 9807394432) &#8599;</a> and install updates directly while keeping all your Case Diary entries and notes intact.</p>
 
           <div class="entry-box" style="background:var(--navy-light); border-color:var(--navy); padding:12px; margin-bottom:12px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -1394,6 +1534,148 @@
             </div>
           </div>
 
+          <!-- GEMINI AI LEGAL ASSISTANT VIEW -->
+          <div id="view-ai" class="card hidden">
+            <div class="ai-hero">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                  <span class="ai-badge">&#10024; Gemini AI</span>
+                  <span id="ai-key-badge" class="pill p-open">Account Ready</span>
+                  <span id="ai-active-model-badge" class="pill p-note">gemini-3.8-flash</span>
+                </div>
+                <h2 style="margin:0;font-size:17px;color:var(--navy);">Gemini AI &amp; Legal Assistant</h2>
+                <p class="m-sub" style="margin:3px 0 0;">Sign in to your own Google / Gemini Account inside the app, or use Built-in Legal AI Chat</p>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button id="btn-ai-open-web" type="button" class="btn-sync" style="font-size:11.5px;padding:6px 10px;">&#10024; Open My Gemini</button>
+              </div>
+            </div>
+
+            <!-- 2-Mode Switcher -->
+            <div class="ai-mode-tabs" role="tablist">
+              <button id="btn-ai-mode-account" type="button" class="ai-mode-btn active" data-ai-mode="account">&#128272; My Gemini Account (In-App)</button>
+              <button id="btn-ai-mode-api" type="button" class="ai-mode-btn" data-ai-mode="api">&#9889; Built-in AI Chat (API Key)</button>
+            </div>
+
+            <!-- Shared Case & Language Context Bar -->
+            <div class="ai-context-bar">
+              <label for="ai-case-select" style="font-size:11.5px;font-weight:800;color:var(--navy);">&#128193; Attach Case:</label>
+              <select id="ai-case-select">
+                <option value="">None (General Legal Query)</option>
+              </select>
+              <select id="ai-lang-select" style="flex:0 1 135px;">
+                <option value="auto">Lang: Auto (En/हि)</option>
+                <option value="en">Lang: English</option>
+                <option value="hi">Lang: हिन्दी (Hindi)</option>
+              </select>
+            </div>
+
+            <!-- MODE 1: MY GEMINI ACCOUNT (IN-APP GOOGLE SIGN-IN VIA CHROME CUSTOM TABS) -->
+            <div id="ai-panel-account">
+              <div class="ai-acct-card">
+                <div style="font-size:14px;font-weight:800;color:var(--navy);margin-bottom:4px;">&#128272; Sign in to Your Personal Google / Gemini Account</div>
+                <p class="m-sub" style="margin:0;">
+                  Opens your real <strong>Gemini account right inside Rajaswa Mitra</strong> with secure Google Sign-In (no API key needed). Use all your personal Gemini features — then tap <strong>&times;</strong> or Back to return instantly to your Case Diary.
+                </p>
+                <div class="ai-feature-pills">
+                  <span class="ai-feat-pill">&#128172; Full Gemini Chat</span>
+                  <span class="ai-feat-pill">&#128206; Upload Court Orders / PDFs</span>
+                  <span class="ai-feat-pill">&#127908; Voice &amp; Hindi Input</span>
+                  <span class="ai-feat-pill">&#128218; Saved Chats &amp; Gems</span>
+                  <span class="ai-feat-pill">&#10024; Works with Free &amp; Pro</span>
+                </div>
+                <button id="btn-ai-launch-account" type="button" class="ai-btn-gemini-primary">
+                  &#10024; Sign In &amp; Open My Gemini Account (In-App)
+                </button>
+              </div>
+
+              <div class="ai-setup-card" style="margin-bottom:10px;">
+                <strong style="font-size:12.5px;color:var(--navy);">&#128640; Smart Legal Prompt Launcher (Auto-Copies Case Details &amp; Opens Gemini)</strong>
+                <p class="m-sub" style="margin:4px 0 8px;">Select a case above (optional), tap any prompt below or type your own, and tap <strong>Copy &amp; Open My Gemini</strong> — just tap <strong>Paste</strong> in Gemini!</p>
+                <div class="ai-chips" id="ai-acct-quick-prompts" style="margin-bottom:8px;">
+                  <button type="button" class="ai-chip" data-ai-acct-prompt="Draft a formal Memorandum of First Appeal under Section 207 of the U.P. Revenue Code, 2006 before the Commissioner, Varanasi Division, with proper headings, grounds, and prayer.">&#128220; Sec. 207 Appeal</button>
+                  <button type="button" class="ai-chip" data-ai-acct-prompt="Draft an Application for Condonation of Delay under Section 5 of the Limitation Act, 1963 read with Section 214 of U.P. Revenue Code, 2006 along with supporting affidavit format.">&#9203; Sec. 5 Delay App</button>
+                  <button type="button" class="ai-chip" data-ai-acct-prompt="Explain the jurisdiction, appellate forum, and limitation period under U.P. Revenue Code, 2006 for Sections 24, 34/35, 38, 67, 80, 116, and 144 in a clear table.">&#9878; UPRC Forum &amp; Limitation</button>
+                  <button type="button" class="ai-chip" data-ai-acct-prompt="न्यायालय आयुक्त, वाराणसी मण्डल के समक्ष स्थगन आदेश (Stay Application) हेतु एक औपचारिक प्रार्थना पत्र शुद्ध न्यायालयीन हिन्दी में तैयार करें।">&#128221; हिन्दी स्थगन प्रार्थना पत्र</button>
+                  <button type="button" class="ai-chip" data-ai-acct-prompt="List strong legal grounds and key Supreme Court / Allahabad High Court principles for granting Interim Stay / Status Quo under Section 146 UPRC &amp; Order 39 Rules 1-2 CPC in revenue appeals.">&#128737; Stay Grounds</button>
+                  <button type="button" class="ai-chip" data-ai-acct-prompt="Summarize the attached revenue court order / cause list and highlight key dates, limitation deadlines, and next steps.">&#128269; Summarize Order</button>
+                </div>
+                <textarea id="ai-acct-input" placeholder="Optional: Type your question or draft instruction here, then tap 'Copy & Open My Gemini'..." style="width:100%;min-height:56px;border-radius:10px;border:1px solid var(--border);padding:8px 10px;font-family:inherit;font-size:13px;background:var(--card);color:var(--ink);box-sizing:border-box;margin-bottom:8px;"></textarea>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+                  <button id="btn-ai-acct-copy-open" type="button" class="btn btn-navy" style="font-size:12.5px;padding:8px 14px;">&#128203; Copy Prompt &amp; Open My Gemini</button>
+                </div>
+              </div>
+
+              <div class="ai-setup-card" style="margin-bottom:0;">
+                <strong style="font-size:12.5px;color:var(--navy);">&#128204; Save Gemini Reply Back to Case Diary</strong>
+                <p class="m-sub" style="margin:3px 0 6px;">Copied a draft or summary from your Gemini account? Paste it below to save directly into the attached case's notes.</p>
+                <textarea id="ai-paste-note-input" placeholder="Paste Gemini's reply here..." style="width:100%;min-height:48px;border-radius:10px;border:1px solid var(--border);padding:8px 10px;font-family:inherit;font-size:12.5px;background:var(--card);color:var(--ink);box-sizing:border-box;margin-bottom:6px;"></textarea>
+                <div style="display:flex;justify-content:flex-end;">
+                  <button id="btn-ai-save-pasted-note" type="button" class="icon-btn" style="font-size:11.5px;font-weight:700;">&#128204; Save to Attached Case Notes</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- MODE 2: BUILT-IN LEGAL AI CHAT (DIRECT API KEY MODE) -->
+            <div id="ai-panel-api" class="hidden">
+              <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
+                <button id="btn-ai-toggle-setup" type="button" class="icon-btn" style="font-size:11.5px;">&#128273; API Key &amp; Model Settings</button>
+              </div>
+
+              <div id="ai-setup-panel" class="ai-setup-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong style="font-size:13px;color:var(--navy);">&#128273; Connect Your Free Gemini API Key (Private &amp; On-Device)</strong>
+                  <button id="btn-ai-get-key" type="button" class="btn-sync" style="font-size:11.5px;padding:5px 10px;">Get Free API Key &rarr;</button>
+                </div>
+                <p class="m-sub" style="margin:5px 0 0;">
+                  1. Tap <strong>Get Free API Key</strong> (Google AI Studio — free tier, no card required). 2. Copy your key (<code>AIza...</code>), paste below &amp; tap <strong>Save</strong>. Your key stays strictly on your own phone and is never shared.
+                </p>
+                <div class="ai-setup-grid">
+                  <input id="ai-api-key-input" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your Gemini API Key (AIza...)">
+                  <button id="btn-ai-show-key" type="button" class="icon-btn" style="font-size:11.5px;">Show</button>
+                  <button id="btn-ai-save-key" type="button" class="btn btn-navy" style="font-size:12px;padding:7px 14px;">Save Key</button>
+                  <button id="btn-ai-clear-key" type="button" class="icon-btn" style="font-size:11.5px;color:var(--crimson);">Remove</button>
+                </div>
+                <div class="ai-setup-grid" style="margin-top:8px;">
+                  <label for="ai-model-select" style="font-size:12px;font-weight:700;color:var(--muted);">Model:</label>
+                  <select id="ai-model-select">
+                    <option value="gemini-3.8-flash">Gemini 3.8 Flash (Recommended &bull; Free Tier)</option>
+                    <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Ultra-Fast &bull; Free Tier)</option>
+                    <option value="gemini-helium">Gemini Helium (High-Efficiency)</option>
+                    <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (Legacy Fallback)</option>
+                  </select>
+                  <button id="btn-ai-test-key" type="button" class="icon-btn" style="font-size:11.5px;">&#9989; Test Connection</button>
+                </div>
+              </div>
+
+              <div class="ai-chips" id="ai-quick-prompts">
+                <button type="button" class="ai-chip" data-ai-prompt="Draft a formal Memorandum of First Appeal under Section 207 of the U.P. Revenue Code, 2006 before the Commissioner, Varanasi Division, with proper headings, grounds, and prayer.">&#128220; Sec. 207 Appeal Draft</button>
+                <button type="button" class="ai-chip" data-ai-prompt="Draft an Application for Condonation of Delay under Section 5 of the Limitation Act, 1963 read with Section 214 of U.P. Revenue Code, 2006 along with supporting affidavit format.">&#9203; Sec. 5 Delay App</button>
+                <button type="button" class="ai-chip" data-ai-prompt="Explain the jurisdiction, appellate forum, and limitation period under U.P. Revenue Code, 2006 for Sections 24, 34/35, 38, 67, 80, 116, and 144 in a clear table.">&#9878; UPRC Forum &amp; Limitation</button>
+                <button type="button" class="ai-chip" data-ai-prompt="न्यायालय आयुक्त, वाराणसी मण्डल के समक्ष स्थगन आदेश (Stay Application) हेतु एक औपचारिक प्रार्थना पत्र शुद्ध न्यायालयीन हिन्दी में तैयार करें।">&#128221; हिन्दी स्थगन प्रार्थना पत्र</button>
+                <button type="button" class="ai-chip" data-ai-prompt="List strong legal grounds and key Supreme Court / Allahabad High Court principles for granting Interim Stay / Status Quo under Section 146 UPRC &amp; Order 39 Rules 1-2 CPC in revenue appeals.">&#128737; Stay / Status Quo Grounds</button>
+                <button type="button" class="ai-chip" data-ai-prompt="Summarize the following revenue court order / cause list extract and highlight key dates, next steps, and limitation deadlines:\n\n">&#128269; Summarize Order</button>
+              </div>
+
+              <div id="ai-chat-log" class="ai-chat-log" aria-live="polite"></div>
+
+              <div class="ai-composer">
+                <textarea id="ai-input" placeholder="Ask about UPRC 2006, CPC, Limitation, or draft a court application in English or हिन्दी..."></textarea>
+                <div class="ai-composer-bar">
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button id="btn-ai-clear-chat" type="button" class="icon-btn" style="font-size:11.5px;">&#128465; Clear Chat</button>
+                    <button id="btn-ai-stop" type="button" class="icon-btn hidden" style="font-size:11.5px;color:var(--crimson);">&#9209; Stop</button>
+                  </div>
+                  <button id="btn-ai-send" type="button" class="btn btn-navy" style="padding:8px 18px;font-size:13px;">&#10024; Ask Gemini</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ai-disclaimer">
+              &#9888; <strong>Advocate Verification Note:</strong> Gemini AI assists with legal research, summaries, and draft structures. Always verify sections, case citations, and court fees against official UP Bare Acts and certified court records before filing.
+            </div>
+          </div>
+
         </section>
 
       <!-- INSPECTOR SIDEBAR -->
@@ -1429,11 +1711,12 @@
           <button type="submit" class="btn btn-navy" style="width:100%; justify-content:center;">Save to Offline Storage</button>
         </form>
 
-        <div class="goodwill-card">
+        <div class="goodwill-card" data-linkedin-profile role="link" tabindex="0" style="cursor:pointer;" title="View Adv. Rahul Sharma on LinkedIn">
           <div class="gw-tag">Developed as a Goodwill Initiative</div>
           <div class="gw-name">Adv. Rahul Sharma</div>
-          <p class="gw-sub">Chamber No. 25, Commissioner's Court, Varanasi<br><a href="tel:+919807394432" style="color:inherit;text-decoration:none;font-weight:700;">&#128222; Mob. +91 9807394432</a></p>
+          <p class="gw-sub">Chamber No. 25, Commissioner's Court, Varanasi<br><a href="tel:+919807394432" onclick="event.stopPropagation();" style="color:inherit;text-decoration:none;font-weight:700;">&#128222; Mob. +91 9807394432</a></p>
           <p class="gw-note">Created and shared freely as a goodwill utility for fellow advocates, litigants, and court staff of Varanasi Division.</p>
+          <div style="margin-top:8px;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:var(--gold-light);text-decoration:underline;">&#128279; Connect on LinkedIn &#8599;</div>
         </div>
 
         <div class="callout-amber">
@@ -1445,7 +1728,7 @@
 
   <footer>
     <div class="wrap">
-      <strong>Goodwill Initiative by Adv. Rahul Sharma, Chamber No. 25, Commissioner's Court, Varanasi &bull; Mob. +91 9807394432.</strong> &bull; <strong>Source:</strong> UP Shasan Notification No. 705/Three-2026-39(2)/2016 (2027 Gazette) &bull; Perpetual Gregorian &amp; Varanasi Hindu Panchang (2026–2099) &bull; Integrated with Vaad UP, Board of Revenue UP &amp; India Code.
+      <a href="https://www.linkedin.com/in/advrahulsharma" target="_blank" rel="noopener noreferrer" data-linkedin-profile style="color:inherit;font-weight:800;text-decoration:underline;">Goodwill Initiative by Adv. Rahul Sharma, Chamber No. 25, Commissioner's Court, Varanasi &bull; Mob. +91 9807394432 &#8599;</a> &bull; <strong>Source:</strong> UP Shasan Notification No. 705/Three-2026-39(2)/2016 (2027 Gazette) &bull; Perpetual Gregorian &amp; Varanasi Hindu Panchang (2026–2099) &bull; Integrated with Vaad UP, Board of Revenue UP &amp; India Code.
     </div>
   </footer>
 
@@ -1467,6 +1750,12 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
       </span>
       <span class="m3-nav-lbl">Diary</span>
+    </button>
+    <button type="button" class="m3-nav-btn" data-m3-tab="ai">
+      <span class="m3-nav-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z"/></svg>
+      </span>
+      <span class="m3-nav-lbl">Gemini AI</span>
     </button>
     <button type="button" class="m3-nav-btn" data-m3-tab="legal">
       <span class="m3-nav-pill">
@@ -2258,6 +2547,7 @@
             <span class="pill p-rh">${esc(it.cat)}</span>
           </div>
           <p class="legal-desc">${esc(it.desc)}</p>
+          <div style="margin-top:6px;"><button type="button" class="icon-btn" style="font-size:11px;padding:3px 8px;color:#4f46e5;font-weight:700;" data-legal-ai="${esc(it.ref + ' — ' + it.title)}">&#10024; Ask Gemini AI</button></div>
         </div>`).join("") : '<p class="m-sub">No matching sections or rules found.</p>';
     }
 
@@ -2503,6 +2793,7 @@
             <button type="button" class="icon-btn" style="font-size:11px;padding:4px 8px;" data-diary-alarm="${esc(c.id)}">&#9200; Alarm</button>
             <button type="button" class="icon-btn" style="font-size:11px;padding:4px 8px;" data-diary-edit="${esc(c.id)}">Edit</button>
             ${c.nextDate ? `<button type="button" class="icon-btn" style="font-size:11px;padding:4px 8px;" data-select-date="${esc(c.nextDate)}">View on Calendar</button>` : ""}
+            <button type="button" class="icon-btn" style="font-size:11px;padding:4px 8px;color:#4f46e5;font-weight:700;" data-diary-ai="${esc(c.id)}">&#10024; Ask AI</button>
             <button type="button" class="icon-btn" style="font-size:11px;padding:4px 8px;color:var(--crimson);" data-diary-del="${esc(c.id)}">Delete</button>
           </div>
         </div>`;
@@ -2583,7 +2874,7 @@
     }
 
 
-    const APP_VERSION_DEFAULT = "10.1.1";
+    const APP_VERSION_DEFAULT = "10.2.2";
     const APP_BUILD_DEFAULT = 24;
     const REPO_KEY = "ccv_update_repo_v1";
     // Tip for developer: you can replace the empty string below with your "username/repo-name" before building so all users have it pre-filled!
@@ -3122,7 +3413,7 @@
 
     function setView(v, fromPop) {
       state.view = v;
-      ["month","year","diary","hindu","legal","calc","portals","update"].forEach(k => {
+      ["month","year","diary","ai","hindu","legal","calc","portals","update"].forEach(k => {
         document.getElementById(`view-${k}`).classList.toggle("hidden", k !== v);
         document.getElementById(`tab-${k}`).classList.toggle("active", k === v);
       });
@@ -3134,7 +3425,7 @@
       const fabEl = document.getElementById("btn-fab-case");
       if (fabEl) {
         const diaryFormOpen = !document.getElementById("diary-form").classList.contains("hidden");
-        fabEl.classList.toggle("hidden-fab", v === "calc" || v === "update" || (v === "diary" && diaryFormOpen));
+        fabEl.classList.toggle("hidden-fab", v === "calc" || v === "update" || v === "ai" || (v === "diary" && diaryFormOpen));
       }
       if (!fromPop && window.history && window.history.pushState) {
         try { window.history.pushState({ view: v }, "", "#" + v); } catch (e) {}
@@ -3145,7 +3436,7 @@
 
     window.addEventListener("popstate", (e) => {
       const v = (e.state && e.state.view) || (location.hash ? location.hash.slice(1) : "month");
-      if (["month","year","diary","hindu","legal","calc","portals","update"].includes(v)) {
+      if (["month","year","diary","ai","hindu","legal","calc","portals","update"].includes(v)) {
         setView(v, true);
       }
     });
@@ -3159,6 +3450,7 @@
       else if (state.view === "legal") renderLegal();
       else if (state.view === "calc") renderCalc();
       else if (state.view === "update") renderUpdateTab();
+      else if (state.view === "ai") renderAiTab();
       renderInspector();
     }
 
@@ -3702,7 +3994,7 @@
       }
     });
 
-    /* ========= WHATSAPP COURT CAUSE LIST SYNC (v10.1.1) ========= */
+    /* ========= WHATSAPP COURT CAUSE LIST SYNC (v10.2.2) ========= */
     const WA_GROUPS_KEY = "rm_wa_groups_v1";
     const WA_ADV_KEY = "rm_wa_adv_filter_v1";
     const WA_DEFAULT_GROUPS = "Cause List, Commissioner Court, Revenue Court, Varanasi, वाद सूची, High Court";
@@ -4263,6 +4555,730 @@
 
       refreshWhatsAppUI();
     }
+
+    /* ============================================================
+       GEMINI AI LEGAL ASSISTANT ENGINE (v10.2.2)
+       - BYOK (Bring Your Own Free Gemini API Key — Stored On-Device)
+       - Native AndroidBridge HTTP (Zero CORS) + Browser Fetch Fallback
+       - Automatic Free-Tier Model Fallback Chain
+       - Case Diary Context Attachment & Bilingual English/Hindi Support
+       ============================================================ */
+    const GEMINI_KEY_LS = "rm_gemini_api_key_v1";
+    const GEMINI_MODEL_LS = "rm_gemini_model_v1";
+    const GEMINI_CHAT_LS = "rm_gemini_chat_v1";
+    const GEMINI_LANG_LS = "rm_gemini_lang_v1";
+    const GEMINI_FALLBACK_MODELS = [
+      "gemini-3.8-flash",
+      "gemini-3.5-flash-lite",
+      "gemini-helium",
+      "gemini-2.5-flash-lite"
+    ];
+
+    let aiHistory = [];
+    let aiBusy = false;
+    let aiAbortCtrl = null;
+    let aiPendingNativeResolvers = {};
+
+    window.__onGeminiNativeResponse = function(reqId, statusCode, bodyText) {
+      const resolver = aiPendingNativeResolvers[reqId];
+      if (!resolver) return;
+      delete aiPendingNativeResolvers[reqId];
+      resolver({ status: Number(statusCode) || 0, body: String(bodyText || "") });
+    };
+
+    function getSavedGeminiKey() {
+      let key = "";
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.getGeminiApiKey === "function") {
+          key = (window.AndroidBridge.getGeminiApiKey() || "").trim();
+        }
+      } catch (e) {}
+      if (!key) {
+        try { key = (localStorage.getItem(GEMINI_KEY_LS) || "").trim(); } catch (e) {}
+      } else {
+        try { localStorage.setItem(GEMINI_KEY_LS, key); } catch (e) {}
+      }
+      return key;
+    }
+
+    function saveGeminiKeyEverywhere(key) {
+      const cleaned = (key || "").trim();
+      try {
+        if (cleaned) localStorage.setItem(GEMINI_KEY_LS, cleaned);
+        else localStorage.removeItem(GEMINI_KEY_LS);
+      } catch (e) {}
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.saveGeminiApiKey === "function") {
+          window.AndroidBridge.saveGeminiApiKey(cleaned);
+        }
+      } catch (e) {}
+    }
+
+    function getSelectedGeminiModel() {
+      try {
+        const m = localStorage.getItem(GEMINI_MODEL_LS);
+        if (m && /^[a-zA-Z0-9._-]{2,64}$/.test(m)) return m;
+      } catch (e) {}
+      return "gemini-3.8-flash";
+    }
+
+    function loadAiHistory() {
+      try {
+        const raw = localStorage.getItem(GEMINI_CHAT_LS);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(parsed)) aiHistory = parsed.slice(-30);
+      } catch (e) { aiHistory = []; }
+    }
+
+    function saveAiHistory() {
+      try { localStorage.setItem(GEMINI_CHAT_LS, JSON.stringify(aiHistory.slice(-30))); } catch (e) {}
+    }
+
+    const GEMINI_MODE_LS = "rm_gemini_mode_v1";
+    let aiMode = "account";
+
+    function setAiMode(mode) {
+      aiMode = (mode === "api") ? "api" : "account";
+      try { localStorage.setItem(GEMINI_MODE_LS, aiMode); } catch (e) {}
+      const pAcct = document.getElementById("ai-panel-account");
+      const pApi = document.getElementById("ai-panel-api");
+      const bAcct = document.getElementById("btn-ai-mode-account");
+      const bApi = document.getElementById("btn-ai-mode-api");
+      if (pAcct) pAcct.classList.toggle("hidden", aiMode !== "account");
+      if (pApi) pApi.classList.toggle("hidden", aiMode !== "api");
+      if (bAcct) bAcct.classList.toggle("active", aiMode === "account");
+      if (bApi) bApi.classList.toggle("active", aiMode === "api");
+      const modelBadge = document.getElementById("ai-active-model-badge");
+      if (modelBadge) modelBadge.textContent = aiMode === "account" ? "Google Account (In-App)" : getSelectedGeminiModel();
+    }
+
+    function buildAccountPromptWithCase(basePrompt) {
+      const langSel = document.getElementById("ai-lang-select");
+      const langPref = langSel ? langSel.value : "auto";
+      let out = (basePrompt || "").trim();
+      const caseSel = document.getElementById("ai-case-select");
+      const cid = caseSel ? caseSel.value : "";
+      if (cid) {
+        const c = (state.diaryCases || []).find(x => x.id === cid);
+        if (c) {
+          const ctx = "Case Details (Commissioner's Court, Varanasi / UP Revenue Court):\n" +
+            "- Case No.: " + (c.caseNo || "N/A") + "\n" +
+            "- Parties: " + (c.party || "N/A") + "\n" +
+            "- Court: " + (c.court || "Commissioner's Court, Varanasi") + "\n" +
+            "- Section: " + (c.section || "N/A") + "\n" +
+            "- Next Date: " + (c.nextDate || "N/A") + "\n" +
+            "- Stage: " + (c.stage || "N/A") + "\n" +
+            "- Notes: " + (c.notes || "None");
+          out = out ? (out + "\n\n" + ctx) : ("Analyze this UP Revenue Court case and suggest legal points & next steps:\n\n" + ctx);
+        }
+      }
+      if (out && langPref === "hi" && !out.includes("हिन्दी")) {
+        out += "\n\n(कृपया उत्तर शुद्ध न्यायालयीन हिन्दी में दें।)";
+      } else if (out && langPref === "en") {
+        out += "\n\n(Please respond in formal Indian legal English.)";
+      }
+      return out;
+    }
+
+    function launchGeminiAccountInApp(targetUrl, promptToCopy) {
+      const url = targetUrl || "https://gemini.google.com/app";
+      const promptText = (promptToCopy || "").trim();
+      if (window.AndroidBridge && typeof window.AndroidBridge.openGeminiAccountInApp === "function") {
+        window.AndroidBridge.openGeminiAccountInApp(url, promptText);
+        return;
+      }
+      if (promptText && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(promptText).catch(() => {});
+        toast("Prompt copied! Paste it in Gemini.", "ok");
+      }
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function openExternalSafe(url) {
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.openExternalUrl === "function") {
+          window.AndroidBridge.openExternalUrl(url);
+          return;
+        }
+      } catch (e) {}
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function renderAiMarkdown(raw) {
+      let s = esc(String(raw || ""));
+      // Inline code
+      s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+      // Bold
+      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      // Italic
+      s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+
+      const lines = s.split(/\r?\n/);
+      let out = [];
+      let inUl = false;
+      let inOl = false;
+
+      function closeLists() {
+        if (inUl) { out.push("</ul>"); inUl = false; }
+        if (inOl) { out.push("</ol>"); inOl = false; }
+      }
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) {
+          closeLists();
+          continue;
+        }
+        if (/^###\s+/.test(line)) {
+          closeLists();
+          out.push("<h4>" + line.replace(/^###\s+/, "") + "</h4>");
+        } else if (/^##\s+/.test(line) || /^#\s+/.test(line)) {
+          closeLists();
+          out.push("<h3>" + line.replace(/^#{1,2}\s+/, "") + "</h3>");
+        } else if (/^[-*•]\s+/.test(line)) {
+          if (inOl) { out.push("</ol>"); inOl = false; }
+          if (!inUl) { out.push("<ul>"); inUl = true; }
+          out.push("<li>" + line.replace(/^[-*•]\s+/, "") + "</li>");
+        } else if (/^\d+[.)]\s+/.test(line)) {
+          if (inUl) { out.push("</ul>"); inUl = false; }
+          if (!inOl) { out.push("<ol>"); inOl = true; }
+          out.push("<li>" + line.replace(/^\d+[.)]\s+/, "") + "</li>");
+        } else {
+          closeLists();
+          out.push("<p>" + line + "</p>");
+        }
+      }
+      closeLists();
+      return out.join("") || "<p></p>";
+    }
+
+    function populateAiCaseDropdown(preserveId) {
+      const sel = document.getElementById("ai-case-select");
+      if (!sel) return;
+      const prev = preserveId !== undefined ? preserveId : sel.value;
+      const cases = (state.diaryCases || []).slice().sort((a, b) => (a.nextDate || "9999").localeCompare(b.nextDate || "9999"));
+      sel.innerHTML = '<option value="">None (General Legal Query)</option>' + cases.map(c => {
+        const lbl = [c.caseNo || "Case", c.party || "", c.nextDate ? "(" + c.nextDate + ")" : ""].filter(Boolean).join(" — ");
+        return `<option value="${esc(c.id)}">${esc(lbl)}</option>`;
+      }).join("");
+      if (prev && cases.some(c => c.id === prev)) sel.value = prev;
+    }
+
+    function renderAiTab() {
+      const key = getSavedGeminiKey();
+      const model = getSelectedGeminiModel();
+      const keyBadge = document.getElementById("ai-key-badge");
+      const modelBadge = document.getElementById("ai-active-model-badge");
+      const setupPanel = document.getElementById("ai-setup-panel");
+      const keyInput = document.getElementById("ai-api-key-input");
+      const modelSel = document.getElementById("ai-model-select");
+      const langSel = document.getElementById("ai-lang-select");
+
+      if (keyBadge) {
+        keyBadge.textContent = (aiMode === "account") ? "In-App Sign-In Ready" : (key ? "API Connected" : "API Setup Needed");
+        keyBadge.className = "pill " + ((aiMode === "account" || key) ? "p-open" : "p-rh");
+      }
+      if (modelBadge) modelBadge.textContent = model;
+      if (modelSel) modelSel.value = model;
+      if (keyInput && !keyInput.value && key) keyInput.value = key;
+      if (setupPanel && key && !setupPanel.dataset.userToggled) {
+        setupPanel.classList.add("hidden");
+      }
+      if (langSel) {
+        try {
+          const savedLang = localStorage.getItem(GEMINI_LANG_LS);
+          if (savedLang) langSel.value = savedLang;
+        } catch (e) {}
+      }
+      populateAiCaseDropdown();
+      renderAiChatLog();
+    }
+
+    function renderAiChatLog() {
+      const log = document.getElementById("ai-chat-log");
+      if (!log) return;
+      if (!aiHistory.length) {
+        log.innerHTML = `
+          <div class="ai-msg ai-msg-model">
+            <div class="ai-msg-meta"><span>&#10024; Rajaswa Mitra AI</span><span>Ready</span></div>
+            <div class="ai-msg-body">
+              <p><strong>Namaste!</strong> I am your built-in <strong>Gemini AI Legal Assistant</strong> for <strong>Commissioner's Court, Varanasi</strong> &amp; UP Revenue Courts.</p>
+              <ul>
+                <li>Ask questions on <strong>UP Revenue Code 2006</strong>, <strong>UPRC Rules 2016</strong>, <strong>CPC 1908</strong>, and <strong>Limitation Act 1963</strong>.</li>
+                <li>Attach any case from your <strong>Case Diary</strong> above to draft appeals, delay applications, stay petitions, or Hindi <em>Prarthana Patras</em>.</li>
+                <li>Tap a quick prompt chip above or type your question below in <strong>English or हिन्दी</strong>.</li>
+              </ul>
+            </div>
+          </div>`;
+        return;
+      }
+      log.innerHTML = aiHistory.map((m, idx) => {
+        const isUser = m.role === "user";
+        const bodyHtml = isUser ? `<p>${esc(m.text).replace(/\n/g, "<br>")}</p>` : renderAiMarkdown(m.text);
+        const actions = isUser ? "" : `
+          <div class="ai-msg-actions">
+            <button type="button" class="icon-btn" style="font-size:11px;padding:3px 8px;" data-ai-copy="${idx}">&#128203; Copy</button>
+            <button type="button" class="icon-btn" style="font-size:11px;padding:3px 8px;" data-ai-share="${idx}">&#128172; WhatsApp / Share</button>
+            <button type="button" class="icon-btn" style="font-size:11px;padding:3px 8px;" data-ai-save-note="${idx}">&#128204; Save to Case Notes</button>
+          </div>`;
+        return `
+          <div class="ai-msg ${isUser ? "ai-msg-user" : "ai-msg-model"}">
+            <div class="ai-msg-meta">
+              <span>${isUser ? "Advocate" : "&#10024; Gemini AI" + (m.model ? " (" + esc(m.model) + ")" : "")}</span>
+              <span>${esc(m.time || "")}</span>
+            </div>
+            <div class="ai-msg-body">${bodyHtml}</div>
+            ${actions}
+          </div>`;
+      }).join("");
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function buildGeminiSystemInstruction() {
+      const langSel = document.getElementById("ai-lang-select");
+      const langPref = langSel ? langSel.value : "auto";
+      let langRule = "Reply in the same language as the user's question (English or formal court Hindi / हिन्दी).";
+      if (langPref === "en") langRule = "Reply in clear, formal Indian legal English.";
+      if (langPref === "hi") langRule = "Reply in formal Uttar Pradesh Revenue Court Hindi (शुद्ध न्यायालयीन हिन्दी / देवनागरी).";
+
+      let sys = "You are Rajaswa Mitra AI, a concise, accurate legal research and drafting assistant embedded inside the Rajaswa Mitra advocate app for Commissioner's Court, Varanasi (Uttar Pradesh, India). " +
+        "Your expertise covers the U.P. Revenue Code, 2006 (UPRC), U.P. Revenue Code Rules, 2016, Code of Civil Procedure, 1908 (CPC), Limitation Act, 1963, UP Consolidation of Holdings Act, 1953, and Allahabad High Court / Board of Revenue UP practice. " +
+        langRule + " " +
+        "When drafting court applications, appeals, revisions, or stay petitions, use authentic Indian court formatting with clear placeholders like [Appellant Name], [Case No.], [Village/Tehsil] wherever facts are not provided. " +
+        "Never fabricate case citations or section numbers; if uncertain, say so clearly and advise verifying against official Bare Acts and court records.";
+
+      const caseSel = document.getElementById("ai-case-select");
+      const caseId = caseSel ? caseSel.value : "";
+      if (caseId) {
+        const c = (state.diaryCases || []).find(x => x.id === caseId);
+        if (c) {
+          sys += "\n\nATTACHED CASE FROM ADVOCATE'S CASE DIARY:\n" +
+            "- Case No.: " + (c.caseNo || "N/A") + "\n" +
+            "- Parties: " + (c.party || "N/A") + "\n" +
+            "- Court: " + (c.court || "Commissioner's Court, Varanasi") + "\n" +
+            "- Section / Provision: " + (c.section || "N/A") + "\n" +
+            "- Next Hearing Date: " + (c.nextDate || "N/A") + "\n" +
+            "- Current Stage: " + (c.stage || "N/A") + "\n" +
+            "- Notes: " + (c.notes || "None");
+        }
+      }
+      return sys;
+    }
+
+    async function callGeminiSingleModel(apiKey, model, payloadObj) {
+      const payloadStr = JSON.stringify(payloadObj);
+      if (window.AndroidBridge && typeof window.AndroidBridge.callGeminiApi === "function") {
+        const reqId = "gem_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+        return await new Promise((resolve) => {
+          aiPendingNativeResolvers[reqId] = resolve;
+          window.AndroidBridge.callGeminiApi(apiKey, model, payloadStr, reqId);
+        });
+      }
+      aiAbortCtrl = new AbortController();
+      const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey
+        },
+        body: payloadStr,
+        signal: aiAbortCtrl.signal
+      });
+      const body = await resp.text();
+      return { status: resp.status, body };
+    }
+
+    async function sendGeminiPrompt(customPromptText) {
+      if (aiBusy) return;
+      const inp = document.getElementById("ai-input");
+      const text = (customPromptText !== undefined ? customPromptText : (inp ? inp.value : "")).trim();
+      if (!text) {
+        toast("Please type a legal question or select a quick prompt.", "warn");
+        return;
+      }
+      const apiKey = getSavedGeminiKey();
+      if (!apiKey) {
+        const setupPanel = document.getElementById("ai-setup-panel");
+        if (setupPanel) {
+          setupPanel.classList.remove("hidden");
+          setupPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        toast("Please paste & save your free Gemini API Key first (or tap Gemini Web).", "warn");
+        return;
+      }
+
+      const nowStr = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+      aiHistory.push({ role: "user", text, time: nowStr });
+      if (inp && customPromptText === undefined) inp.value = "";
+      aiHistory.push({ role: "model", text: "Thinking with Gemini AI...", time: nowStr, model: getSelectedGeminiModel(), pending: true });
+      renderAiChatLog();
+
+      aiBusy = true;
+      const btnSend = document.getElementById("btn-ai-send");
+      const btnStop = document.getElementById("btn-ai-stop");
+      if (btnSend) { btnSend.disabled = true; btnSend.textContent = "Thinking..."; }
+      if (btnStop) btnStop.classList.remove("hidden");
+
+      try {
+        const recentTurns = aiHistory.filter(m => !m.pending).slice(-10).map(m => ({
+          role: m.role === "user" ? "user" : "model",
+          parts: [{ text: m.text }]
+        }));
+        const payload = {
+          system_instruction: { parts: [{ text: buildGeminiSystemInstruction() }] },
+          contents: recentTurns,
+          generationConfig: { temperature: 0.35, maxOutputTokens: 2048 }
+        };
+
+        const chosen = getSelectedGeminiModel();
+        const tryOrder = [chosen, ...GEMINI_FALLBACK_MODELS.filter(m => m !== chosen)];
+        let finalReply = "";
+        let usedModel = chosen;
+        let lastErr = "";
+
+        for (let i = 0; i < tryOrder.length; i++) {
+          const m = tryOrder[i];
+          const res = await callGeminiSingleModel(apiKey, m, payload);
+          let parsed = null;
+          try { parsed = JSON.parse(res.body); } catch (e) {}
+
+          if (res.status >= 200 && res.status < 300 && parsed && parsed.candidates && parsed.candidates.length) {
+            const parts = (parsed.candidates[0].content && parsed.candidates[0].content.parts) || [];
+            finalReply = parts.map(p => p.text || "").join("").trim();
+            usedModel = m;
+            if (finalReply) break;
+          }
+          const errMsg = (parsed && parsed.error && parsed.error.message) ? parsed.error.message : ("HTTP " + res.status);
+          lastErr = errMsg;
+          // Retry next fallback model on 404 (not found/deprecated) or 429 (quota/rate limit) or 503
+          if (res.status === 404 || res.status === 429 || res.status === 503) {
+            continue;
+          }
+          break;
+        }
+
+        const lastIdx = aiHistory.length - 1;
+        if (finalReply) {
+          aiHistory[lastIdx] = {
+            role: "model",
+            text: finalReply,
+            model: usedModel,
+            time: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })
+          };
+          saveAiHistory();
+        } else {
+          aiHistory[lastIdx] = {
+            role: "model",
+            text: "**Could not get a response from Gemini API.**\n\nError: " + (lastErr || "Unknown error") + "\n\n- Check that your API key is valid in **API Key & Model** above.\n- Check your internet connection, or tap **Gemini Web** to use gemini.google.com directly.",
+            model: usedModel,
+            time: nowStr
+          };
+        }
+      } catch (err) {
+        const lastIdx = aiHistory.length - 1;
+        if (aiHistory[lastIdx] && aiHistory[lastIdx].pending) {
+          aiHistory[lastIdx] = {
+            role: "model",
+            text: err && err.name === "AbortError"
+              ? "_Request cancelled._"
+              : ("**Network Error:** " + (err && err.message ? err.message : "Could not reach Gemini API. Please check your internet connection.")),
+            model: "",
+            time: nowStr
+          };
+        }
+      } finally {
+        aiBusy = false;
+        aiAbortCtrl = null;
+        if (btnSend) { btnSend.disabled = false; btnSend.textContent = "✨ Ask Gemini"; }
+        if (btnStop) btnStop.classList.add("hidden");
+        renderAiChatLog();
+      }
+    }
+
+    function openAiForCase(caseId) {
+      const c = (state.diaryCases || []).find(x => x.id === caseId);
+      setView("ai");
+      populateAiCaseDropdown(caseId);
+      const promptTxt = c ? `Analyze this attached case (${c.caseNo || "Case"} — ${c.party || "Parties"}) and suggest key legal points, limitation/procedural checks, and next hearing preparation.` : "";
+      const inp = document.getElementById("ai-input");
+      const acctInp = document.getElementById("ai-acct-input");
+      if (inp && promptTxt) inp.value = promptTxt;
+      if (acctInp && promptTxt) acctInp.value = promptTxt;
+      if (aiMode === "account" && acctInp) acctInp.focus();
+      else if (inp) inp.focus();
+      toast("Case attached to Gemini AI!", "ok");
+    }
+
+    function openAiForLegalTopic(topicTitle) {
+      setView("ai");
+      const promptTxt = `Explain ${topicTitle} in detail for practical advocacy before Commissioner's Court, Varanasi — including forum, limitation period, key grounds, and practical tips.`;
+      const inp = document.getElementById("ai-input");
+      const acctInp = document.getElementById("ai-acct-input");
+      if (inp) inp.value = promptTxt;
+      if (acctInp) acctInp.value = promptTxt;
+      if (aiMode === "account" && acctInp) acctInp.focus();
+      else if (inp) inp.focus();
+    }
+
+    (function initGeminiAiModule() {
+      loadAiHistory();
+      try {
+        const savedMode = localStorage.getItem(GEMINI_MODE_LS);
+        if (savedMode === "api" || savedMode === "account") aiMode = savedMode;
+        else aiMode = getSavedGeminiKey() ? "api" : "account";
+      } catch (e) { aiMode = "account"; }
+      setAiMode(aiMode);
+
+      document.getElementById("btn-ai-mode-account")?.addEventListener("click", () => {
+        setAiMode("account");
+        renderAiTab();
+      });
+      document.getElementById("btn-ai-mode-api")?.addEventListener("click", () => {
+        setAiMode("api");
+        renderAiTab();
+      });
+      document.getElementById("btn-ai-launch-account")?.addEventListener("click", () => {
+        const acctInp = document.getElementById("ai-acct-input");
+        const q = acctInp ? acctInp.value.trim() : "";
+        const fullPrompt = q ? buildAccountPromptWithCase(q) : "";
+        launchGeminiAccountInApp("https://gemini.google.com/app", fullPrompt);
+      });
+      document.getElementById("btn-ai-acct-copy-open")?.addEventListener("click", () => {
+        const acctInp = document.getElementById("ai-acct-input");
+        const q = acctInp ? acctInp.value.trim() : "";
+        const fullPrompt = buildAccountPromptWithCase(q);
+        launchGeminiAccountInApp("https://gemini.google.com/app", fullPrompt);
+      });
+      document.getElementById("ai-acct-quick-prompts")?.addEventListener("click", (e) => {
+        const chip = e.target.closest("[data-ai-acct-prompt]");
+        if (!chip) return;
+        const p = chip.getAttribute("data-ai-acct-prompt") || "";
+        const acctInp = document.getElementById("ai-acct-input");
+        if (acctInp) acctInp.value = p;
+        const fullPrompt = buildAccountPromptWithCase(p);
+        launchGeminiAccountInApp("https://gemini.google.com/app", fullPrompt);
+      });
+      document.getElementById("btn-ai-save-pasted-note")?.addEventListener("click", () => {
+        const box = document.getElementById("ai-paste-note-input");
+        const txt = box ? box.value.trim() : "";
+        if (!txt) {
+          toast("Paste Gemini's reply in the box first.", "warn");
+          return;
+        }
+        const caseSel = document.getElementById("ai-case-select");
+        const cid = caseSel ? caseSel.value : "";
+        if (!cid) {
+          toast("Select a case in 'Attach Case' above first.", "warn");
+          return;
+        }
+        const c = (state.diaryCases || []).find(x => x.id === cid);
+        if (c) {
+          const snippet = "[Gemini AI] " + txt.replace(/\s+/g, " ").slice(0, 350);
+          c.notes = (c.notes ? c.notes + " | " : "") + snippet;
+          saveDiary();
+          if (box) box.value = "";
+          toast("Saved Gemini note to " + (c.caseNo || "Case") + "!", "ok");
+        }
+      });
+
+      document.getElementById("btn-ai-toggle-setup")?.addEventListener("click", () => {
+        const panel = document.getElementById("ai-setup-panel");
+        if (!panel) return;
+        panel.dataset.userToggled = "1";
+        panel.classList.toggle("hidden");
+      });
+
+      document.getElementById("btn-ai-get-key")?.addEventListener("click", () => {
+        launchGeminiAccountInApp("https://aistudio.google.com/apikey", "");
+      });
+
+      document.getElementById("btn-ai-open-web")?.addEventListener("click", () => {
+        const inp = document.getElementById("ai-input");
+        const q = inp ? inp.value.trim() : "";
+        if (q && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(q).catch(() => {});
+          toast("Prompt copied! Opening gemini.google.com...", "ok");
+        }
+        launchGeminiAccountInApp("https://gemini.google.com/app", buildAccountPromptWithCase(q));
+      });
+
+      document.getElementById("btn-ai-show-key")?.addEventListener("click", (e) => {
+        const inp = document.getElementById("ai-api-key-input");
+        if (!inp) return;
+        const isPass = inp.type === "password";
+        inp.type = isPass ? "text" : "password";
+        e.currentTarget.textContent = isPass ? "Hide" : "Show";
+      });
+
+      document.getElementById("btn-ai-save-key")?.addEventListener("click", () => {
+        const inp = document.getElementById("ai-api-key-input");
+        const val = inp ? inp.value.trim() : "";
+        if (!val || val.length < 15) {
+          toast("Please enter a valid Gemini API key from Google AI Studio.", "warn");
+          return;
+        }
+        saveGeminiKeyEverywhere(val);
+        const panel = document.getElementById("ai-setup-panel");
+        if (panel) {
+          delete panel.dataset.userToggled;
+          panel.classList.add("hidden");
+        }
+        renderAiTab();
+        toast("Gemini API Key saved privately on this device!", "ok");
+      });
+
+      document.getElementById("btn-ai-clear-key")?.addEventListener("click", () => {
+        saveGeminiKeyEverywhere("");
+        const inp = document.getElementById("ai-api-key-input");
+        if (inp) inp.value = "";
+        renderAiTab();
+        toast("Gemini API Key removed from device.", "ok");
+      });
+
+      document.getElementById("ai-model-select")?.addEventListener("change", (e) => {
+        const m = e.target.value;
+        try { localStorage.setItem(GEMINI_MODEL_LS, m); } catch (err) {}
+        const badge = document.getElementById("ai-active-model-badge");
+        if (badge) badge.textContent = m;
+        toast("Model switched to " + m, "ok");
+      });
+
+      document.getElementById("ai-lang-select")?.addEventListener("change", (e) => {
+        try { localStorage.setItem(GEMINI_LANG_LS, e.target.value); } catch (err) {}
+      });
+
+      document.getElementById("btn-ai-test-key")?.addEventListener("click", async () => {
+        const inp = document.getElementById("ai-api-key-input");
+        const key = (inp && inp.value.trim()) || getSavedGeminiKey();
+        if (!key) {
+          toast("Paste your Gemini API Key first.", "warn");
+          return;
+        }
+        saveGeminiKeyEverywhere(key);
+        toast("Testing Gemini API connection...", "ok");
+        try {
+          const m = getSelectedGeminiModel();
+          const res = await callGeminiSingleModel(key, m, {
+            contents: [{ role: "user", parts: [{ text: "Reply with OK only." }] }],
+            generationConfig: { maxOutputTokens: 16 }
+          });
+          if (res.status >= 200 && res.status < 300) {
+            toast("Connected successfully to " + m + "!", "ok");
+            const panel = document.getElementById("ai-setup-panel");
+            if (panel) panel.classList.add("hidden");
+            renderAiTab();
+          } else {
+            let msg = "HTTP " + res.status;
+            try { const p = JSON.parse(res.body); if (p.error && p.error.message) msg = p.error.message; } catch (e) {}
+            toast("Test failed: " + msg, "warn");
+          }
+        } catch (e) {
+          toast("Connection error: " + (e.message || "Offline"), "warn");
+        }
+      });
+
+      document.getElementById("btn-ai-send")?.addEventListener("click", () => sendGeminiPrompt());
+
+      document.getElementById("btn-ai-stop")?.addEventListener("click", () => {
+        if (aiAbortCtrl) { try { aiAbortCtrl.abort(); } catch (e) {} }
+        aiPendingNativeResolvers = {};
+        aiBusy = false;
+        const btnSend = document.getElementById("btn-ai-send");
+        const btnStop = document.getElementById("btn-ai-stop");
+        if (btnSend) { btnSend.disabled = false; btnSend.textContent = "✨ Ask Gemini"; }
+        if (btnStop) btnStop.classList.add("hidden");
+        toast("Stopped.", "ok");
+      });
+
+      document.getElementById("btn-ai-clear-chat")?.addEventListener("click", () => {
+        aiHistory = [];
+        saveAiHistory();
+        renderAiChatLog();
+        toast("Chat history cleared.", "ok");
+      });
+
+      document.getElementById("ai-input")?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey && (e.ctrlKey || e.metaKey)) {
+          e.preventDefault();
+          sendGeminiPrompt();
+        }
+      });
+
+      document.getElementById("ai-quick-prompts")?.addEventListener("click", (e) => {
+        const chip = e.target.closest("[data-ai-prompt]");
+        if (!chip) return;
+        const p = chip.getAttribute("data-ai-prompt") || "";
+        const inp = document.getElementById("ai-input");
+        if (p.endsWith("\n\n") && inp) {
+          inp.value = p;
+          inp.focus();
+          toast("Paste the order text below and tap Ask Gemini.", "ok");
+        } else {
+          sendGeminiPrompt(p);
+        }
+      });
+
+      document.getElementById("ai-chat-log")?.addEventListener("click", (e) => {
+        const copyBtn = e.target.closest("[data-ai-copy]");
+        if (copyBtn) {
+          const m = aiHistory[Number(copyBtn.dataset.aiCopy)];
+          if (m && navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(m.text).then(() => toast("Copied to clipboard!", "ok")).catch(() => toast("Copy failed.", "warn"));
+          }
+          return;
+        }
+        const shareBtn = e.target.closest("[data-ai-share]");
+        if (shareBtn) {
+          const m = aiHistory[Number(shareBtn.dataset.aiShare)];
+          if (!m) return;
+          if (navigator.share) {
+            navigator.share({ title: "Rajaswa Mitra AI Draft", text: m.text }).catch(() => {});
+          } else {
+            openExternalSafe("https://wa.me/?text=" + encodeURIComponent(m.text.slice(0, 3500)));
+          }
+          return;
+        }
+        const saveNoteBtn = e.target.closest("[data-ai-save-note]");
+        if (saveNoteBtn) {
+          const m = aiHistory[Number(saveNoteBtn.dataset.aiSaveNote)];
+          const caseSel = document.getElementById("ai-case-select");
+          const cid = caseSel ? caseSel.value : "";
+          if (!cid) {
+            toast("Select a case in 'Attach Case' above first to save to its notes.", "warn");
+            return;
+          }
+          const c = (state.diaryCases || []).find(x => x.id === cid);
+          if (c && m) {
+            const snippet = "[Gemini AI] " + m.text.replace(/\s+/g, " ").slice(0, 280);
+            c.notes = (c.notes ? c.notes + " | " : "") + snippet;
+            saveDiary();
+            toast("Saved AI note to " + (c.caseNo || "Case") + "!", "ok");
+          }
+        }
+      });
+
+      // Global delegation for contextual Ask AI buttons in Case Diary & Bare Acts
+      document.addEventListener("click", (e) => {
+        const diaryAi = e.target.closest("[data-diary-ai]");
+        if (diaryAi) {
+          openAiForCase(diaryAi.dataset.diaryAi);
+          return;
+        }
+        const liProfile = e.target.closest("[data-linkedin-profile]");
+        if (liProfile) {
+          if (e.target.closest('a[href^="tel:"]')) return;
+          e.preventDefault();
+          openExternalSafe("https://www.linkedin.com/in/advrahulsharma");
+          return;
+        }
+        const legalAi = e.target.closest("[data-legal-ai]");
+        if (legalAi) {
+          openAiForLegalTopic(legalAi.dataset.legalAi);
+        }
+      });
+    })();
+
   </script>
 </body>
 </html>

@@ -7,6 +7,11 @@ import android.content.BroadcastReceiver
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.graphics.Color
+import androidx.browser.customtabs.CustomTabColorSchemeParams
+import androidx.browser.customtabs.CustomTabsIntent
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ActivityInfo
@@ -2129,6 +2134,129 @@ class MainActivity : AppCompatActivity() {
         }
 
         @JavascriptInterface
+        fun saveGeminiApiKey(key: String?) {
+            if (!isOnLocalApp()) return
+            val cleaned = (key ?: "").trim()
+            getSharedPreferences(PREFS_PRIVACY, Context.MODE_PRIVATE).edit()
+                .putString("gemini_api_key", cleaned)
+                .commit()
+        }
+
+        @JavascriptInterface
+        fun getGeminiApiKey(): String {
+            if (!isOnLocalApp()) return ""
+            return getSharedPreferences(PREFS_PRIVACY, Context.MODE_PRIVATE)
+                .getString("gemini_api_key", "") ?: ""
+        }
+
+        @JavascriptInterface
+        fun openGeminiAccountInApp(targetUrl: String?, promptToCopy: String?) {
+            if (!isOnLocalApp()) return
+            val rawUrl = (targetUrl ?: "https://gemini.google.com/app").trim()
+            val safeUrl = if (
+                rawUrl.startsWith("https://gemini.google.com") ||
+                rawUrl.startsWith("https://aistudio.google.com")
+            ) rawUrl else "https://gemini.google.com/app"
+            val promptText = (promptToCopy ?: "").trim()
+            runOnUiThread {
+                try {
+                    if (promptText.isNotEmpty()) {
+                        val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                        cm.setPrimaryClip(ClipData.newPlainText("Rajaswa Mitra Gemini Prompt", promptText))
+                        Toast.makeText(
+                            this@MainActivity,
+                            "Prompt copied! Paste in Gemini or sign in with your Google account.",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                    val colorParams = CustomTabColorSchemeParams.Builder()
+                        .setToolbarColor(Color.parseColor("#162d52"))
+                        .build()
+                    val customTabsIntent = CustomTabsIntent.Builder()
+                        .setDefaultColorSchemeParams(colorParams)
+                        .setShowTitle(true)
+                        .setUrlBarHidingEnabled(true)
+                        .setShareState(CustomTabsIntent.SHARE_STATE_ON)
+                        .build()
+                    customTabsIntent.launchUrl(this@MainActivity, Uri.parse(safeUrl))
+                } catch (_: Exception) {
+                    try {
+                        val fallback = Intent(Intent.ACTION_VIEW, Uri.parse(safeUrl))
+                        fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        startActivity(fallback)
+                    } catch (_: Exception) {
+                        Toast.makeText(this@MainActivity, "Could not open Gemini.", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun openExternalUrl(url: String?) {
+            if (!isOnLocalApp()) return
+            val u = (url ?: "").trim()
+            if (!u.startsWith("https://")) return
+            runOnUiThread {
+                try {
+                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(u))
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    startActivity(intent)
+                } catch (_: Exception) {
+                    Toast.makeText(this@MainActivity, "Could not open link in browser.", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun callGeminiApi(apiKey: String?, model: String?, payloadJson: String?, requestId: String?) {
+            if (!isOnLocalApp()) return
+            val reqId = (requestId ?: "").trim()
+            val key = (apiKey ?: "").trim()
+            val safeModel = (model ?: "gemini-3.8-flash").trim()
+            val payload = payloadJson ?: "{}"
+            if (reqId.isEmpty()) return
+            if (key.isEmpty()) {
+                deliverGeminiResponse(reqId, 400, "{\"error\":{\"message\":\"Missing Gemini API key.\"}}")
+                return
+            }
+            if (!Regex("^[a-zA-Z0-9._-]{2,64}$").matches(safeModel)) {
+                deliverGeminiResponse(reqId, 400, "{\"error\":{\"message\":\"Invalid model identifier.\"}}")
+                return
+            }
+            Thread {
+                var conn: HttpURLConnection? = null
+                try {
+                    val endpoint = "https://generativelanguage.googleapis.com/v1beta/models/$safeModel:generateContent"
+                    conn = (URL(endpoint).openConnection() as HttpURLConnection).apply {
+                        requestMethod = "POST"
+                        connectTimeout = 25000
+                        readTimeout = 55000
+                        doOutput = true
+                        setRequestProperty("Content-Type", "application/json; charset=UTF-8")
+                        setRequestProperty("x-goog-api-key", key)
+                    }
+                    conn.outputStream.use { os ->
+                        os.write(payload.toByteArray(Charsets.UTF_8))
+                        os.flush()
+                    }
+                    val code = conn.responseCode
+                    val stream = if (code in 200..299) conn.inputStream else (conn.errorStream ?: conn.inputStream)
+                    val body = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() } ?: ""
+                    deliverGeminiResponse(reqId, code, body)
+                } catch (e: Exception) {
+                    val errMsg = JSONObject().apply {
+                        put("error", JSONObject().apply {
+                            put("message", e.message ?: "Network error contacting Gemini API.")
+                        })
+                    }.toString()
+                    deliverGeminiResponse(reqId, 0, errMsg)
+                } finally {
+                    try { conn?.disconnect() } catch (_: Exception) {}
+                }
+            }.start()
+        }
+
+        @JavascriptInterface
         fun openWhatsAppWebInApp() {
             if (!isOnLocalApp()) return
             runOnUiThread {
@@ -2274,6 +2402,16 @@ class MainActivity : AppCompatActivity() {
             } catch (_: Exception) {
                 Toast.makeText(this, "Could not capture messages. Open a group chat first.", Toast.LENGTH_LONG).show()
             }
+        }
+    }
+
+    private fun deliverGeminiResponse(reqId: String, statusCode: Int, bodyText: String) {
+        runOnUiThread {
+            val wv = webView ?: return@runOnUiThread
+            if (!isOnLocalApp()) return@runOnUiThread
+            val js = "if(window.__onGeminiNativeResponse){window.__onGeminiNativeResponse(" +
+                JSONObject.quote(reqId) + "," + statusCode + "," + JSONObject.quote(bodyText) + ");}"
+            wv.evaluateJavascript(js, null)
         }
     }
 
