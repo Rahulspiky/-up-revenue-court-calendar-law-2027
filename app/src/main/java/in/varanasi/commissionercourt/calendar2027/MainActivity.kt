@@ -1567,7 +1567,9 @@ class MainActivity : AppCompatActivity() {
                             showWhatsAppCapture = false
                         }
                     }
-                    if (!url.contains("web.whatsapp.com")) {
+                    if (url.contains("web.whatsapp.com")) {
+                        if (view != null) injectWhatsAppMobileCss(view)
+                    } else {
                         showWhatsAppCapture = false
                         if (view != null) injectMobileResponsiveCss(view)
                     }
@@ -1674,11 +1676,11 @@ class MainActivity : AppCompatActivity() {
                 val pi = packageManager.getPackageInfo(packageName, 0)
                 val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
                 JSONObject().apply {
-                    put("versionName", pi.versionName ?: "10.0.0")
+                    put("versionName", pi.versionName ?: "10.0.1")
                     put("versionCode", code)
                 }.toString()
             } catch (_: Exception) {
-                """{"versionName":"10.0.0","versionCode":28}"""
+                """{"versionName":"10.0.1","versionCode":29}"""
             }
         }
 
@@ -2070,7 +2072,7 @@ class MainActivity : AppCompatActivity() {
                 }
                 wv.settings.userAgentString = DESKTOP_CHROME_UA
                 wv.settings.useWideViewPort = true
-                wv.settings.loadWithOverviewMode = true
+                wv.settings.loadWithOverviewMode = false
                 CookieManager.getInstance().setAcceptCookie(true)
                 CookieManager.getInstance().setAcceptThirdPartyCookies(wv, true)
                 portalErrorUrl = null
@@ -2193,6 +2195,78 @@ class MainActivity : AppCompatActivity() {
             isLandscapeForced = false
         }
         webView?.loadUrl(HOME_URL)
+    }
+
+    private fun injectWhatsAppMobileCss(view: WebView) {
+        val js = "(function(){" +
+            "var m=document.querySelector('meta[name=viewport]');" +
+            "if(!m){m=document.createElement('meta');m.name='viewport';document.head.appendChild(m);}" +
+            "m.content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';" +
+            "if(!document.getElementById('rm-wa-mobile-style')){" +
+            "  var st=document.createElement('style'); st.id='rm-wa-mobile-style';" +
+            "  st.textContent=" +
+            "    'html,body,#app{width:100vw !important;max-width:100vw !important;min-width:0 !important;overflow-x:hidden !important;margin:0 !important;padding:0 !important;}'" +
+            "    +'#app .two, #app [data-testid=\"chat-list-container\"]{min-width:0 !important;width:100vw !important;max-width:100vw !important;}'" +
+            "    +'#app > div, #app > div > div{min-width:0 !important;max-width:100vw !important;}'" +
+            "    +'body.rm-wa-list #main{display:none !important;}'" +
+            "    +'body.rm-wa-list #side{width:100vw !important;max-width:100vw !important;flex:1 1 100vw !important;}'" +
+            "    +'body.rm-wa-list #side > *{max-width:100vw !important;}'" +
+            "    +'body.rm-wa-chat #side{display:none !important;}'" +
+            "    +'body.rm-wa-chat header[data-tab=\"2\"], body.rm-wa-chat [aria-label=\"Chats\"] ~ nav{display:none !important;}'" +
+            "    +'body.rm-wa-chat #main{position:fixed !important;inset:0 !important;width:100vw !important;max-width:100vw !important;height:100vh !important;z-index:9990 !important;background:#efeae2 !important;}'" +
+            "    +'#rm-wa-back-btn{position:fixed;top:10px;left:10px;z-index:99999;background:#075e54;color:#fff;border:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,0.3);display:none;}'" +
+            "    +'body.rm-wa-chat #rm-wa-back-btn{display:inline-flex !important;align-items:center;gap:4px;}'" +
+            "    +'body.rm-wa-chat #main header{padding-left:92px !important;}';" +
+            "  document.head.appendChild(st);" +
+            "}" +
+            "if(!document.getElementById('rm-wa-back-btn')){" +
+            "  var btn=document.createElement('button'); btn.id='rm-wa-back-btn'; btn.type='button'; btn.textContent='\\u2190 Chats';" +
+            "  btn.addEventListener('click',function(){" +
+            "    document.body.classList.remove('rm-wa-chat');" +
+            "    document.body.classList.add('rm-wa-list');" +
+            "    window.scrollTo(0,0);" +
+            "  });" +
+            "  document.body.appendChild(btn);" +
+            "}" +
+            "if(!window.__rmWaMobileBound){" +
+            "  window.__rmWaMobileBound=true;" +
+            "  document.body.classList.add('rm-wa-list');" +
+            "  function hideRail(){" +
+            "    var side=document.getElementById('side');" +
+            "    if(side && side.parentElement){" +
+            "      side.parentElement.style.minWidth='0';" +
+            "      side.parentElement.style.maxWidth='100vw';" +
+            "      side.parentElement.style.flex='1 1 100vw';" +
+            "      var prev=side.parentElement.previousElementSibling;" +
+            "      if(prev && prev.offsetWidth > 0 && prev.offsetWidth < 90){ prev.style.display='none'; }" +
+            "    }" +
+            "    document.querySelectorAll('a,button,div').forEach(function(el){" +
+            "      if(el.childElementCount===0 && /Get WhatsApp for Windows/i.test(el.textContent||'')){" +
+            "        var box=el.closest('div'); if(box && box.offsetHeight < 90) box.style.display='none';" +
+            "      }" +
+            "    });" +
+            "  }" +
+            "  document.addEventListener('click',function(ev){" +
+            "    if(ev.target && ev.target.closest && ev.target.closest('#side [role=\"listitem\"], #side [role=\"row\"], #pane-side [role=\"listitem\"], #pane-side [role=\"row\"]')){" +
+            "      setTimeout(function(){" +
+            "        if(document.getElementById('main')){" +
+            "          document.body.classList.remove('rm-wa-list');" +
+            "          document.body.classList.add('rm-wa-chat');" +
+            "          window.scrollTo(0,0);" +
+            "        }" +
+            "      }, 160);" +
+            "    }" +
+            "  }, true);" +
+            "  setInterval(function(){" +
+            "    hideRail();" +
+            "    if(!document.getElementById('main') && document.body.classList.contains('rm-wa-chat')){" +
+            "      document.body.classList.remove('rm-wa-chat');" +
+            "      document.body.classList.add('rm-wa-list');" +
+            "    }" +
+            "  }, 800);" +
+            "}" +
+            "})();"
+        view.evaluateJavascript(js, null)
     }
 
     private fun injectMobileResponsiveCss(view: WebView) {
