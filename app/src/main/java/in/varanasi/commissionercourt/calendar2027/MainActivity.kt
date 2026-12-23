@@ -571,6 +571,9 @@ class MainActivity : AppCompatActivity() {
     private var showExternalBar by mutableStateOf(false)
     private var portalTitle by mutableStateOf("Legal Portal")
     private var showCaptureDate by mutableStateOf(false)
+    private var showWhatsAppCapture by mutableStateOf(false)
+    private var defaultMobileUserAgent: String? = null
+    private val DESKTOP_CHROME_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
     private var pageLoadProgress by mutableIntStateOf(0)
     private var showSplash by mutableStateOf(true)
     private var portalErrorUrl by mutableStateOf<String?>(null)
@@ -1179,6 +1182,28 @@ class MainActivity : AppCompatActivity() {
                         Spacer(modifier = Modifier.width(4.dp))
                     }
 
+                    if (showWhatsAppCapture) {
+                        FilledTonalButton(
+                            onClick = { captureCauseListFromWhatsAppWeb() },
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
+                            modifier = Modifier.height(34.dp),
+                            shape = RoundedCornerShape(10.dp),
+                            colors = ButtonDefaults.filledTonalButtonColors(
+                                containerColor = Color(0xFF15803D),
+                                contentColor = Color.White
+                            )
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.CheckCircle,
+                                contentDescription = "Capture Cause List",
+                                modifier = Modifier.size(15.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text("Capture Chat", fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                        }
+                        Spacer(modifier = Modifier.width(4.dp))
+                    }
+
                     FilledTonalButton(
                         onClick = { webView?.zoomOut() },
                         contentPadding = PaddingValues(horizontal = 7.dp, vertical = 0.dp),
@@ -1488,6 +1513,7 @@ class MainActivity : AppCompatActivity() {
                 view?.setBackgroundColor(if (isLocal) AndroidColor.parseColor("#0B172B") else AndroidColor.WHITE)
                 if (isLocal) {
                     showCaptureDate = false
+                    showWhatsAppCapture = false
                     showSplash = false
                     portalErrorUrl = null
                     if (isLandscapeForced) {
@@ -1527,13 +1553,23 @@ class MainActivity : AppCompatActivity() {
                         url.contains("indiacode.gov.in") -> {
                             portalTitle = "India Code"
                             showCaptureDate = false
+                            showWhatsAppCapture = false
+                        }
+                        url.contains("web.whatsapp.com") -> {
+                            portalTitle = "WhatsApp Groups (In-App)"
+                            showCaptureDate = false
+                            showWhatsAppCapture = true
                         }
                         else -> {
                             portalTitle = "Legal Portal"
                             showCaptureDate = false
+                            showWhatsAppCapture = false
                         }
                     }
-                    if (view != null) injectMobileResponsiveCss(view)
+                    if (!url.contains("web.whatsapp.com")) {
+                        showWhatsAppCapture = false
+                        if (view != null) injectMobileResponsiveCss(view)
+                    }
                 }
             }
         }
@@ -1637,11 +1673,11 @@ class MainActivity : AppCompatActivity() {
                 val pi = packageManager.getPackageInfo(packageName, 0)
                 val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
                 JSONObject().apply {
-                    put("versionName", pi.versionName ?: "9.5.1")
+                    put("versionName", pi.versionName ?: "9.6.0")
                     put("versionCode", code)
                 }.toString()
             } catch (_: Exception) {
-                """{"versionName":"9.5.1","versionCode":26}"""
+                """{"versionName":"9.6.0","versionCode":27}"""
             }
         }
 
@@ -2008,13 +2044,41 @@ class MainActivity : AppCompatActivity() {
                     val waIntent = pm.getLaunchIntentForPackage("com.whatsapp")
                         ?: pm.getLaunchIntentForPackage("com.whatsapp.w4b")
                     if (waIntent != null) {
+                        waIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                         startActivity(waIntent)
                     } else {
-                        Toast.makeText(this@MainActivity, "WhatsApp is not installed on this device.", Toast.LENGTH_SHORT).show()
+                        val fallback = Intent(Intent.ACTION_VIEW, Uri.parse("https://api.whatsapp.com/"))
+                        startActivity(fallback)
                     }
                 } catch (_: Exception) {
-                    Toast.makeText(this@MainActivity, "Could not open WhatsApp.", Toast.LENGTH_SHORT).show()
+                    try {
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://api.whatsapp.com/")))
+                    } catch (_: Exception) {
+                        Toast.makeText(this@MainActivity, "Could not launch WhatsApp.", Toast.LENGTH_SHORT).show()
+                    }
                 }
+            }
+        }
+
+        @JavascriptInterface
+        fun openWhatsAppWebInApp() {
+            runOnUiThread {
+                val wv = webView ?: return@runOnUiThread
+                if (defaultMobileUserAgent == null) {
+                    defaultMobileUserAgent = wv.settings.userAgentString
+                }
+                wv.settings.userAgentString = DESKTOP_CHROME_UA
+                wv.settings.useWideViewPort = true
+                wv.settings.loadWithOverviewMode = true
+                CookieManager.getInstance().setAcceptCookie(true)
+                CookieManager.getInstance().setAcceptThirdPartyCookies(wv, true)
+                portalErrorUrl = null
+                Toast.makeText(
+                    this@MainActivity,
+                    "Sign in via 'Link with phone number' (same phone) or QR. Tap 'Capture Chat' on any group!",
+                    Toast.LENGTH_LONG
+                ).show()
+                wv.loadUrl("https://web.whatsapp.com/")
             }
         }
     }
@@ -2073,10 +2137,56 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun captureCauseListFromWhatsAppWeb() {
+        val wv = webView ?: return
+        val js = "(function(){" +
+            "var hdr=document.querySelector('header span[dir=auto]');" +
+            "var title=hdr?hdr.innerText.trim():'WhatsApp Group';" +
+            "var nodes=document.querySelectorAll('span.selectable-text.copyable-text, div.copyable-text');" +
+            "var seen={}; var out=[];" +
+            "for(var i=Math.max(0,nodes.length-40);i<nodes.length;i++){" +
+            "  var t=(nodes[i].innerText||'').trim();" +
+            "  if(t.length>=6 && !seen[t]){ seen[t]=1; out.push(t); }" +
+            "}" +
+            "return JSON.stringify({title:title, text:out.join('\\n')});" +
+            "})();"
+        wv.evaluateJavascript(js) { raw ->
+            try {
+                if (raw.isNullOrBlank() || raw == "null") {
+                    Toast.makeText(this, "Open a WhatsApp group chat first, then tap Capture Chat.", Toast.LENGTH_LONG).show()
+                    return@evaluateJavascript
+                }
+                val unescaped = org.json.JSONTokener(raw).nextValue().toString()
+                val obj = JSONObject(unescaped)
+                val title = obj.optString("title", "WhatsApp Group")
+                val text = obj.optString("text", "").trim()
+                if (text.length < 6) {
+                    Toast.makeText(this, "Open a group chat with cause list messages first.", Toast.LENGTH_LONG).show()
+                    return@evaluateJavascript
+                }
+                val payload = JSONObject().apply {
+                    put("source", "In-App WhatsApp Web")
+                    put("title", title)
+                    put("text", text)
+                    put("receivedAt", SimpleDateFormat("dd MMM, hh:mm a", Locale.ENGLISH).format(Date()))
+                }.toString()
+                pendingWhatsAppShareJson = payload
+                Toast.makeText(this, "Captured messages from $title!", Toast.LENGTH_SHORT).show()
+                returnToHome()
+            } catch (_: Exception) {
+                Toast.makeText(this, "Could not capture messages. Open a group chat first.", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
     private fun returnToHome() {
         activeSyncCaseId = null
+        showWhatsAppCapture = false
         portalErrorUrl = null
         clearHistoryOnNextLoad = true
+        defaultMobileUserAgent?.let { ua ->
+            webView?.settings?.userAgentString = ua
+        }
         if (isLandscapeForced) {
             requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
             isLandscapeForced = false

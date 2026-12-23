@@ -1047,6 +1047,7 @@
               <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
                 <button id="btn-wa-save-cfg" type="button" class="btn btn-navy" style="font-size:11px;padding:6px 10px;">Save Group &amp; Name Filter</button>
                 <button id="btn-wa-enable-listener" type="button" class="btn-sync" style="font-size:11px;padding:6px 10px;background:#15803d;border-color:#15803d;color:#fff;">&#128276; Enable Group Auto-Capture</button>
+                <button id="btn-wa-signin-web" type="button" class="btn btn-navy" style="font-size:11px;padding:6px 10px;background:#075e54;border-color:#075e54;color:#fff;">&#128279; Sign In to WhatsApp (In-App Groups)</button>
                 <button id="btn-wa-open-app" type="button" class="icon-btn" style="font-size:11px;padding:6px 10px;">&#128172; Open WhatsApp</button>
               </div>
             </div>
@@ -2150,131 +2151,6 @@
               };
               try { localStorage.setItem(QUOTE_LIVE_CACHE_KEY, JSON.stringify({ date: todayISO(), quote: liveQuoteOverride })); } catch (e) {}
               renderDailyQuote();
-      syncDiaryToNativeAlarm();
-      window.refreshAlarmUI();
-      const bBulkOpen = document.getElementById("btn-bulk-open");
-      const bulkPanel = document.getElementById("bulk-import-panel");
-      if (bBulkOpen && bulkPanel) bBulkOpen.addEventListener("click", () => bulkPanel.classList.toggle("hidden"));
-      const bBulkClose = document.getElementById("btn-bulk-close");
-      if (bBulkClose && bulkPanel) bBulkClose.addEventListener("click", () => bulkPanel.classList.add("hidden"));
-      const bScanCam = document.getElementById("btn-scan-camera");
-      if (bScanCam) bScanCam.addEventListener("click", () => {
-        if (window.AndroidBridge && typeof window.AndroidBridge.scanPaperDiaryCamera === "function") {
-          window.AndroidBridge.scanPaperDiaryCamera();
-        } else {
-          toast("Camera OCR Scanner runs inside the Android app — paste text or upload CSV below.", "ok");
-        }
-      });
-      const bScanGal = document.getElementById("btn-scan-gallery");
-      if (bScanGal) bScanGal.addEventListener("click", () => {
-        if (window.AndroidBridge && typeof window.AndroidBridge.scanPaperDiaryGallery === "function") {
-          window.AndroidBridge.scanPaperDiaryGallery();
-        } else {
-          toast("Gallery OCR Scanner runs inside the Android app — paste text or upload CSV below.", "ok");
-        }
-      });
-      const inpBulkCsv = document.getElementById("inp-bulk-csv");
-      if (inpBulkCsv) inpBulkCsv.addEventListener("change", ev => {
-        const f = ev.target.files && ev.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          const ta = document.getElementById("bulk-raw-text");
-          if (ta) ta.value = String(r.result || "");
-          parsedBulkCases = parsePaperDiaryText(String(r.result || ""));
-          renderBulkPreview();
-          toast(`Loaded ${parsedBulkCases.length} case(s) from ${f.name}`, "ok");
-        };
-        r.readAsText(f);
-        ev.target.value = "";
-      });
-      const bBulkParse = document.getElementById("btn-bulk-parse");
-      if (bBulkParse) bBulkParse.addEventListener("click", () => {
-        const ta = document.getElementById("bulk-raw-text");
-        parsedBulkCases = parsePaperDiaryText(ta ? ta.value : "");
-        renderBulkPreview();
-        if (!parsedBulkCases.length) toast("Paste or scan at least one case line first.", "err");
-      });
-      const bBulkClear = document.getElementById("btn-bulk-clear");
-      if (bBulkClear) bBulkClear.addEventListener("click", () => {
-        const ta = document.getElementById("bulk-raw-text");
-        if (ta) ta.value = "";
-        parsedBulkCases = [];
-        renderBulkPreview();
-      });
-      const bulkList = document.getElementById("bulk-preview-list");
-      if (bulkList) {
-        bulkList.addEventListener("input", ev => {
-          const row = ev.target.closest("[data-bulk-idx]");
-          const fld = ev.target.dataset.bulkField;
-          if (row && fld && parsedBulkCases[Number(row.dataset.bulkIdx)]) {
-            parsedBulkCases[Number(row.dataset.bulkIdx)][fld] = ev.target.value;
-          }
-        });
-        bulkList.addEventListener("click", ev => {
-          const rm = ev.target.closest("[data-bulk-rm]");
-          if (rm) {
-            parsedBulkCases.splice(Number(rm.dataset.bulkRm), 1);
-            renderBulkPreview();
-          }
-        });
-      }
-      const bBulkConfirm = document.getElementById("btn-bulk-confirm");
-      if (bBulkConfirm) bBulkConfirm.addEventListener("click", () => {
-        if (!parsedBulkCases.length) return;
-        const nowTs = Date.now();
-        let added = 0;
-        parsedBulkCases.forEach((c, idx) => {
-          if (!c.caseNo && !c.party) return;
-          state.diaryCases.push({
-            id: "c_" + (nowTs + idx),
-            caseNo: (c.caseNo || `Case-${idx + 1}`).trim(),
-            party: (c.party || "Party").trim(),
-            court: (c.court || "Commissioner's Court, Varanasi").trim(),
-            section: (c.section || "").trim(),
-            nextDate: c.nextDate || "",
-            stage: (c.stage || "").trim(),
-            notes: (c.notes || "Imported from Paper Diary").trim(),
-            prevDates: []
-          });
-          added++;
-        });
-        saveDiary();
-        parsedBulkCases = [];
-        const ta = document.getElementById("bulk-raw-text");
-        if (ta) ta.value = "";
-        renderBulkPreview();
-        if (bulkPanel) bulkPanel.classList.add("hidden");
-        renderAll();
-        toast(`Imported ${added} case(s) into Rajaswa Mitra Case Diary!`, "ok");
-      });
-      const bToggleAlarm = document.getElementById("btn-toggle-alarm");
-      if (bToggleAlarm) bToggleAlarm.addEventListener("click", () => {
-        const cur = getLocalAlarmState();
-        saveHearingAlarmConfig(!cur.enabled);
-      });
-      const inpAlarmTime = document.getElementById("inp-alarm-time");
-      if (inpAlarmTime) inpAlarmTime.addEventListener("change", () => {
-        const cur = getLocalAlarmState();
-        if (cur.enabled) saveHearingAlarmConfig(true);
-        else {
-          const parts = inpAlarmTime.value.split(":");
-          const h = parseInt(parts[0], 10) || 8, m = parseInt(parts[1], 10) || 30;
-          try { localStorage.setItem(ALARM_LOCAL_KEY, JSON.stringify({ enabled: false, hour: h, minute: m })); } catch (e) {}
-          window.refreshAlarmUI();
-        }
-      });
-      const bAlarmTest = document.getElementById("btn-alarm-test");
-      if (bAlarmTest) bAlarmTest.addEventListener("click", () => {
-        syncDiaryToNativeAlarm();
-        if (window.AndroidBridge && typeof window.AndroidBridge.testHearingAlarmNow === "function") {
-          window.AndroidBridge.testHearingAlarmNow();
-        } else {
-          const today = todayISO();
-          const due = (state.diaryCases || []).filter(c => c.nextDate === today);
-          toast(due.length ? `⚖ ${due.length} hearing(s) today! Native sound alarm runs in Android app.` : "Test OK — Native morning alarms run in the Android app.", "ok");
-        }
-      });
               if (!silent) toast("Fetched live Bhagavad Gita shloka (Hindi + English)", "ok");
               return;
             }
@@ -2707,7 +2583,7 @@
     }
 
 
-    const APP_VERSION_DEFAULT = "9.5.1";
+    const APP_VERSION_DEFAULT = "9.6.0";
     const APP_BUILD_DEFAULT = 24;
     const REPO_KEY = "ccv_update_repo_v1";
     // Tip for developer: you can replace the empty string below with your "username/repo-name" before building so all users have it pre-filled!
@@ -3678,6 +3554,132 @@
           }
         } catch (e) {}
       }
+      syncDiaryToNativeAlarm();
+      window.refreshAlarmUI();
+      const bBulkOpen = document.getElementById("btn-bulk-open");
+      const bulkPanel = document.getElementById("bulk-import-panel");
+      if (bBulkOpen && bulkPanel) bBulkOpen.addEventListener("click", () => { bulkPanel.classList.toggle("hidden"); if (!bulkPanel.classList.contains("hidden")) bulkPanel.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+      const bBulkClose = document.getElementById("btn-bulk-close");
+      if (bBulkClose && bulkPanel) bBulkClose.addEventListener("click", () => bulkPanel.classList.add("hidden"));
+      const bScanCam = document.getElementById("btn-scan-camera");
+      if (bScanCam) bScanCam.addEventListener("click", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.scanPaperDiaryCamera === "function") {
+          window.AndroidBridge.scanPaperDiaryCamera();
+        } else {
+          toast("Camera OCR Scanner runs inside the Android app — paste text or upload CSV below.", "ok");
+        }
+      });
+      const bScanGal = document.getElementById("btn-scan-gallery");
+      if (bScanGal) bScanGal.addEventListener("click", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.scanPaperDiaryGallery === "function") {
+          window.AndroidBridge.scanPaperDiaryGallery();
+        } else {
+          toast("Gallery OCR Scanner runs inside the Android app — paste text or upload CSV below.", "ok");
+        }
+      });
+      const inpBulkCsv = document.getElementById("inp-bulk-csv");
+      if (inpBulkCsv) inpBulkCsv.addEventListener("change", ev => {
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const ta = document.getElementById("bulk-raw-text");
+          if (ta) ta.value = String(r.result || "");
+          parsedBulkCases = parsePaperDiaryText(String(r.result || ""));
+          renderBulkPreview();
+          toast(`Loaded ${parsedBulkCases.length} case(s) from ${f.name}`, "ok");
+        };
+        r.readAsText(f);
+        ev.target.value = "";
+      });
+      const bBulkParse = document.getElementById("btn-bulk-parse");
+      if (bBulkParse) bBulkParse.addEventListener("click", () => {
+        const ta = document.getElementById("bulk-raw-text");
+        parsedBulkCases = parsePaperDiaryText(ta ? ta.value : "");
+        renderBulkPreview();
+        if (!parsedBulkCases.length) toast("Paste or scan at least one case line first.", "err");
+      });
+      const bBulkClear = document.getElementById("btn-bulk-clear");
+      if (bBulkClear) bBulkClear.addEventListener("click", () => {
+        const ta = document.getElementById("bulk-raw-text");
+        if (ta) ta.value = "";
+        parsedBulkCases = [];
+        renderBulkPreview();
+      });
+      const bulkList = document.getElementById("bulk-preview-list");
+      if (bulkList) {
+        bulkList.addEventListener("input", ev => {
+          const row = ev.target.closest("[data-bulk-idx]");
+          const fld = ev.target.dataset.bulkField;
+          if (row && fld && parsedBulkCases[Number(row.dataset.bulkIdx)]) {
+            parsedBulkCases[Number(row.dataset.bulkIdx)][fld] = ev.target.value;
+          }
+        });
+        bulkList.addEventListener("click", ev => {
+          const rm = ev.target.closest("[data-bulk-rm]");
+          if (rm) {
+            parsedBulkCases.splice(Number(rm.dataset.bulkRm), 1);
+            renderBulkPreview();
+          }
+        });
+      }
+      const bBulkConfirm = document.getElementById("btn-bulk-confirm");
+      if (bBulkConfirm) bBulkConfirm.addEventListener("click", () => {
+        if (!parsedBulkCases.length) return;
+        const nowTs = Date.now();
+        let added = 0;
+        parsedBulkCases.forEach((c, idx) => {
+          if (!c.caseNo && !c.party) return;
+          state.diaryCases.push({
+            id: "c_" + (nowTs + idx),
+            caseNo: (c.caseNo || `Case-${idx + 1}`).trim(),
+            party: (c.party || "Party").trim(),
+            court: (c.court || "Commissioner's Court, Varanasi").trim(),
+            section: (c.section || "").trim(),
+            nextDate: c.nextDate || "",
+            stage: (c.stage || "").trim(),
+            notes: (c.notes || "Imported from Paper Diary").trim(),
+            prevDates: []
+          });
+          added++;
+        });
+        saveDiary();
+        parsedBulkCases = [];
+        const ta = document.getElementById("bulk-raw-text");
+        if (ta) ta.value = "";
+        renderBulkPreview();
+        if (bulkPanel) bulkPanel.classList.add("hidden");
+        renderAll();
+        toast(`Imported ${added} case(s) into Rajaswa Mitra Case Diary!`, "ok");
+      });
+      const bToggleAlarm = document.getElementById("btn-toggle-alarm");
+      if (bToggleAlarm) bToggleAlarm.addEventListener("click", () => {
+        const cur = getLocalAlarmState();
+        saveHearingAlarmConfig(!cur.enabled);
+      });
+      const inpAlarmTime = document.getElementById("inp-alarm-time");
+      if (inpAlarmTime) inpAlarmTime.addEventListener("change", () => {
+        const cur = getLocalAlarmState();
+        if (cur.enabled) saveHearingAlarmConfig(true);
+        else {
+          const parts = inpAlarmTime.value.split(":");
+          const h = parseInt(parts[0], 10) || 8, m = parseInt(parts[1], 10) || 30;
+          try { localStorage.setItem(ALARM_LOCAL_KEY, JSON.stringify({ enabled: false, hour: h, minute: m })); } catch (e) {}
+          window.refreshAlarmUI();
+        }
+      });
+      const bAlarmTest = document.getElementById("btn-alarm-test");
+      if (bAlarmTest) bAlarmTest.addEventListener("click", () => {
+        syncDiaryToNativeAlarm();
+        if (window.AndroidBridge && typeof window.AndroidBridge.testHearingAlarmNow === "function") {
+          window.AndroidBridge.testHearingAlarmNow();
+        } else {
+          const today = todayISO();
+          const due = (state.diaryCases || []).filter(c => c.nextDate === today);
+          toast(due.length ? `⚖ ${due.length} hearing(s) today! Native sound alarm runs in Android app.` : "Test OK — Native morning alarms run in the Android app.", "ok");
+        }
+      });
+
       initWhatsAppCauseListFeature();
       if (window.AndroidBridge && typeof window.AndroidBridge.consumePendingWhatsAppShare === "function") {
         try {
@@ -3687,7 +3689,7 @@
       }
     });
 
-    /* ========= WHATSAPP COURT CAUSE LIST SYNC (v9.5.1) ========= */
+    /* ========= WHATSAPP COURT CAUSE LIST SYNC (v9.6.0) ========= */
     const WA_GROUPS_KEY = "rm_wa_groups_v1";
     const WA_ADV_KEY = "rm_wa_adv_filter_v1";
     const WA_DEFAULT_GROUPS = "Cause List, Commissioner Court, Revenue Court, Varanasi, वाद सूची, High Court";
@@ -4102,6 +4104,14 @@
       const bClose = document.getElementById("btn-wa-close");
       const bSaveCfg = document.getElementById("btn-wa-save-cfg");
       const bEnable = document.getElementById("btn-wa-enable-listener");
+      const bSignInWa = document.getElementById("btn-wa-signin-web");
+      if (bSignInWa) bSignInWa.addEventListener("click", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.openWhatsAppWebInApp === "function") {
+          window.AndroidBridge.openWhatsAppWebInApp();
+        } else {
+          window.open("https://web.whatsapp.com/", "_blank");
+        }
+      });
       const bOpenWa = document.getElementById("btn-wa-open-app");
       const bClearInbox = document.getElementById("btn-wa-clear-inbox");
       const bPickPdf = document.getElementById("btn-wa-pick-pdf");
