@@ -260,6 +260,16 @@
     .ecourts-tile span { font-size: 10.5px; color: var(--muted); line-height: 1.3; }
     .btn-ecourts-sync { background: #0369a1; color: #fff; border: none; border-radius: 7px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
     .btn-ecourts-sync:hover { background: #075985; }
+    .wa-ai-bar { margin: 8px 0 10px; padding: 10px 11px; border-radius: 10px; background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%); border: 1px solid #c7d2fe; }
+    .wa-ai-bar-title { font-size: 11.5px; font-weight: 800; color: #3730a3; margin-bottom: 6px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .wa-ai-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btn-wa-ai { background: #4f46e5; color: #fff; border: none; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+    .btn-wa-ai:hover { background: #4338ca; }
+    .btn-wa-ai-sec { background: #fff; color: #3730a3; border: 1px solid #a5b4fc; border-radius: 8px; padding: 6px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .btn-wa-ai-sec:hover { background: #e0e7ff; }
+    [data-theme="dark"] .wa-ai-bar { background: linear-gradient(135deg, #1e1b4b 0%, #2e1065 100%); border-color: #4338ca; }
+    [data-theme="dark"] .wa-ai-bar-title { color: #c7d2fe; }
+    [data-theme="dark"] .btn-wa-ai-sec { background: #1e293b; color: #c7d2fe; border-color: #4f46e5; }
     [data-theme="dark"] .ecourts-tile { background: #1e293b; border-color: #334155; }
     [data-theme="dark"] .ecourts-tile strong { color: #93c5fd; }
     .toast-wrap { position: fixed; right: 14px; bottom: 14px; z-index: 60; display: flex; flex-direction: column; gap: 6px; }
@@ -1233,6 +1243,15 @@
             </div>
             <div id="wa-source-meta" class="m-sub" style="margin-bottom:4px;font-weight:700;color:#166534;"></div>
             <textarea id="wa-raw-text" rows="4" style="width:100%;font-size:12px;margin-bottom:6px;" placeholder="Shared or auto-captured WhatsApp Cause List text appears here automatically — or paste today's WhatsApp Cause List message here to instantly find &amp; sync your cases."></textarea>
+            <div class="wa-ai-bar">
+              <div class="wa-ai-bar-title">&#10024; Gemini AI Cause List Intelligence <span style="font-weight:600;opacity:0.85;">(Works with My Gemini Account &amp; API Key)</span></div>
+              <div class="wa-ai-actions">
+                <button id="btn-wa-ai-match" type="button" class="btn-wa-ai">&#10024; AI Smart Match &amp; Summary</button>
+                <button id="btn-wa-ai-extract" type="button" class="btn-wa-ai-sec">&#128203; Extract Cases &amp; Dates</button>
+                <button id="btn-wa-ai-client" type="button" class="btn-wa-ai-sec">&#128221; Draft Client Update (Hi/En)</button>
+                <button id="btn-wa-ai-account" type="button" class="btn-wa-ai-sec">&#128272; Open in My Gemini Account</button>
+              </div>
+            </div>
 
             <div id="wa-match-wrap" class="hidden">
               <div style="margin-bottom:6px;">
@@ -1540,7 +1559,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div>
                 <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--muted);">Installed Version</div>
-                <div id="upd-current-ver" style="font-size:16px; font-weight:800; color:var(--navy);">v10.4.2 (Build 45)</div>
+                <div id="upd-current-ver" style="font-size:16px; font-weight:800; color:var(--navy);">v10.5.0 (Build 46)</div>
               </div>
               <button id="btn-check-update" type="button" class="btn btn-navy">Check for Updates</button>
             </div>
@@ -2968,8 +2987,8 @@
     }
 
 
-    const APP_VERSION_DEFAULT = "10.4.2";
-    const APP_BUILD_DEFAULT = 45;
+    const APP_VERSION_DEFAULT = "10.5.0";
+    const APP_BUILD_DEFAULT = 46;
     const REPO_KEY = "ccv_update_repo_v1";
     // Tip for developer: you can replace the empty string below with your "username/repo-name" before building so all users have it pre-filled!
     const DEFAULT_GITHUB_REPO = "Rahulspiky/-up-revenue-court-calendar-law-2027";
@@ -4464,6 +4483,62 @@
       }
     }
 
+    function buildWhatsAppGeminiPrompt(mode) {
+      const ta = document.getElementById("wa-raw-text");
+      const raw = ta ? ta.value.trim() : "";
+      if (!raw) return "";
+      const advName = typeof getLocalWaAdvocateFilter === "function" ? getLocalWaAdvocateFilter() : "Rahul Sharma, राहुल शर्मा";
+      const diarySummary = (state.diaryCases || []).slice(0, 35).map(c =>
+        `- ${c.caseNo || "N/A"} | ${c.party || "N/A"} | Court: ${c.court || "Commissioner's Court, Varanasi"} | Next: ${c.nextDate || "TBD"}`
+      ).join("\n") || "(No cases saved in Diary yet)";
+      const clipped = raw.length > 9000 ? raw.slice(0, 9000) + "\n...[truncated]..." : raw;
+
+      if (mode === "extract") {
+        return "You are a legal assistant for Commissioner's Court, Varanasi (UP Revenue & District Courts).\n" +
+          "Parse the captured WhatsApp Court Cause List / Notice below (may contain Hindi/English OCR text) into a clean structured Markdown table with columns: Sl. No. | Case No. | Party Name | Court | Next Hearing Date | Stage/Remark.\n" +
+          "Highlight any entries mentioning Advocate: " + advName + ".\n\n" +
+          "=== CAPTURED WHATSAPP CAUSE LIST / CHAT ===\n" + clipped;
+      }
+      if (mode === "client") {
+        return "You are a legal assistant for Adv. Rahul Sharma (Chamber No. 25, Commissioner's Court, Varanasi).\n" +
+          "Based on the captured WhatsApp Court Cause List / Amended List / Notice below, draft a polite, concise WhatsApp status update for the client in BOTH Hindi (Devanagari) and English, clearly stating the court update, listing status/date, and next steps.\n\n" +
+          "=== CAPTURED WHATSAPP CAUSE LIST / CHAT ===\n" + clipped;
+      }
+      return "You are an expert legal assistant for Commissioner's Court, Varanasi (UP Revenue Code 2006 & District Courts).\n" +
+        "Analyze the captured WhatsApp Court Cause List / Chat / PDF OCR below against my Advocate Name (" + advName + ") and my Case Diary below.\n" +
+        "1. Find ALL exact OR fuzzy/Hindi-English transliterated matches (e.g., matching Hindi/English spellings or partial case numbers) with Serial No., Case No., Party Name, Court, and Next Date.\n" +
+        "2. Summarize any important court notices, amended cause lists (संशोधित लिस्ट), adjournments, or urgent deadlines.\n" +
+        "3. Provide a clear, concise briefing I can act on immediately.\n\n" +
+        "=== MY CASE DIARY ===\n" + diarySummary + "\n\n" +
+        "=== CAPTURED WHATSAPP CAUSE LIST / CHAT ===\n" + clipped;
+    }
+
+    function sendWhatsAppCauseListToGemini(mode) {
+      const prompt = buildWhatsAppGeminiPrompt(mode);
+      if (!prompt) {
+        toast("Capture a WhatsApp chat/PDF or paste a Cause List first.", "warn");
+        return;
+      }
+      const hasKey = (typeof getGeminiKeyEverywhere === "function") ? Boolean(getGeminiKeyEverywhere()) : false;
+      if (typeof setView === "function") setView("ai");
+      if (mode === "account" || !hasKey) {
+        if (typeof setAiMode === "function") setAiMode("account");
+        const acctInp = document.getElementById("ai-acct-input");
+        if (acctInp) acctInp.value = prompt;
+        if (typeof launchGeminiAccountInApp === "function") {
+          launchGeminiAccountInApp("https://gemini.google.com/app", prompt);
+        }
+      } else {
+        if (typeof setAiMode === "function") setAiMode("api");
+        const apiInp = document.getElementById("ai-input");
+        if (apiInp) apiInp.value = prompt;
+        const btnSend = document.getElementById("btn-ai-send");
+        if (btnSend) {
+          setTimeout(() => btnSend.click(), 80);
+        }
+      }
+    }
+
     function handleWhatsAppCauseListPayload(payload) {
       if (!payload || !payload.text) return;
       if (typeof setView === "function") setView("diary");
@@ -4474,6 +4549,10 @@
       const ta = document.getElementById("wa-raw-text");
       if (ta) ta.value = payload.text;
       runWhatsAppCauseListAnalysis();
+      if (payload.autoAi) {
+        setTimeout(() => sendWhatsAppCauseListToGemini("match"), 150);
+        return;
+      }
       if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
@@ -4514,6 +4593,10 @@
       const bClearInbox = document.getElementById("btn-wa-clear-inbox");
       const bPickPdf = document.getElementById("btn-wa-pick-pdf");
       const bPickPhoto = document.getElementById("btn-wa-pick-photo");
+      document.getElementById("btn-wa-ai-match")?.addEventListener("click", () => sendWhatsAppCauseListToGemini("match"));
+      document.getElementById("btn-wa-ai-extract")?.addEventListener("click", () => sendWhatsAppCauseListToGemini("extract"));
+      document.getElementById("btn-wa-ai-client")?.addEventListener("click", () => sendWhatsAppCauseListToGemini("client"));
+      document.getElementById("btn-wa-ai-account")?.addEventListener("click", () => sendWhatsAppCauseListToGemini("account"));
       const bAnalyze = document.getElementById("btn-wa-analyze");
       const bClearText = document.getElementById("btn-wa-clear-text");
       const bMine = document.getElementById("btn-wa-filter-mine");

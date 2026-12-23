@@ -313,6 +313,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private var pendingWhatsAppShareJson: String? = null
+    private var pendingWhatsAppAutoAi: Boolean = false
     private var waBroadcastReceiver: BroadcastReceiver? = null
 
     private val pickCauseListPdfLauncher = registerForActivityResult(
@@ -502,10 +503,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun deliverWhatsAppCauseListToWeb(source: String, title: String, rawText: String) {
+        val useAutoAi = pendingWhatsAppAutoAi
+        pendingWhatsAppAutoAi = false
         val payload = JSONObject().apply {
             put("source", source)
             put("title", title)
             put("text", rawText)
+            put("autoAi", useAutoAi)
             put("receivedAt", SimpleDateFormat("dd MMM, hh:mm a", Locale.ENGLISH).format(Date()))
         }.toString()
         pendingWhatsAppShareJson = payload
@@ -1196,8 +1200,8 @@ class MainActivity : AppCompatActivity() {
 
                     if (showWhatsAppCapture) {
                         FilledTonalButton(
-                            onClick = { captureCauseListFromWhatsAppWeb() },
-                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
+                            onClick = { captureCauseListFromWhatsAppWeb(sendToAi = false) },
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
                             modifier = Modifier.height(34.dp),
                             shape = RoundedCornerShape(10.dp),
                             colors = ButtonDefaults.filledTonalButtonColors(
@@ -1208,10 +1212,23 @@ class MainActivity : AppCompatActivity() {
                             Icon(
                                 imageVector = Icons.Rounded.CheckCircle,
                                 contentDescription = "Capture Cause List",
-                                modifier = Modifier.size(15.dp)
+                                modifier = Modifier.size(14.dp)
                             )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text("Capture Chat", fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                            Spacer(modifier = Modifier.width(3.dp))
+                            Text("Capture", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        }
+                        Spacer(modifier = Modifier.width(4.dp))
+                        FilledTonalButton(
+                            onClick = { captureCauseListFromWhatsAppWeb(sendToAi = true) },
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+                            modifier = Modifier.height(34.dp),
+                            shape = RoundedCornerShape(10.dp),
+                            colors = ButtonDefaults.filledTonalButtonColors(
+                                containerColor = Color(0xFF4F46E5),
+                                contentColor = Color.White
+                            )
+                        ) {
+                            Text("✨ AI", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
                         }
                         Spacer(modifier = Modifier.width(4.dp))
                     }
@@ -2434,7 +2451,8 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun captureCauseListFromWhatsAppWeb() {
+    private fun captureCauseListFromWhatsAppWeb(sendToAi: Boolean = false) {
+        pendingWhatsAppAutoAi = sendToAi
         val wv = webView ?: return
         val js = "(function(){" +
             "var dlBtns=Array.from(document.querySelectorAll('button[aria-label*=\"Download\" i],a[download],[data-icon=\"download\"],[data-testid=\"media-download\"]'));" +
@@ -2477,14 +2495,20 @@ class MainActivity : AppCompatActivity() {
                     Toast.makeText(this, "No text cause list found. Tap a PDF/Photo to open it, then tap Capture Chat or Download (↓).", Toast.LENGTH_LONG).show()
                     return@evaluateJavascript
                 }
+                pendingWhatsAppAutoAi = false
                 val payload = JSONObject().apply {
                     put("source", "In-App WhatsApp Web")
                     put("title", title)
                     put("text", text)
+                    put("autoAi", sendToAi)
                     put("receivedAt", SimpleDateFormat("dd MMM, hh:mm a", Locale.ENGLISH).format(Date()))
                 }.toString()
                 pendingWhatsAppShareJson = payload
-                Toast.makeText(this, "Captured messages from $title!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this,
+                    if (sendToAi) "Sending $title to Gemini AI..." else "Captured messages from $title!",
+                    Toast.LENGTH_SHORT
+                ).show()
                 returnToHome()
             } catch (_: Exception) {
                 Toast.makeText(this, "Could not capture messages. Open a group chat first.", Toast.LENGTH_LONG).show()

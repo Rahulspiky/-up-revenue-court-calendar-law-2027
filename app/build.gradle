@@ -11,8 +11,8 @@ android {
         applicationId "in.varanasi.commissionercourt.calendar2027"
         minSdk 23
         targetSdk 34
-        versionCode 45
-        versionName "10.4.2"
+        versionCode 46
+        versionName "10.5.0"
     }
 
     signingConfigs {
