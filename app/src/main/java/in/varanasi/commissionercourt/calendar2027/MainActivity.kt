@@ -1676,11 +1676,11 @@ class MainActivity : AppCompatActivity() {
                 val pi = packageManager.getPackageInfo(packageName, 0)
                 val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
                 JSONObject().apply {
-                    put("versionName", pi.versionName ?: "10.0.1")
+                    put("versionName", pi.versionName ?: "10.0.2")
                     put("versionCode", code)
                 }.toString()
             } catch (_: Exception) {
-                """{"versionName":"10.0.1","versionCode":29}"""
+                """{"versionName":"10.0.2","versionCode":30}"""
             }
         }
 
@@ -2206,65 +2206,97 @@ class MainActivity : AppCompatActivity() {
             "  var st=document.createElement('style'); st.id='rm-wa-mobile-style';" +
             "  st.textContent=" +
             "    'html,body,#app{width:100vw !important;max-width:100vw !important;min-width:0 !important;overflow-x:hidden !important;margin:0 !important;padding:0 !important;}'" +
-            "    +'#app .two, #app [data-testid=\"chat-list-container\"]{min-width:0 !important;width:100vw !important;max-width:100vw !important;}'" +
-            "    +'#app > div, #app > div > div{min-width:0 !important;max-width:100vw !important;}'" +
-            "    +'body.rm-wa-list #main{display:none !important;}'" +
-            "    +'body.rm-wa-list #side{width:100vw !important;max-width:100vw !important;flex:1 1 100vw !important;}'" +
-            "    +'body.rm-wa-list #side > *{max-width:100vw !important;}'" +
-            "    +'body.rm-wa-chat #side{display:none !important;}'" +
-            "    +'body.rm-wa-chat header[data-tab=\"2\"], body.rm-wa-chat [aria-label=\"Chats\"] ~ nav{display:none !important;}'" +
-            "    +'body.rm-wa-chat #main{position:fixed !important;inset:0 !important;width:100vw !important;max-width:100vw !important;height:100vh !important;z-index:9990 !important;background:#efeae2 !important;}'" +
             "    +'#rm-wa-back-btn{position:fixed;top:10px;left:10px;z-index:99999;background:#075e54;color:#fff;border:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,0.3);display:none;}'" +
             "    +'body.rm-wa-chat #rm-wa-back-btn{display:inline-flex !important;align-items:center;gap:4px;}'" +
-            "    +'body.rm-wa-chat #main header{padding-left:92px !important;}';" +
+            "    +'body.rm-wa-chat #main header{padding-left:96px !important;}';" +
             "  document.head.appendChild(st);" +
             "}" +
             "if(!document.getElementById('rm-wa-back-btn')){" +
             "  var btn=document.createElement('button'); btn.id='rm-wa-back-btn'; btn.type='button'; btn.textContent='\\u2190 Chats';" +
-            "  btn.addEventListener('click',function(){" +
-            "    document.body.classList.remove('rm-wa-chat');" +
-            "    document.body.classList.add('rm-wa-list');" +
-            "    window.scrollTo(0,0);" +
-            "  });" +
+            "  btn.addEventListener('click',function(){ window.__rmWaMode='list'; window.__rmWaApply && window.__rmWaApply(); });" +
             "  document.body.appendChild(btn);" +
             "}" +
             "if(!window.__rmWaMobileBound){" +
             "  window.__rmWaMobileBound=true;" +
-            "  document.body.classList.add('rm-wa-list');" +
-            "  function hideRail(){" +
+            "  window.__rmWaMode='list';" +
+            "  function getAncestors(el){ var a=[]; while(el && el!==document.body){ a.push(el); el=el.parentElement; } return a; }" +
+            "  function findPanes(){" +
             "    var side=document.getElementById('side');" +
-            "    if(side && side.parentElement){" +
-            "      side.parentElement.style.minWidth='0';" +
-            "      side.parentElement.style.maxWidth='100vw';" +
-            "      side.parentElement.style.flex='1 1 100vw';" +
-            "      var prev=side.parentElement.previousElementSibling;" +
-            "      if(prev && prev.offsetWidth > 0 && prev.offsetWidth < 90){ prev.style.display='none'; }" +
+            "    var main=document.getElementById('main');" +
+            "    if(!side) return null;" +
+            "    var sAnc=getAncestors(side);" +
+            "    var lca=null, sidePane=side, mainPane=main;" +
+            "    if(main){" +
+            "      var mAnc=getAncestors(main);" +
+            "      for(var i=0;i<sAnc.length;i++){" +
+            "        var idx=mAnc.indexOf(sAnc[i]);" +
+            "        if(idx>=0){" +
+            "          lca=sAnc[i];" +
+            "          sidePane=(i>0)?sAnc[i-1]:side;" +
+            "          mainPane=(idx>0)?mAnc[idx-1]:main;" +
+            "          break;" +
+            "        }" +
+            "      }" +
+            "    } else {" +
+            "      lca=side.parentElement ? side.parentElement.parentElement : null;" +
+            "      sidePane=side.parentElement || side;" +
             "    }" +
+            "    return {lca:lca, sidePane:sidePane, mainPane:mainPane};" +
+            "  }" +
+            "  window.__rmWaApply=function(){" +
+            "    var p=findPanes(); if(!p || !p.lca) return;" +
+            "    var cur=p.lca;" +
+            "    while(cur && cur!==document.body){" +
+            "      cur.style.setProperty('min-width','0','important');" +
+            "      cur.style.setProperty('max-width','100vw','important');" +
+            "      cur.style.setProperty('width','100vw','important');" +
+            "      cur=cur.parentElement;" +
+            "    }" +
+            "    var children=Array.prototype.slice.call(p.lca.children);" +
+            "    var hasMain=Boolean(document.getElementById('main'));" +
+            "    var mode=(window.__rmWaMode==='chat' && hasMain)?'chat':'list';" +
+            "    document.body.classList.toggle('rm-wa-chat', mode==='chat');" +
+            "    document.body.classList.toggle('rm-wa-list', mode==='list');" +
+            "    children.forEach(function(ch){" +
+            "      if(mode==='chat'){" +
+            "        if(ch===p.mainPane){" +
+            "          ch.style.setProperty('display','flex','important');" +
+            "          ch.style.setProperty('width','100vw','important');" +
+            "          ch.style.setProperty('max-width','100vw','important');" +
+            "          ch.style.setProperty('min-width','0','important');" +
+            "          ch.style.setProperty('flex','1 1 100vw','important');" +
+            "        } else {" +
+            "          ch.style.setProperty('display','none','important');" +
+            "        }" +
+            "      } else {" +
+            "        if(ch===p.sidePane){" +
+            "          ch.style.setProperty('display','flex','important');" +
+            "          ch.style.setProperty('width','100vw','important');" +
+            "          ch.style.setProperty('max-width','100vw','important');" +
+            "          ch.style.setProperty('min-width','0','important');" +
+            "          ch.style.setProperty('flex','1 1 100vw','important');" +
+            "        } else {" +
+            "          ch.style.setProperty('display','none','important');" +
+            "        }" +
+            "      }" +
+            "    });" +
             "    document.querySelectorAll('a,button,div').forEach(function(el){" +
             "      if(el.childElementCount===0 && /Get WhatsApp for Windows/i.test(el.textContent||'')){" +
             "        var box=el.closest('div'); if(box && box.offsetHeight < 90) box.style.display='none';" +
             "      }" +
             "    });" +
-            "  }" +
+            "    window.scrollTo(0,0);" +
+            "  };" +
             "  document.addEventListener('click',function(ev){" +
             "    if(ev.target && ev.target.closest && ev.target.closest('#side [role=\"listitem\"], #side [role=\"row\"], #pane-side [role=\"listitem\"], #pane-side [role=\"row\"]')){" +
-            "      setTimeout(function(){" +
-            "        if(document.getElementById('main')){" +
-            "          document.body.classList.remove('rm-wa-list');" +
-            "          document.body.classList.add('rm-wa-chat');" +
-            "          window.scrollTo(0,0);" +
-            "        }" +
-            "      }, 160);" +
+            "      window.__rmWaMode='chat';" +
+            "      setTimeout(window.__rmWaApply, 120);" +
+            "      setTimeout(window.__rmWaApply, 400);" +
             "    }" +
             "  }, true);" +
-            "  setInterval(function(){" +
-            "    hideRail();" +
-            "    if(!document.getElementById('main') && document.body.classList.contains('rm-wa-chat')){" +
-            "      document.body.classList.remove('rm-wa-chat');" +
-            "      document.body.classList.add('rm-wa-list');" +
-            "    }" +
-            "  }, 800);" +
+            "  setInterval(window.__rmWaApply, 700);" +
             "}" +
+            "window.__rmWaApply && window.__rmWaApply();" +
             "})();"
         view.evaluateJavascript(js, null)
     }
