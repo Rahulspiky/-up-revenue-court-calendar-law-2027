@@ -160,6 +160,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private var webView: WebView? = null
+    @Volatile private var currentWebUrl: String = HOME_URL
+    private fun isOnLocalApp(): Boolean = currentWebUrl.startsWith("file:///android_asset/")
+    private fun isOnWhatsAppWeb(): Boolean = currentWebUrl.startsWith("https://web.whatsapp.com")
     private var isLandscapeForced = false
     private var clearHistoryOnNextLoad = false
 
@@ -1537,6 +1540,7 @@ class MainActivity : AppCompatActivity() {
             }
 
             override fun onPageFinished(view: WebView?, url: String?) {
+                if (url != null) currentWebUrl = url
                 super.onPageFinished(view, url)
                 val isLocal = url != null && url.startsWith("file:///android_asset/")
                 showExternalBar = !isLocal
@@ -1597,9 +1601,7 @@ class MainActivity : AppCompatActivity() {
                             showWhatsAppCapture = false
                         }
                     }
-                    if (url.contains("web.whatsapp.com")) {
-                        if (view != null) injectWhatsAppMobileCss(view)
-                    } else {
+                    if (!url.contains("web.whatsapp.com")) {
                         showWhatsAppCapture = false
                         if (view != null) injectMobileResponsiveCss(view)
                     }
@@ -1702,20 +1704,22 @@ class MainActivity : AppCompatActivity() {
     inner class WebAppBridge {
         @JavascriptInterface
         fun getAppVersion(): String {
+            if (!isOnLocalApp()) return "{}"
             return try {
                 val pi = packageManager.getPackageInfo(packageName, 0)
                 val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
                 JSONObject().apply {
-                    put("versionName", pi.versionName ?: "10.0.5")
+                    put("versionName", pi.versionName ?: "10.1.0")
                     put("versionCode", code)
                 }.toString()
             } catch (_: Exception) {
-                """{"versionName":"10.0.5","versionCode":33}"""
+                """{"versionName":"10.1.0","versionCode":34}"""
             }
         }
 
         @JavascriptInterface
         fun getPrivacyState(): String {
+            if (!isOnLocalApp()) return "{}"
             val prefs = getSharedPreferences(PREFS_PRIVACY, Context.MODE_PRIVATE)
             val email = prefs.getString(KEY_GOOGLE_EMAIL, "") ?: ""
             val name = prefs.getString(KEY_GOOGLE_NAME, "") ?: ""
@@ -1732,26 +1736,31 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun startGoogleSignIn() {
+            if (!isOnLocalApp()) return
             runOnUiThread { launchGoogleSignIn() }
         }
 
         @JavascriptInterface
         fun signOutGoogle() {
+            if (!isOnLocalApp()) return
             runOnUiThread { performGoogleSignOut() }
         }
 
         @JavascriptInterface
         fun syncCloudBackup(payloadJson: String, interactive: Boolean) {
+            if (!isOnLocalApp()) return
             runOnUiThread { uploadCloudBackup(payloadJson, interactive) }
         }
 
         @JavascriptInterface
         fun restoreCloudBackup(interactive: Boolean) {
+            if (!isOnLocalApp()) return
             runOnUiThread { triggerCloudRestore(interactive) }
         }
 
         @JavascriptInterface
         fun getHearingAlarmState(): String {
+            if (!isOnLocalApp()) return "{}"
             val p = getSharedPreferences(HearingAlarmScheduler.PREFS_ALARM, Context.MODE_PRIVATE)
             return JSONObject().apply {
                 put("enabled", p.getBoolean(HearingAlarmScheduler.KEY_ENABLED, false))
@@ -1762,6 +1771,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun setHearingAlarmConfig(enabled: Boolean, hour: Int, minute: Int) {
+            if (!isOnLocalApp()) return
             runOnUiThread {
                 val applySave = {
                     val p = getSharedPreferences(HearingAlarmScheduler.PREFS_ALARM, Context.MODE_PRIVATE)
@@ -1789,6 +1799,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun syncHearingAlarmsData(diaryJson: String) {
+            if (!isOnLocalApp()) return
             val p = getSharedPreferences(HearingAlarmScheduler.PREFS_ALARM, Context.MODE_PRIVATE)
             p.edit().putString(HearingAlarmScheduler.KEY_DIARY_JSON, diaryJson).apply()
             if (p.getBoolean(HearingAlarmScheduler.KEY_ENABLED, false)) {
@@ -1798,6 +1809,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun testHearingAlarmNow() {
+            if (!isOnLocalApp()) return
             runOnUiThread {
                 ensureNotificationPermissionAndRun {
                     HearingAlarmScheduler.fireTodayCasesNotification(this@MainActivity, isTest = true)
@@ -1808,11 +1820,13 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun scanPaperDiaryCamera() {
+            if (!isOnLocalApp()) return
             runOnUiThread { launchPaperDiaryCamera() }
         }
 
         @JavascriptInterface
         fun scanPaperDiaryGallery() {
+            if (!isOnLocalApp()) return
             runOnUiThread {
                 try {
                     scanGalleryLauncher.launch("image/*")
@@ -1824,6 +1838,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun setPhoneClockAlarm(title: String, hour: Int, minute: Int) {
+            if (!isOnLocalApp()) return
             runOnUiThread {
                 try {
                     val intent = Intent(AlarmClock.ACTION_SET_ALARM).apply {
@@ -1841,6 +1856,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun setAppLockEnabled(enabled: Boolean) {
+            if (!isOnLocalApp()) return
             runOnUiThread {
                 val prefs = getSharedPreferences(PREFS_PRIVACY, Context.MODE_PRIVATE)
                 if (enabled) {
@@ -1864,6 +1880,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun setScreenShieldEnabled(enabled: Boolean) {
+            if (!isOnLocalApp()) return
             runOnUiThread {
                 val prefs = getSharedPreferences(PREFS_PRIVACY, Context.MODE_PRIVATE)
                 prefs.edit().putBoolean(KEY_SCREEN_SHIELD, enabled).apply()
@@ -1879,6 +1896,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun lockAppNow() {
+            if (!isOnLocalApp()) return
             runOnUiThread {
                 isAppLocked = true
                 promptBiometricUnlock(onSuccess = { isAppLocked = false })
@@ -1887,6 +1905,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun setThemeMode(isDark: Boolean) {
+            if (!isOnLocalApp()) return
             runOnUiThread {
                 val navColor = AndroidColor.parseColor(if (isDark) "#0B1220" else "#0B172B")
                 enableEdgeToEdge(
@@ -1898,6 +1917,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun setWebZoom(percent: Int) {
+            if (!isOnLocalApp()) return
             runOnUiThread {
                 val clamped = percent.coerceIn(75, 160)
                 webView?.settings?.textZoom = clamped
@@ -1906,6 +1926,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun printCurrentPage() {
+            if (!isOnLocalApp()) return
             runOnUiThread {
                 try {
                     val wv = webView ?: return@runOnUiThread
@@ -1920,6 +1941,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun exportTextFile(fileName: String?, mimeType: String?, content: String?) {
+            if (!isOnLocalApp()) return
             runOnUiThread {
                 try {
                     val safeName = if (!fileName.isNullOrBlank()) {
@@ -1950,6 +1972,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun downloadAndInstallApk(apkUrl: String) {
+            if (!isOnLocalApp()) return
             runOnUiThread {
                 try {
                     val dlDir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
@@ -1977,6 +2000,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun openVaadForCase(caseId: String?, caseNo: String?, partyName: String?) {
+            if (!isOnLocalApp()) return
             runOnUiThread {
                 activeSyncCaseId = caseId
                 activeSyncCaseNo = caseNo ?: ""
@@ -1998,6 +2022,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun consumePendingSync(): String? {
+            if (!isOnLocalApp()) return null
             val out = pendingSyncJson
             pendingSyncJson = null
             return out
@@ -2005,6 +2030,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun consumePendingWhatsAppShare(): String? {
+            if (!isOnLocalApp()) return null
             val out = pendingWhatsAppShareJson
             pendingWhatsAppShareJson = null
             return out
@@ -2012,11 +2038,13 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun isWhatsAppListenerEnabled(): Boolean {
+            if (!isOnLocalApp()) return false
             return WhatsAppCauseListListener.isListenerEnabled(this@MainActivity)
         }
 
         @JavascriptInterface
         fun openNotificationListenerSettings() {
+            if (!isOnLocalApp()) return
             runOnUiThread {
                 try {
                     startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
@@ -2033,26 +2061,31 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun getWatchedWhatsAppGroups(): String {
+            if (!isOnLocalApp()) return "{}"
             return WhatsAppCauseListListener.getWatchedGroups(this@MainActivity)
         }
 
         @JavascriptInterface
         fun setWatchedWhatsAppGroups(csv: String?) {
+            if (!isOnLocalApp()) return
             WhatsAppCauseListListener.setWatchedGroups(this@MainActivity, csv ?: "")
         }
 
         @JavascriptInterface
         fun getWhatsAppInbox(): String {
+            if (!isOnLocalApp()) return "[]"
             return WhatsAppCauseListListener.getInboxJson(this@MainActivity)
         }
 
         @JavascriptInterface
         fun clearWhatsAppInbox() {
+            if (!isOnLocalApp()) return
             WhatsAppCauseListListener.clearInbox(this@MainActivity)
         }
 
         @JavascriptInterface
         fun deleteWhatsAppInboxItem(id: String?) {
+            if (!isOnLocalApp()) return
             if (!id.isNullOrBlank()) {
                 WhatsAppCauseListListener.deleteInboxItem(this@MainActivity, id)
             }
@@ -2060,6 +2093,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun pickCauseListPdf() {
+            if (!isOnLocalApp()) return
             runOnUiThread {
                 try {
                     pickCauseListPdfLauncher.launch(arrayOf("application/pdf"))
@@ -2071,6 +2105,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun openWhatsAppApp() {
+            if (!isOnLocalApp()) return
             runOnUiThread {
                 try {
                     val pm = packageManager
@@ -2095,6 +2130,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun openWhatsAppWebInApp() {
+            if (!isOnLocalApp()) return
             runOnUiThread {
                 val wv = webView ?: return@runOnUiThread
                 if (defaultMobileUserAgent == null) {
@@ -2102,7 +2138,7 @@ class MainActivity : AppCompatActivity() {
                 }
                 wv.settings.userAgentString = DESKTOP_CHROME_UA
                 wv.settings.useWideViewPort = true
-                wv.settings.loadWithOverviewMode = false
+                wv.settings.loadWithOverviewMode = true
                 CookieManager.getInstance().setAcceptCookie(true)
                 CookieManager.getInstance().setAcceptThirdPartyCookies(wv, true)
                 portalErrorUrl = null
@@ -2117,6 +2153,7 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun receiveWhatsAppBlobFile(base64Data: String?, fileName: String?, mimeType: String?) {
+            if (!isOnWhatsAppWeb()) return
             if (base64Data.isNullOrBlank()) return
             lifecycleScope.launch(Dispatchers.IO) {
                 try {
@@ -2253,112 +2290,6 @@ class MainActivity : AppCompatActivity() {
             isLandscapeForced = false
         }
         webView?.loadUrl(HOME_URL)
-    }
-
-    private fun injectWhatsAppMobileCss(view: WebView) {
-        val js = "(function(){" +
-            "var m=document.querySelector('meta[name=viewport]');" +
-            "if(!m){m=document.createElement('meta');m.name='viewport';document.head.appendChild(m);}" +
-            "m.content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';" +
-            "if(!document.getElementById('rm-wa-mobile-style')){" +
-            "  var st=document.createElement('style'); st.id='rm-wa-mobile-style';" +
-            "  st.textContent=" +
-            "    'html,body,#app{width:100vw !important;max-width:100vw !important;min-width:0 !important;overflow-x:hidden !important;margin:0 !important;padding:0 !important;}'" +
-            "    +'#rm-wa-back-btn{position:fixed;top:10px;left:10px;z-index:99999;background:#075e54;color:#fff;border:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,0.3);display:none;}'" +
-            "    +'body.rm-wa-chat #rm-wa-back-btn{display:inline-flex !important;align-items:center;gap:4px;}'" +
-            "    +'body.rm-wa-chat #main header{padding-left:96px !important;}';" +
-            "  document.head.appendChild(st);" +
-            "}" +
-            "if(!document.getElementById('rm-wa-back-btn')){" +
-            "  var btn=document.createElement('button'); btn.id='rm-wa-back-btn'; btn.type='button'; btn.textContent='\\u2190 Chats';" +
-            "  btn.addEventListener('click',function(){ window.__rmWaMode='list'; window.__rmWaApply && window.__rmWaApply(); });" +
-            "  document.body.appendChild(btn);" +
-            "}" +
-            "if(!window.__rmWaMobileBound){" +
-            "  window.__rmWaMobileBound=true;" +
-            "  window.__rmWaMode='list';" +
-            "  function getAncestors(el){ var a=[]; while(el && el!==document.body){ a.push(el); el=el.parentElement; } return a; }" +
-            "  function findPanes(){" +
-            "    var side=document.getElementById('side');" +
-            "    var main=document.getElementById('main');" +
-            "    if(!side) return null;" +
-            "    var sAnc=getAncestors(side);" +
-            "    var lca=null, sidePane=side, mainPane=main;" +
-            "    if(main){" +
-            "      var mAnc=getAncestors(main);" +
-            "      for(var i=0;i<sAnc.length;i++){" +
-            "        var idx=mAnc.indexOf(sAnc[i]);" +
-            "        if(idx>=0){" +
-            "          lca=sAnc[i];" +
-            "          sidePane=(i>0)?sAnc[i-1]:side;" +
-            "          mainPane=(idx>0)?mAnc[idx-1]:main;" +
-            "          break;" +
-            "        }" +
-            "      }" +
-            "    } else {" +
-            "      lca=side.parentElement ? side.parentElement.parentElement : null;" +
-            "      sidePane=side.parentElement || side;" +
-            "    }" +
-            "    return {lca:lca, sidePane:sidePane, mainPane:mainPane};" +
-            "  }" +
-            "  window.__rmWaApply=function(){" +
-            "    var p=findPanes(); if(!p || !p.lca) return;" +
-            "    var cur=p.lca;" +
-            "    while(cur && cur!==document.body){" +
-            "      cur.style.setProperty('min-width','0','important');" +
-            "      cur.style.setProperty('max-width','100vw','important');" +
-            "      cur.style.setProperty('width','100vw','important');" +
-            "      cur=cur.parentElement;" +
-            "    }" +
-            "    var children=Array.prototype.slice.call(p.lca.children);" +
-            "    var hasMain=Boolean(document.getElementById('main'));" +
-            "    var mode=(window.__rmWaMode==='chat' && hasMain)?'chat':'list';" +
-            "    document.body.classList.toggle('rm-wa-chat', mode==='chat');" +
-            "    document.body.classList.toggle('rm-wa-list', mode==='list');" +
-            "    children.forEach(function(ch){" +
-            "      var isRail=(ch!==p.sidePane && ch!==p.mainPane && ch.offsetWidth>0 && ch.offsetWidth<95);" +
-            "      if(isRail){ ch.style.setProperty('display','none','important'); return; }" +
-            "      if(mode==='chat'){" +
-            "        if(ch===p.mainPane){" +
-            "          ch.style.setProperty('display','flex','important');" +
-            "          ch.style.setProperty('width','100vw','important');" +
-            "          ch.style.setProperty('max-width','100vw','important');" +
-            "          ch.style.setProperty('min-width','0','important');" +
-            "          ch.style.setProperty('flex','1 1 100vw','important');" +
-            "        } else if(ch===p.sidePane){" +
-            "          ch.style.setProperty('display','none','important');" +
-            "        }" +
-            "      } else {" +
-            "        if(ch===p.sidePane){" +
-            "          ch.style.setProperty('display','flex','important');" +
-            "          ch.style.setProperty('width','100vw','important');" +
-            "          ch.style.setProperty('max-width','100vw','important');" +
-            "          ch.style.setProperty('min-width','0','important');" +
-            "          ch.style.setProperty('flex','1 1 100vw','important');" +
-            "        } else if(ch===p.mainPane){" +
-            "          ch.style.setProperty('display','none','important');" +
-            "        }" +
-            "      }" +
-            "    });" +
-            "    document.querySelectorAll('a,button,div').forEach(function(el){" +
-            "      if(el.childElementCount===0 && /Get WhatsApp for Windows/i.test(el.textContent||'')){" +
-            "        var box=el.closest('div'); if(box && box.offsetHeight < 90) box.style.display='none';" +
-            "      }" +
-            "    });" +
-            "    if(window.__rmWaLastMode!==mode){ window.__rmWaLastMode=mode; window.scrollTo(0,0); }" +
-            "  };" +
-            "  document.addEventListener('click',function(ev){" +
-            "    if(ev.target && ev.target.closest && ev.target.closest('#side [role=\"listitem\"], #side [role=\"row\"], #pane-side [role=\"listitem\"], #pane-side [role=\"row\"]')){" +
-            "      window.__rmWaMode='chat';" +
-            "      setTimeout(window.__rmWaApply, 120);" +
-            "      setTimeout(window.__rmWaApply, 400);" +
-            "    }" +
-            "  }, true);" +
-            "  setInterval(window.__rmWaApply, 700);" +
-            "}" +
-            "window.__rmWaApply && window.__rmWaApply();" +
-            "})();"
-        view.evaluateJavascript(js, null)
     }
 
     private fun injectMobileResponsiveCss(view: WebView) {

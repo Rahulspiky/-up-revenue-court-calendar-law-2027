@@ -11,16 +11,16 @@ android {
         applicationId "in.varanasi.commissionercourt.calendar2027"
         minSdk 23
         targetSdk 34
-        versionCode 33
-        versionName "10.0.5"
+        versionCode 34
+        versionName "10.1.0"
     }
 
     signingConfigs {
         release {
-            storeFile file("ccv-release.keystore")
-            storePassword "ccv2027goodwill"
-            keyAlias "ccvvaranasi"
-            keyPassword "ccv2027goodwill"
+            storeFile file(System.getenv("KEYSTORE_FILE") ?: "ccv-release.keystore")
+            storePassword System.getenv("KEYSTORE_PASSWORD") ?: "ccv2027goodwill"
+            keyAlias System.getenv("KEY_ALIAS") ?: "ccvvaranasi"
+            keyPassword System.getenv("KEY_PASSWORD") ?: "ccv2027goodwill"
         }
     }
 
