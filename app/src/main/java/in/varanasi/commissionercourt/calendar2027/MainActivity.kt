@@ -1438,6 +1438,8 @@ class MainActivity : AppCompatActivity() {
                 ViewGroup.LayoutParams.MATCH_PARENT
             )
             setBackgroundColor(AndroidColor.parseColor("#0B172B"))
+            isHorizontalScrollBarEnabled = true
+            isVerticalScrollBarEnabled = true
         }
 
         wv.settings.apply {
@@ -1610,7 +1612,7 @@ class MainActivity : AppCompatActivity() {
                     }
                     if (!url.contains("web.whatsapp.com")) {
                         showWhatsAppCapture = false
-                        if (view != null) injectMobileResponsiveCss(view)
+                        if (view != null) injectMobileResponsiveCss(view, url)
                     }
                 }
             }
@@ -2435,28 +2437,44 @@ class MainActivity : AppCompatActivity() {
     private fun captureCauseListFromWhatsAppWeb() {
         val wv = webView ?: return
         val js = "(function(){" +
-            "var hdr=document.querySelector('header span[dir=auto]');" +
+            "var dlBtns=Array.from(document.querySelectorAll('button[aria-label*=\"Download\" i],a[download],[data-icon=\"download\"],[data-testid=\"media-download\"]'));" +
+            "for(var j=0;j<dlBtns.length;j++){" +
+            "  var b=dlBtns[j].closest('button,a')||dlBtns[j];" +
+            "  var r=b.getBoundingClientRect();" +
+            "  if(r.width>10 && r.height>10 && r.top>=0 && r.top<220){" +
+            "    b.click();" +
+            "    return JSON.stringify({mode:'media_download'});" +
+            "  }" +
+            "}" +
+            "var main=document.querySelector('#main');" +
+            "var hdr=main?main.querySelector('header span[dir=auto]'):document.querySelector('header span[dir=auto]');" +
             "var title=hdr?hdr.innerText.trim():'WhatsApp Group';" +
-            "var nodes=document.querySelectorAll('span.selectable-text.copyable-text, div.copyable-text');" +
+            "var scope=main||document;" +
+            "var nodes=scope.querySelectorAll('div[role=\"row\"] span.selectable-text.copyable-text, div.message-in span.selectable-text, div.message-out span.selectable-text');" +
             "var seen={}; var out=[];" +
             "for(var i=Math.max(0,nodes.length-40);i<nodes.length;i++){" +
+            "  if(nodes[i].closest('header')) continue;" +
             "  var t=(nodes[i].innerText||'').trim();" +
             "  if(t.length>=6 && !seen[t]){ seen[t]=1; out.push(t); }" +
             "}" +
-            "return JSON.stringify({title:title, text:out.join('\\n')});" +
+            "return JSON.stringify({mode:'text', title:title, text:out.join('\\n')});" +
             "})();"
         wv.evaluateJavascript(js) { raw ->
             try {
                 if (raw.isNullOrBlank() || raw == "null") {
-                    Toast.makeText(this, "Open a WhatsApp group chat first, then tap Capture Chat.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, "Open a WhatsApp group chat or PDF first, then tap Capture Chat.", Toast.LENGTH_LONG).show()
                     return@evaluateJavascript
                 }
                 val unescaped = org.json.JSONTokener(raw).nextValue().toString()
                 val obj = JSONObject(unescaped)
+                if (obj.optString("mode") == "media_download") {
+                    Toast.makeText(this, "Extracting text from WhatsApp PDF/Photo... Please wait.", Toast.LENGTH_LONG).show()
+                    return@evaluateJavascript
+                }
                 val title = obj.optString("title", "WhatsApp Group")
                 val text = obj.optString("text", "").trim()
                 if (text.length < 6) {
-                    Toast.makeText(this, "Open a group chat with cause list messages first.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, "No text cause list found. Tap a PDF/Photo to open it, then tap Capture Chat or Download (↓).", Toast.LENGTH_LONG).show()
                     return@evaluateJavascript
                 }
                 val payload = JSONObject().apply {
@@ -2499,76 +2517,123 @@ class MainActivity : AppCompatActivity() {
         webView?.loadUrl(HOME_URL)
     }
 
-    private fun injectMobileResponsiveCss(view: WebView) {
-        val js = "(function(){" +
+    private fun injectMobileResponsiveCss(view: WebView, pageUrl: String = "") {
+        val lower = pageUrl.lowercase(Locale.ROOT)
+        val isModernResponsive = lower.contains("ecourts.gov.in") ||
+            lower.contains("dcourts.gov.in") ||
+            lower.contains("indiankanoon.org") ||
+            lower.contains("indiacode.gov.in") ||
+            lower.contains("scr.sci.gov.in") ||
+            lower.contains("elegalix.allahabadhighcourt.in")
+
+        if (isModernResponsive) {
+            // Non-destructive mode: keep native responsive layout & eCourts interactive SVG/map label coordinates intact,
+            // while guaranteeing pinch-to-zoom and smooth horizontal scrolling everywhere.
+            val gentleJs = "(function(){" +
+                "var m=document.querySelector('meta[name=viewport]');" +
+                "if(m){m.content=m.content.replace(/user-scalable\\s*=\\s*no/ig,\'user-scalable=yes\').replace(/maximum-scale\\s*=\\s*1(\\.0)?/ig,\'maximum-scale=4.0\');}" +
+                "var s=document.getElementById('ccv-gentle-scroll');" +
+                "if(!s && document.head){s=document.createElement('style');s.id='ccv-gentle-scroll';document.head.appendChild(s);}" +
+                "if(s){s.textContent='html,body{overflow-x:auto !important;-webkit-overflow-scrolling:touch !important;}table{overflow-x:auto;}';}" +
+                "})();"
+            view.evaluateJavascript(gentleJs, null)
+            return
+        }
+
+        // Legacy portals (Vaad UP / Board of Revenue UP):
+        // 1) ALWAYS enable horizontal scrolling & pinch-to-zoom (never overflow-x:hidden!).
+        // 2) Keep radio button rows neat on mobile.
+        // 3) Safely expand AJAX/iframe Case Details popups to full readable size without collapsing inner wrappers.
+        val legacyJs = "(function(){" +
             "var m=document.querySelector('meta[name=viewport]');" +
             "if(!m){m=document.createElement('meta');m.name='viewport';document.head.appendChild(m);}" +
-            "m.content='width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes';" +
+            "m.content='width=device-width, initial-scale=1.0, maximum-scale=4.0, user-scalable=yes';" +
             "var cssText=" +
-            "'html,body{width:100% !important;max-width:100% !important;min-width:0 !important;margin:0 !important;background:#ffffff !important;overflow-x:hidden !important;box-sizing:border-box !important;}'" +
-            "+'div,form,section,header,footer{max-width:100% !important;min-width:0 !important;box-sizing:border-box !important;}'" +
-            "+'table{max-width:100% !important;width:100% !important;box-sizing:border-box !important;}'" +
-            "+'input[type=text],input[type=date],select,textarea{max-width:100% !important;min-height:36px !important;font-size:14px !important;box-sizing:border-box !important;}'" +
-            "+'img{max-width:100% !important;height:auto !important;}'" +
-            "+'iframe{width:100% !important;max-width:100% !important;min-height:72vh !important;border:0 !important;display:block !important;box-sizing:border-box !important;}'" +
-            "+'.modal-dialog,.modal-content,.modalPopup,.ui-dialog{width:96vw !important;max-width:96vw !important;min-width:0 !important;left:2vw !important;right:2vw !important;margin-left:0 !important;transform:none !important;box-sizing:border-box !important;}'" +
+            "'html,body{margin:0 !important;background:#ffffff !important;overflow-x:auto !important;-webkit-overflow-scrolling:touch !important;box-sizing:border-box !important;}'" +
+            "+'input[type=text],input[type=date],select,textarea{min-height:36px !important;font-size:14px !important;box-sizing:border-box !important;}'" +
             "+'.ccv-rbl-wrap,.ccv-rbl-wrap tbody{display:block !important;width:100% !important;}'" +
             "+'.ccv-rbl-wrap tr{display:flex !important;flex-wrap:wrap !important;gap:6px 12px !important;width:100% !important;}'" +
             "+'.ccv-rbl-wrap td{display:inline-flex !important;align-items:center !important;width:auto !important;padding:3px 4px !important;white-space:nowrap !important;}'" +
-            "+'.ccv-tbl-scroll{display:block !important;width:100% !important;overflow-x:auto !important;-webkit-overflow-scrolling:touch !important;}';" +
-            "function applyStyle(doc){" +
+            "+'.ccv-tbl-scroll{display:block !important;max-width:100vw !important;overflow-x:auto !important;-webkit-overflow-scrolling:touch !important;}';" +
+            "var iframeCss='html,body{overflow-x:auto !important;-webkit-overflow-scrolling:touch !important;background:#ffffff !important;margin:4px !important;}table{overflow-x:auto !important;}';" +
+            "function applyDocStyle(doc, isFrame){" +
             "  if(!doc||!doc.head)return;" +
             "  var s=doc.getElementById('ccv-mobile-fit');" +
             "  if(!s){s=doc.createElement('style');s.id='ccv-mobile-fit';doc.head.appendChild(s);}" +
-            "  s.textContent=cssText;" +
-            "  doc.querySelectorAll('table').forEach(function(t){" +
-            "    var radios=t.querySelectorAll('input[type=radio]');" +
-            "    if(radios.length>=2 && t.querySelectorAll('table').length===0){t.classList.add('ccv-rbl-wrap');}" +
-            "    else if(t.scrollWidth > window.innerWidth + 10 && t.querySelectorAll('table').length===0){t.classList.add('ccv-tbl-scroll');}" +
-            "  });" +
+            "  s.textContent=isFrame?iframeCss:cssText;" +
+            "  if(!isFrame){" +
+            "    doc.querySelectorAll('table').forEach(function(t){" +
+            "      var radios=t.querySelectorAll('input[type=radio]');" +
+            "      if(radios.length>=2 && t.querySelectorAll('table').length===0){t.classList.add('ccv-rbl-wrap');}" +
+            "      else if(t.scrollWidth > window.innerWidth + 16 && t.querySelectorAll('table').length===0 && !t.closest('.modal,.modalPopup,.ui-dialog')){" +
+            "        t.classList.add('ccv-tbl-scroll');" +
+            "      }" +
+            "    });" +
+            "  }" +
             "}" +
             "function fixPopups(){" +
             "  var vw=window.innerWidth||360;" +
-            "  document.querySelectorAll('div,section').forEach(function(el){" +
-            "    var cs=window.getComputedStyle(el);" +
-            "    if(!cs||cs.display==='none'||cs.visibility==='hidden')return;" +
-            "    var pos=cs.position;" +
-            "    var z=parseInt(cs.zIndex,10)||0;" +
-            "    if((pos==='fixed'||pos==='absolute')&&z>=100){" +
-            "      var hasContent=el.querySelector('iframe,table')!==null||((el.innerText||'').trim().length>40);" +
-            "      var rect=el.getBoundingClientRect();" +
-            "      if(hasContent && (rect.width < vw*0.55 || rect.left > vw*0.18 || rect.right > vw+4)){" +
-            "        el.style.setProperty('position','fixed','important');" +
-            "        el.style.setProperty('left','2vw','important');" +
-            "        el.style.setProperty('right','2vw','important');" +
-            "        el.style.setProperty('top','4vh','important');" +
-            "        el.style.setProperty('width','96vw','important');" +
-            "        el.style.setProperty('max-width','96vw','important');" +
-            "        el.style.setProperty('max-height','88vh','important');" +
-            "        el.style.setProperty('margin-left','0px','important');" +
-            "        el.style.setProperty('transform','none','important');" +
-            "        el.style.setProperty('overflow','auto','important');" +
-            "        el.style.setProperty('background','#ffffff','important');" +
-            "      }" +
-            "    }" +
-            "  });" +
+            "  var vh=window.innerHeight||640;" +
             "  document.querySelectorAll('iframe').forEach(function(fr){" +
+            "    var cs=window.getComputedStyle(fr);" +
+            "    if(!cs||cs.display==='none'||cs.visibility==='hidden')return;" +
+            "    var r=fr.getBoundingClientRect();" +
+            "    if(r.width===0 && r.height===0 && !fr.src)return;" +
             "    fr.style.setProperty('width','100%','important');" +
-            "    fr.style.setProperty('max-width','100%','important');" +
+            "    fr.style.setProperty('min-width','320px','important');" +
+            "    fr.style.setProperty('height',Math.max(420,Math.round(vh*0.78))+'px','important');" +
+            "    fr.style.setProperty('min-height','72vh','important');" +
+            "    fr.style.setProperty('display','block','important');" +
+            "    fr.style.setProperty('border','0','important');" +
+            "    var box=fr.closest('.modal-dialog,.modal-content,.modalPopup,.ui-dialog,[id*=\"Modal\" i],[id*=\"Popup\" i],[class*=\"modal\" i],[class*=\"popup\" i]')||fr.parentElement;" +
+            "    if(box && box!==document.body){" +
+            "      box.style.setProperty('position','fixed','important');" +
+            "      box.style.setProperty('left','2vw','important');" +
+            "      box.style.setProperty('top','3vh','important');" +
+            "      box.style.setProperty('width','96vw','important');" +
+            "      box.style.setProperty('max-width','96vw','important');" +
+            "      box.style.setProperty('height','88vh','important');" +
+            "      box.style.setProperty('max-height','88vh','important');" +
+            "      box.style.setProperty('margin','0','important');" +
+            "      box.style.setProperty('transform','none','important');" +
+            "      box.style.setProperty('overflow','auto','important');" +
+            "      box.style.setProperty('-webkit-overflow-scrolling','touch','important');" +
+            "      box.style.setProperty('background','#ffffff','important');" +
+            "      box.style.setProperty('z-index','99999','important');" +
+            "    }" +
             "    if(!fr.dataset.ccvHooked){" +
             "      fr.dataset.ccvHooked='1';" +
-            "      fr.addEventListener('load',function(){try{applyStyle(fr.contentDocument);}catch(e){}});" +
+            "      fr.addEventListener('load',function(){try{applyDocStyle(fr.contentDocument,true);}catch(e){}});" +
             "    }" +
-            "    try{if(fr.contentDocument&&fr.contentDocument.head)applyStyle(fr.contentDocument);}catch(e){}" +
+            "    try{if(fr.contentDocument&&fr.contentDocument.head)applyDocStyle(fr.contentDocument,true);}catch(e){}" +
+            "  });" +
+            "  document.querySelectorAll('.modalPopup,.ui-dialog,.modal-dialog,[id*=\"pnlPopup\" i],[id*=\"ModalPopup\" i]').forEach(function(el){" +
+            "    var cs=window.getComputedStyle(el);" +
+            "    if(!cs||cs.display==='none'||cs.visibility==='hidden')return;" +
+            "    if(el.querySelector('iframe'))return;" +
+            "    var txt=(el.innerText||'').trim();" +
+            "    if(txt.length<30 && !el.querySelector('table'))return;" +
+            "    el.style.setProperty('position','fixed','important');" +
+            "    el.style.setProperty('left','2vw','important');" +
+            "    el.style.setProperty('top','3vh','important');" +
+            "    el.style.setProperty('width','96vw','important');" +
+            "    el.style.setProperty('max-width','96vw','important');" +
+            "    el.style.setProperty('max-height','88vh','important');" +
+            "    el.style.setProperty('margin','0','important');" +
+            "    el.style.setProperty('transform','none','important');" +
+            "    el.style.setProperty('overflow','auto','important');" +
+            "    el.style.setProperty('-webkit-overflow-scrolling','touch','important');" +
+            "    el.style.setProperty('background','#ffffff','important');" +
+            "    el.style.setProperty('z-index','99999','important');" +
             "  });" +
             "}" +
-            "applyStyle(document);" +
+            "applyDocStyle(document,false);" +
             "fixPopups();" +
             "if(!window.__ccvModalObs){" +
-            "  window.__ccvModalObs=new MutationObserver(function(){setTimeout(fixPopups,80);});" +
+            "  window.__ccvModalObs=new MutationObserver(function(){setTimeout(function(){applyDocStyle(document,false);fixPopups();},100);});" +
             "  if(document.body)window.__ccvModalObs.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});" +
             "}" +
             "})();"
-        view.evaluateJavascript(js, null)
+        view.evaluateJavascript(legacyJs, null)
     }
 }
