@@ -1715,7 +1715,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div>
                 <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--muted);">Installed Version</div>
-                <div id="upd-current-ver" style="font-size:16px; font-weight:800; color:var(--navy);">v11.0.0 (Build 47)</div>
+                <div id="upd-current-ver" style="font-size:16px; font-weight:800; color:var(--navy);">v11.0.1 (Build 48)</div>
               </div>
               <button id="btn-check-update" type="button" class="btn btn-navy">Check for Updates</button>
             </div>
@@ -3143,8 +3143,8 @@
     }
 
 
-    const APP_VERSION_DEFAULT = "11.0.0";
-    const APP_BUILD_DEFAULT = 47;
+    const APP_VERSION_DEFAULT = "11.0.1";
+    const APP_BUILD_DEFAULT = 48;
     const REPO_KEY = "ccv_update_repo_v1";
     // Tip for developer: you can replace the empty string below with your "username/repo-name" before building so all users have it pre-filled!
     const DEFAULT_GITHUB_REPO = "Rahulspiky/-up-revenue-court-calendar-law-2027";
@@ -4675,7 +4675,7 @@
         toast("Capture a WhatsApp chat/PDF or paste a Cause List first.", "warn");
         return;
       }
-      const hasKey = (typeof getGeminiKeyEverywhere === "function") ? Boolean(getGeminiKeyEverywhere()) : false;
+      const hasKey = (typeof getSavedGeminiKey === "function") ? Boolean(getSavedGeminiKey()) : false;
       if (typeof setView === "function") setView("ai");
       if (mode === "account" || !hasKey) {
         if (typeof setAiMode === "function") setAiMode("account");
@@ -5826,7 +5826,7 @@ ${v.respondent || "[विपक्षी का नाम व उत्तर �
     }
 
     async function runDirectGeminiForDraft(prompt) {
-      const apiKey = (typeof getGeminiKeyEverywhere === "function") ? getGeminiKeyEverywhere() : "";
+      const apiKey = (typeof getSavedGeminiKey === "function") ? getSavedGeminiKey() : "";
       if (!apiKey) return null;
       const statusEl = document.getElementById("draft-gen-status");
       const selModel = (typeof getSelectedGeminiModel === "function") ? getSelectedGeminiModel() : "gemini-3.8-flash";
@@ -5844,7 +5844,7 @@ ${v.respondent || "[विपक्षी का नाम व उत्तर �
             const reqId = "draft_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
             const res = await new Promise((resolve, reject) => {
               const prev = window.__onGeminiNativeResponse;
-              const timer = setTimeout(() => reject(new Error("Timeout")), 45000);
+              const timer = setTimeout(() => { window.__onGeminiNativeResponse = prev; reject(new Error("Timeout")); }, 45000);
               window.__onGeminiNativeResponse = function(id, code, body) {
                 if (id === reqId) {
                   clearTimeout(timer);
@@ -5854,7 +5854,7 @@ ${v.respondent || "[विपक्षी का नाम व उत्तर �
                   prev(id, code, body);
                 }
               };
-              window.AndroidBridge.callGeminiApi(reqId, model, apiKey, JSON.stringify(bodyObj));
+              window.AndroidBridge.callGeminiApi(apiKey, model, JSON.stringify(bodyObj), reqId);
             });
             if (res.code >= 200 && res.code < 300) {
               const parsed = JSON.parse(res.body);
@@ -6011,7 +6011,7 @@ ${v.respondent || "[विपक्षी का नाम व उत्तर �
       document.getElementById("btn-draft-gen-ai")?.addEventListener("click", async () => {
         const v = getDraftFormValues();
         const prompt = buildPleadingAiPrompt(v);
-        const hasKey = (typeof getGeminiKeyEverywhere === "function") && Boolean(getGeminiKeyEverywhere());
+        const hasKey = (typeof getSavedGeminiKey === "function") && Boolean(getSavedGeminiKey());
         const st = document.getElementById("draft-gen-status");
         if (!hasKey) {
           if (st) st.textContent = "No API key saved — opening My Gemini Account (free) with your complete drafting prompt...";

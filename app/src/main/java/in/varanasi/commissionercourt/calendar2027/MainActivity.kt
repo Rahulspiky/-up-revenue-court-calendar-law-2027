@@ -324,6 +324,8 @@ class MainActivity : AppCompatActivity() {
         if (uri != null) {
             val lbl = if (pendingOcrTarget == "draft") "Lower Court Order PDF" else "Cause List PDF"
             extractTextFromPdfCauseList(uri, lbl)
+        } else {
+            pendingOcrTarget = "wa"
         }
     }
 
@@ -333,6 +335,8 @@ class MainActivity : AppCompatActivity() {
         if (!uris.isNullOrEmpty()) {
             val lbl = if (pendingOcrTarget == "draft") "Lower Court Order Photo" else "Cause List Photo"
             extractTextFromSharedImages(uris, lbl)
+        } else {
+            pendingOcrTarget = "wa"
         }
     }
 
@@ -444,7 +448,8 @@ class MainActivity : AppCompatActivity() {
                 if (resultText.isNotEmpty()) {
                     deliverWhatsAppCauseListToWeb(sourceLabel, "WhatsApp Cause List", resultText)
                 } else {
-                    Toast.makeText(this@MainActivity, "Could not read text from shared image(s).", Toast.LENGTH_LONG).show()
+                    pendingOcrTarget = "wa"
+                    Toast.makeText(this@MainActivity, "Could not read text from selected image(s).", Toast.LENGTH_LONG).show()
                 }
             }
         }
@@ -508,6 +513,7 @@ class MainActivity : AppCompatActivity() {
                 if (resultText.isNotEmpty()) {
                     deliverWhatsAppCauseListToWeb(sourceLabel, "Cause List PDF", resultText)
                 } else {
+                    pendingOcrTarget = "wa"
                     Toast.makeText(this@MainActivity, "No readable text found in PDF.", Toast.LENGTH_LONG).show()
                 }
             }
