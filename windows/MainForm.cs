@@ -31,7 +31,10 @@ public sealed class MainForm : Form
         "wa.me",
         "api.whatsapp.com",
         "razorpay.com",
-        "cashfree.com"
+        "cashfree.com",
+        "accounts.google.com",
+        "gemini.google.com",
+        "drive.google.com"
     };
 
     private readonly WebView2 webView;
@@ -83,14 +86,7 @@ public sealed class MainForm : Form
         };
 
         var btnHome = MakeToolbarButton("Home", Color.FromArgb(212, 160, 23), Color.FromArgb(15, 43, 91));
-        btnHome.Click += (_, _) => webView.CoreWebView2.NavigationCompleted += (_, _) =>
-            {
-                if (IsTrustedLocalOrigin(webView.CoreWebView2.Source))
-                {
-                    PushWindowsPrivacyStateToWeb();
-                }
-            };
-            NavigateLocalApp();
+        btnHome.Click += (_, _) => NavigateLocalApp();
 
         var btnVaad = MakeToolbarButton("Vaad UP", Color.FromArgb(30, 64, 130), Color.White);
         btnVaad.Click += (_, _) => NavigateUrl("https://vaad.up.gov.in/");
@@ -107,10 +103,7 @@ public sealed class MainForm : Form
         var btnReload = MakeToolbarButton("Reload", Color.FromArgb(51, 65, 85), Color.White);
         btnReload.Click += (_, _) =>
         {
-            if (webView.CoreWebView2 != null)
-            {
-                webView.CoreWebView2.Reload();
-            }
+            webView?.CoreWebView2?.Reload();
         };
 
         var btnLicense = MakeToolbarButton("License", Color.FromArgb(146, 64, 14), Color.White);
@@ -259,16 +252,17 @@ public sealed class MainForm : Form
                     return;
                 }
 
-                if (!IsAllowedInAppNavigation(url))
-                {
-                    e.Cancel = true;
-                    return;
-                }
-
                 if (ShouldOpenInExternalBrowser(url))
                 {
                     e.Cancel = true;
                     OpenInDefaultBrowser(url);
+                    return;
+                }
+
+                if (!IsAllowedInAppNavigation(url))
+                {
+                    e.Cancel = true;
+                    return;
                 }
             };
 
@@ -281,18 +275,16 @@ public sealed class MainForm : Form
                 {
                     return;
                 }
+                if (ShouldOpenInExternalBrowser(url))
+                {
+                    OpenInDefaultBrowser(url);
+                    return;
+                }
                 if (!IsAllowedInAppNavigation(url))
                 {
                     return;
                 }
-                if (ShouldOpenInExternalBrowser(url))
-                {
-                    OpenInDefaultBrowser(url);
-                }
-                else
-                {
-                    webView.CoreWebView2.Navigate(url);
-                }
+                webView?.CoreWebView2?.Navigate(url);
             };
 
             // Trusted origin-checked bridge for native Windows Legal-Size Print & License Dialog
@@ -320,6 +312,14 @@ public sealed class MainForm : Form
                 }
                 e.ResultFilePath = Path.Combine(downloads, fileName);
                 e.Handled = false;
+            };
+
+            webView.CoreWebView2.NavigationCompleted += (_, _) =>
+            {
+                if (IsTrustedLocalOrigin(webView?.CoreWebView2?.Source))
+                {
+                    PushWindowsPrivacyStateToWeb();
+                }
             };
 
             NavigateLocalApp();
@@ -407,7 +407,7 @@ public sealed class MainForm : Form
                     _ = Task.Run(async () =>
                     {
                         var res = await WindowsGoogleAuth.BackupVaultAsync(payload);
-                        BeginInvoke(() =>
+                        SafeUiInvoke(() =>
                         {
                             PushWindowsPrivacyStateToWeb();
                             if (interactive || !res.Ok)
@@ -423,12 +423,12 @@ public sealed class MainForm : Form
                 _ = Task.Run(async () =>
                 {
                     var res = await WindowsGoogleAuth.RestoreVaultAsync();
-                    BeginInvoke(() =>
+                    SafeUiInvoke(() =>
                     {
                         if (res.Ok && !string.IsNullOrWhiteSpace(res.VaultJson))
                         {
                             string b64 = Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(res.VaultJson));
-                            _ = webView.CoreWebView2?.ExecuteScriptAsync(
+                            _ = webView?.CoreWebView2?.ExecuteScriptAsync(
                                 $"window.onCloudBackupRestoredBase64 && window.onCloudBackupRestoredBase64('{b64}');"
                             );
                         }
@@ -441,13 +441,24 @@ public sealed class MainForm : Form
         catch { }
     }
 
+    private void SafeUiInvoke(Action action)
+    {
+        try
+        {
+            if (IsDisposed || !IsHandleCreated) return;
+            BeginInvoke(action);
+        }
+        catch { }
+    }
+
     private void PushWindowsPrivacyStateToWeb()
     {
         try
         {
-            if (webView.CoreWebView2 == null) return;
+            var core = webView?.CoreWebView2;
+            if (core == null) return;
             string stateJson = JsonSerializer.Serialize(WindowsGoogleAuth.BuildUiStateObject());
-            _ = webView.CoreWebView2.ExecuteScriptAsync(
+            _ = core.ExecuteScriptAsync(
                 $"window.__winPrivacyState = {stateJson}; if (typeof window.refreshPrivacyUI === 'function') window.refreshPrivacyUI();"
             );
         }
@@ -458,10 +469,11 @@ public sealed class MainForm : Form
     {
         try
         {
-            if (webView.CoreWebView2 == null) return;
+            var core = webView?.CoreWebView2;
+            if (core == null) return;
             string msgJson = JsonSerializer.Serialize(message);
             string kindJson = JsonSerializer.Serialize(kind);
-            _ = webView.CoreWebView2.ExecuteScriptAsync(
+            _ = core.ExecuteScriptAsync(
                 $"if (typeof toast === 'function') toast({msgJson}, {kindJson});"
             );
         }
@@ -538,15 +550,12 @@ public sealed class MainForm : Form
 
     private void NavigateLocalApp()
     {
-        if (webView.CoreWebView2 != null)
-        {
-            webView.CoreWebView2.Navigate(LocalAppUrl);
-        }
+        webView?.CoreWebView2?.Navigate(LocalAppUrl);
     }
 
     private void NavigateUrl(string url)
     {
-        if (webView.CoreWebView2 != null && IsAllowedInAppNavigation(url))
+        if (webView?.CoreWebView2 != null && IsAllowedInAppNavigation(url))
         {
             webView.CoreWebView2.Navigate(url);
         }
@@ -624,7 +633,7 @@ public sealed class MainForm : Form
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
         appIcon?.Dispose();
-        webView.Dispose();
+        webView?.Dispose();
         base.OnFormClosed(e);
     }
 }

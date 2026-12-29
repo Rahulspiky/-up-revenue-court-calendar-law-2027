@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Threading;
 using System.Windows.Forms;
 
@@ -26,6 +27,7 @@ internal static class Program
         Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
         Application.ThreadException += (_, args) =>
         {
+            LogCrash("UIThread", args.Exception);
             MessageBox.Show(
                 $"An unexpected error occurred:\n\n{args.Exception.Message}\n\nYour case diary data remains safely stored on this PC.",
                 "Rajaswa Mitra — Error",
@@ -36,6 +38,7 @@ internal static class Program
         AppDomain.CurrentDomain.UnhandledException += (_, args) =>
         {
             var ex = args.ExceptionObject as Exception;
+            LogCrash("AppDomain", ex);
             MessageBox.Show(
                 $"A critical error occurred:\n\n{ex?.Message ?? "Unknown error"}",
                 "Rajaswa Mitra — Critical Error",
@@ -55,5 +58,21 @@ internal static class Program
         }
 
         Application.Run(new MainForm());
+    }
+
+    private static void LogCrash(string source, Exception? ex)
+    {
+        try
+        {
+            string dir = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "RajaswaMitra"
+            );
+            Directory.CreateDirectory(dir);
+            string logPath = Path.Combine(dir, "crash.log");
+            string entry = $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] [{source}] {ex}\n---\n";
+            File.AppendAllText(logPath, entry);
+        }
+        catch { }
     }
 }
