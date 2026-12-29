@@ -1715,7 +1715,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div>
                 <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--muted);">Installed Version</div>
-                <div id="upd-current-ver" style="font-size:16px; font-weight:800; color:var(--navy);">v11.2.1 (Build 51)</div>
+                <div id="upd-current-ver" style="font-size:16px; font-weight:800; color:var(--navy);">v11.3.0 (Build 52)</div>
               </div>
               <button id="btn-check-update" type="button" class="btn btn-navy">Check for Updates</button>
             </div>
@@ -1778,6 +1778,38 @@
                 </div>
               </div>
             </div>
+          </div>
+
+          <div class="portal-card" id="android-license-card" style="margin-top:14px; border-left-color:#d97706;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+              <h3 style="margin:0;">&#128273; License, Subscription &amp; Payment Setup</h3>
+              <span id="lic-status-pill" class="pill p-open">Free Goodwill Edition (Active)</span>
+            </div>
+            <p id="lic-status-detail" style="margin:0 0 10px;">Complimentary Goodwill Edition by Adv. Rahul Sharma (Commissioner's Court, Varanasi). Payment &amp; ECDSA P-256 subscription licensing is pre-integrated and ready for future activation.</p>
+
+            <div class="entry-box" style="padding:10px 12px; margin-bottom:10px; background:var(--navy-light); border-color:var(--navy);">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <div>
+                  <div style="font-size:10.5px;font-weight:800;text-transform:uppercase;color:var(--muted);">Device / Machine ID (For Subscription Key)</div>
+                  <div id="lic-device-id" style="font-family:monospace;font-size:14.5px;font-weight:800;color:var(--navy);letter-spacing:0.6px;">RM-ANDROID-PREVIEW</div>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button id="btn-lic-copy-id" type="button" class="icon-btn" style="font-size:11.5px;">&#128203; Copy ID</button>
+                  <button id="btn-lic-open-dialog" type="button" class="icon-btn" style="font-size:11.5px;">&#128273; License Dialog</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="portal-actions" style="margin:0 0 10px;">
+              <button id="btn-lic-pay-online" type="button" class="btn btn-navy" style="font-size:12px;padding:7px 12px;">&#128179; Pay Online (UPI / Card)</button>
+              <button id="btn-lic-whatsapp" type="button" class="btn-sync" style="font-size:12px;padding:7px 12px;background:#15803d;color:#fff;border-color:#15803d;">&#128172; Request Key on WhatsApp</button>
+            </div>
+
+            <div class="search-row" style="margin-bottom:4px;">
+              <input id="inp-lic-key" type="text" class="grow" placeholder="Paste RM-PRO-... license key here (optional in Free Goodwill Mode)">
+              <button id="btn-lic-activate" type="button" class="btn btn-navy" style="font-size:12px;padding:8px 12px;">Activate Key</button>
+            </div>
+            <div id="lic-activate-msg" class="m-sub" style="margin-top:4px;font-weight:700;"></div>
           </div>
         </div>
 
@@ -3143,7 +3175,7 @@
     }
 
 
-    const APP_VERSION_DEFAULT = "11.2.1";
+    const APP_VERSION_DEFAULT = "11.3.0";
     const APP_BUILD_DEFAULT = 50;
     const REPO_KEY = "ccv_update_repo_v1";
     // Tip for developer: you can replace the empty string below with your "username/repo-name" before building so all users have it pre-filled!
@@ -3370,6 +3402,7 @@
       } else {
         window.refreshAlarmUI();
       if (typeof window.refreshPrivacyUI === "function") window.refreshPrivacyUI();
+      if (typeof window.refreshLicenseUI === "function") window.refreshLicenseUI();
         toast(enabled ? `Alarm preference saved (${pad2(hour)}:${pad2(minute)}) — Full native alarms run in the Android app.` : "Daily Hearing Alarm OFF", "ok");
       }
     }
@@ -3410,6 +3443,108 @@
         if (bCloudDown) bCloudDown.classList.add("hidden");
       }
     };
+
+    window.refreshLicenseUI = function() {
+      let lic = {
+        licensingEnabled: false,
+        isAllowed: true,
+        isPaidLicenseActive: false,
+        isGoodwillFreeMode: true,
+        statusLabel: "Free Goodwill Edition (Active)",
+        detailMessage: "Complimentary Goodwill Edition by Adv. Rahul Sharma (Commissioner's Court, Varanasi). No payment or activation required.",
+        deviceId: "Available in Android / Windows App",
+        paymentCheckoutUrl: "https://pages.razorpay.com/rajaswamitra-android",
+        whatsappRequestUrl: "https://wa.me/919807394432?text=Namaste%20Adv.%20Rahul%20Sharma%2C%20I%20would%20like%20a%20Rajaswa%20Mitra%20License%20Key."
+      };
+      const hasAndroidLic = !!(window.AndroidBridge && typeof window.AndroidBridge.getAndroidLicenseStatusJson === "function");
+      if (hasAndroidLic) {
+        try {
+          const parsed = JSON.parse(window.AndroidBridge.getAndroidLicenseStatusJson() || "{}");
+          if (parsed && parsed.statusLabel) lic = Object.assign(lic, parsed);
+        } catch (e) {}
+      }
+      window.__rmLicenseState = lic;
+      const pill = document.getElementById("lic-status-pill");
+      const detail = document.getElementById("lic-status-detail");
+      const devEl = document.getElementById("lic-device-id");
+      const dlgBtn = document.getElementById("btn-lic-open-dialog");
+      if (pill) {
+        pill.textContent = lic.statusLabel || "Free Goodwill Edition (Active)";
+        pill.className = "pill " + (lic.isPaidLicenseActive ? "p-open" : (lic.isGoodwillFreeMode ? "p-note" : "p-closed"));
+      }
+      if (detail) detail.textContent = lic.detailMessage || "";
+      if (devEl) devEl.textContent = lic.deviceId || "Available in Android App";
+      if (dlgBtn) dlgBtn.classList.toggle("hidden", !hasAndroidLic);
+    };
+
+    (function bindLicenseCardControls() {
+      const bindOnce = (id, fn) => {
+        const el = document.getElementById(id);
+        if (el && !el.dataset.licBound) {
+          el.dataset.licBound = "1";
+          el.addEventListener("click", fn);
+        }
+      };
+      bindOnce("btn-lic-copy-id", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.copyAndroidDeviceId === "function") {
+          window.AndroidBridge.copyAndroidDeviceId();
+          return;
+        }
+        const idText = (document.getElementById("lic-device-id") || {}).textContent || "";
+        if (navigator.clipboard && idText) {
+          navigator.clipboard.writeText(idText).then(() => toast("Device ID copied: " + idText, "ok")).catch(() => toast("Device ID: " + idText));
+        } else {
+          toast("Device ID: " + idText);
+        }
+      });
+      bindOnce("btn-lic-open-dialog", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.openAndroidLicenseDialog === "function") {
+          window.AndroidBridge.openAndroidLicenseDialog();
+        } else {
+          toast("Native License Dialog is available in the installed Android APK.");
+        }
+      });
+      bindOnce("btn-lic-pay-online", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.openLicensePaymentPage === "function") {
+          window.AndroidBridge.openLicensePaymentPage();
+        } else {
+          const url = (window.__rmLicenseState && window.__rmLicenseState.paymentCheckoutUrl) || "https://pages.razorpay.com/rajaswamitra-android";
+          window.open(url, "_blank", "noopener,noreferrer");
+        }
+      });
+      bindOnce("btn-lic-whatsapp", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.openLicenseWhatsAppRequest === "function") {
+          window.AndroidBridge.openLicenseWhatsAppRequest();
+        } else {
+          const url = (window.__rmLicenseState && window.__rmLicenseState.whatsappRequestUrl) || "https://wa.me/919807394432";
+          window.open(url, "_blank", "noopener,noreferrer");
+        }
+      });
+      bindOnce("btn-lic-activate", () => {
+        const inp = document.getElementById("inp-lic-key");
+        const msgEl = document.getElementById("lic-activate-msg");
+        const rawKey = (inp ? inp.value : "").trim();
+        if (!rawKey) {
+          if (msgEl) { msgEl.style.color = "#b91c1c"; msgEl.textContent = "Please paste a valid RM-PRO-... license key first."; }
+          return;
+        }
+        if (window.AndroidBridge && typeof window.AndroidBridge.activateAndroidLicenseKey === "function") {
+          try {
+            const res = JSON.parse(window.AndroidBridge.activateAndroidLicenseKey(rawKey) || "{}");
+            if (msgEl) {
+              msgEl.style.color = res.activated ? "#047857" : "#b91c1c";
+              msgEl.textContent = res.attemptMessage || (res.activated ? "License Activated!" : "Invalid key.");
+            }
+            if (res.activated && inp) inp.value = "";
+            if (typeof window.refreshLicenseUI === "function") window.refreshLicenseUI();
+          } catch (e) {
+            if (msgEl) { msgEl.style.color = "#b91c1c"; msgEl.textContent = "Could not verify key."; }
+          }
+        } else {
+          if (msgEl) { msgEl.style.color = "#1d4ed8"; msgEl.textContent = "License key verification runs natively inside the installed Android APK or Windows EXE."; }
+        }
+      });
+    })();
 
     const CLOUD_DIRTY_KEY = "rm_cloud_dirty_v1";
 

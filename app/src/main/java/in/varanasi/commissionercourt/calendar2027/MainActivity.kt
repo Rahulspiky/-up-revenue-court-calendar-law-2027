@@ -74,6 +74,14 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.runtime.remember
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -629,6 +637,9 @@ class MainActivity : AppCompatActivity() {
     private var showSplash by mutableStateOf(true)
     private var portalErrorUrl by mutableStateOf<String?>(null)
     private var isAppLocked by mutableStateOf(false)
+    private var showLicenseDialog by mutableStateOf(false)
+    private var isLicenseGateBlocking by mutableStateOf(false)
+    private var licenseStatusState by mutableStateOf<LicenseValidationResult?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -643,6 +654,13 @@ class MainActivity : AppCompatActivity() {
             isAppLocked = true
         }
 
+        val initialLicense = LicenseManager.getCurrentStatus(this)
+        licenseStatusState = initialLicense
+        if (!initialLicense.isAllowed) {
+            isLicenseGateBlocking = true
+            showLicenseDialog = true
+        }
+
         registerApkDownloadReceiver()
         registerWhatsAppInboxReceiver()
         handleIncomingShareIntent(intent)
@@ -651,6 +669,14 @@ class MainActivity : AppCompatActivity() {
             override fun handleOnBackPressed() {
                 if (isAppLocked) {
                     moveTaskToBack(true)
+                    return
+                }
+                if (isLicenseGateBlocking) {
+                    moveTaskToBack(true)
+                    return
+                }
+                if (showLicenseDialog) {
+                    showLicenseDialog = false
                     return
                 }
                 if (portalErrorUrl != null) {
@@ -1105,6 +1131,14 @@ class MainActivity : AppCompatActivity() {
             ) {
                 PrivacyLockOverlay()
             }
+
+            AnimatedVisibility(
+                visible = showLicenseDialog && !isAppLocked,
+                enter = fadeIn(),
+                exit = fadeOut()
+            ) {
+                LicenseActivationOverlay()
+            }
         }
     }
 
@@ -1164,6 +1198,253 @@ class MainActivity : AppCompatActivity() {
                     )
                 ) {
                     Text("Unlock with Fingerprint / PIN", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
+                }
+            }
+        }
+    }
+
+    private fun openExternalCheckoutUrl(url: String) {
+        try {
+            val schemeParams = CustomTabColorSchemeParams.Builder()
+                .setToolbarColor(AndroidColor.parseColor("#0F1E38"))
+                .build()
+            val customTabsIntent = CustomTabsIntent.Builder()
+                .setDefaultColorSchemeParams(schemeParams)
+                .setShowTitle(true)
+                .build()
+            customTabsIntent.launchUrl(this, Uri.parse(url))
+        } catch (_: Exception) {
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+            } catch (_: Exception) {
+                Toast.makeText(this, "Could not open link on this device.", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    private fun copyDeviceIdToClipboard() {
+        val deviceId = LicenseManager.getDeviceId(this)
+        val cm = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+        cm?.setPrimaryClip(ClipData.newPlainText("Rajaswa Mitra Device ID", deviceId))
+        Toast.makeText(this, "Device ID copied: $deviceId", Toast.LENGTH_SHORT).show()
+    }
+
+    @Composable
+    private fun LicenseActivationOverlay() {
+        val currentStatus = licenseStatusState ?: LicenseManager.getCurrentStatus(this)
+        val deviceId = remember { LicenseManager.getDeviceId(this) }
+        var keyInput by remember { mutableStateOf("") }
+        var feedbackMsg by remember { mutableStateOf<String?>(null) }
+        var feedbackIsError by remember { mutableStateOf(false) }
+
+        val badgeBg = when {
+            currentStatus.isPaidLicenseActive -> Color(0xFF065F46)
+            currentStatus.isGoodwillFreeMode -> Color(0xFF1E3A5F)
+            else -> Color(0xFF7F1D1D)
+        }
+        val badgeText = when {
+            currentStatus.isPaidLicenseActive -> Color(0xFFA7F3D0)
+            currentStatus.isGoodwillFreeMode -> Color(0xFFF6D986)
+            else -> Color(0xFFFECACA)
+        }
+
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color(0xF50B172B), Color(0xF513294B), Color(0xF50B172B))
+                    )
+                )
+                .padding(18.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Surface(
+                color = Color(0xFF10223E),
+                shape = RoundedCornerShape(20.dp),
+                border = BorderStroke(1.5.dp, Color(0x55E5B84B)),
+                shadowElevation = 12.dp,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                        .padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Text(
+                        text = "RAJASWA MITRA — LICENSE & SUBSCRIPTION",
+                        color = Color(0xFFF6D986),
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = 1.1.sp
+                    )
+
+                    Surface(
+                        color = badgeBg,
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(modifier = Modifier.padding(12.dp)) {
+                            Text(
+                                text = currentStatus.statusLabel,
+                                color = badgeText,
+                                fontSize = 13.5.sp,
+                                fontWeight = FontWeight.ExtraBold
+                            )
+                            Spacer(modifier = Modifier.height(3.dp))
+                            Text(
+                                text = currentStatus.detailMessage,
+                                color = Color(0xFFE2E8F0),
+                                fontSize = 12.sp
+                            )
+                        }
+                    }
+
+                    Surface(
+                        color = Color(0xFF0B172B),
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, Color(0x33FFFFFF)),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "ANDROID DEVICE ID",
+                                    color = Color(0xFF94A3B8),
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 0.8.sp
+                                )
+                                Text(
+                                    text = deviceId,
+                                    color = Color.White,
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    fontFamily = FontFamily.Monospace
+                                )
+                            }
+                            FilledTonalButton(
+                                onClick = { copyDeviceIdToClipboard() },
+                                shape = RoundedCornerShape(10.dp),
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                                colors = ButtonDefaults.filledTonalButtonColors(
+                                    containerColor = Color(0x33E5B84B),
+                                    contentColor = Color(0xFFF6D986)
+                                )
+                            ) {
+                                Text("Copy ID", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        FilledTonalButton(
+                            onClick = { openExternalCheckoutUrl(LicenseManager.PAYMENT_CHECKOUT_URL) },
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(12.dp),
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+                            colors = ButtonDefaults.filledTonalButtonColors(
+                                containerColor = Color(0xFFE5B84B),
+                                contentColor = Color(0xFF0B172B)
+                            )
+                        ) {
+                            Text("Pay Online (UPI)", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1)
+                        }
+                        FilledTonalButton(
+                            onClick = { openExternalCheckoutUrl(LicenseManager.buildWhatsAppRequestUrl(this@MainActivity)) },
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(12.dp),
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
+                            colors = ButtonDefaults.filledTonalButtonColors(
+                                containerColor = Color(0xFF15803D),
+                                contentColor = Color.White
+                            )
+                        ) {
+                            Text("WhatsApp Key", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1)
+                        }
+                    }
+
+                    OutlinedTextField(
+                        value = keyInput,
+                        onValueChange = { keyInput = it },
+                        label = { Text("Paste License Key (RM-PRO-...)", fontSize = 12.sp) },
+                        singleLine = false,
+                        maxLines = 3,
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = Color(0xFFE5B84B),
+                            unfocusedBorderColor = Color(0x55CBD5E1),
+                            focusedLabelColor = Color(0xFFF6D986),
+                            unfocusedLabelColor = Color(0xFF94A3B8),
+                            focusedTextColor = Color.White,
+                            unfocusedTextColor = Color.White
+                        )
+                    )
+
+                    if (!feedbackMsg.isNullOrBlank()) {
+                        Text(
+                            text = feedbackMsg ?: "",
+                            color = if (feedbackIsError) Color(0xFFFCA5A5) else Color(0xFF6EE7B7),
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+
+                    FilledTonalButton(
+                        onClick = {
+                            val res = LicenseManager.activateLicenseKey(this@MainActivity, keyInput)
+                            if (res.isPaidLicenseActive) {
+                                licenseStatusState = res
+                                isLicenseGateBlocking = false
+                                feedbackIsError = false
+                                feedbackMsg = "Activated: ${res.detailMessage}"
+                                Toast.makeText(this@MainActivity, "License Activated!", Toast.LENGTH_LONG).show()
+                                webView?.evaluateJavascript("window.refreshLicenseUI && window.refreshLicenseUI();", null)
+                            } else {
+                                feedbackIsError = true
+                                feedbackMsg = res.detailMessage
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        contentPadding = PaddingValues(vertical = 12.dp),
+                        colors = ButtonDefaults.filledTonalButtonColors(
+                            containerColor = Color(0xFF2563EB),
+                            contentColor = Color.White
+                        )
+                    ) {
+                        Text("Verify & Activate License Key", fontSize = 13.5.sp, fontWeight = FontWeight.ExtraBold)
+                    }
+
+                    OutlinedButton(
+                        onClick = {
+                            if (isLicenseGateBlocking) {
+                                finish()
+                            } else {
+                                showLicenseDialog = false
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, Color(0x55CBD5E1))
+                    ) {
+                        Text(
+                            text = if (isLicenseGateBlocking) "Exit App" else "Close",
+                            color = Color(0xFFE2E8F0),
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 }
             }
         }
@@ -2483,6 +2764,65 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
             }
+        }
+
+        @JavascriptInterface
+        fun getAndroidLicenseStatusJson(): String {
+            if (!isOnLocalApp()) return "{}"
+            return try {
+                val st = LicenseManager.getCurrentStatus(this@MainActivity)
+                LicenseManager.toStatusJson(this@MainActivity, st)
+            } catch (_: Exception) {
+                "{}"
+            }
+        }
+
+        @JavascriptInterface
+        fun activateAndroidLicenseKey(rawKey: String?): String {
+            if (!isOnLocalApp()) return "{}"
+            val res = LicenseManager.activateLicenseKey(this@MainActivity, rawKey)
+            val effective = if (res.isPaidLicenseActive) res else LicenseManager.getCurrentStatus(this@MainActivity)
+            runOnUiThread {
+                licenseStatusState = effective
+                if (res.isPaidLicenseActive) {
+                    isLicenseGateBlocking = false
+                    showLicenseDialog = false
+                    Toast.makeText(this@MainActivity, "License Activated: ${res.statusLabel}", Toast.LENGTH_LONG).show()
+                } else {
+                    Toast.makeText(this@MainActivity, res.detailMessage, Toast.LENGTH_LONG).show()
+                }
+            }
+            val obj = JSONObject(LicenseManager.toStatusJson(this@MainActivity, effective))
+            obj.put("activated", res.isPaidLicenseActive)
+            obj.put("attemptMessage", res.detailMessage)
+            return obj.toString()
+        }
+
+        @JavascriptInterface
+        fun openAndroidLicenseDialog() {
+            if (!isOnLocalApp()) return
+            runOnUiThread {
+                licenseStatusState = LicenseManager.getCurrentStatus(this@MainActivity)
+                showLicenseDialog = true
+            }
+        }
+
+        @JavascriptInterface
+        fun copyAndroidDeviceId() {
+            if (!isOnLocalApp()) return
+            runOnUiThread { copyDeviceIdToClipboard() }
+        }
+
+        @JavascriptInterface
+        fun openLicensePaymentPage() {
+            if (!isOnLocalApp()) return
+            runOnUiThread { openExternalCheckoutUrl(LicenseManager.PAYMENT_CHECKOUT_URL) }
+        }
+
+        @JavascriptInterface
+        fun openLicenseWhatsAppRequest() {
+            if (!isOnLocalApp()) return
+            runOnUiThread { openExternalCheckoutUrl(LicenseManager.buildWhatsAppRequestUrl(this@MainActivity)) }
         }
     }
 

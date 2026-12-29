@@ -35,3 +35,10 @@ Complete Android WebView project bundling:
 
 ### What's New in v11.0.1 — New Year 2027 Edition (Build 48)
 - **AI Court Pleadings & Drafting Studio (`⚖ Pleadings 2027`)**: Upload any Lower Court Order (PDF or Photo via ML Kit Hindi+English OCR) and instantly draft Objections, Caveats, First/Second Appeals, Revisions, Mutation/Varasat, Stay Applications, Condonation of Delay, Recall/Restoration, or High Court Writs in Court Hindi, English, or Bilingual — via Gemini AI, My Gemini Account, or 100% Offline Instant Court Templates — with live editing, on-device saved drafts, Copy, WhatsApp Share, and Legal-Size Print/PDF.
+
+
+### What's New in v11.3.0 (Build 52)
+- **Android Payment, Subscription & Cryptographic Licensing Setup (`LicenseManager.kt`)**:
+  - Same offline **ECDSA P-256** cryptographic licensing engine as the Windows edition — 100% compatible with Adv. Rahul Sharma's private offline key generator (`RajaswaMitra_Private_License_KeyGen.py`), supporting `RM-XXXX-XXXX-XXXX` Android Device IDs, `LIFETIME` / `ANNUAL` / `PRO` plans, `YYYY-MM-DD` expiry, and 24-hour clock-rollback tamper protection.
+  - **Free Goodwill Edition Active Today**: `LICENSING_ENABLED = false` by default so advocates use the app 100% free right now. Flip to `true` in `LicenseManager.kt` whenever you want to enable paid subscriptions.
+  - Built-in Material 3 **License & Payment Activation Overlay** + **Privacy & Update** tab card with 1-tap **Copy Device ID**, **Pay Online (UPI / Card / NetBanking)** checkout link, **WhatsApp Key Request**, and instant `RM-PRO-...` key verification.
