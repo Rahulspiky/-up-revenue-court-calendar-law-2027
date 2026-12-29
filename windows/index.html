@@ -1715,7 +1715,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div>
                 <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--muted);">Installed Version</div>
-                <div id="upd-current-ver" style="font-size:16px; font-weight:800; color:var(--navy);">v11.1.0 (Build 49)</div>
+                <div id="upd-current-ver" style="font-size:16px; font-weight:800; color:var(--navy);">v11.2.0 (Build 50)</div>
               </div>
               <button id="btn-check-update" type="button" class="btn btn-navy">Check for Updates</button>
             </div>
@@ -3143,8 +3143,8 @@
     }
 
 
-    const APP_VERSION_DEFAULT = "11.1.0";
-    const APP_BUILD_DEFAULT = 48;
+    const APP_VERSION_DEFAULT = "11.2.0";
+    const APP_BUILD_DEFAULT = 50;
     const REPO_KEY = "ccv_update_repo_v1";
     // Tip for developer: you can replace the empty string below with your "username/repo-name" before building so all users have it pre-filled!
     const DEFAULT_GITHUB_REPO = "Rahulspiky/-up-revenue-court-calendar-law-2027";
@@ -3378,6 +3378,8 @@
       let st = { appLock: false, screenShield: false, googleClientConfigured: true, signedIn: false, userName: "", userEmail: "" };
       if (window.AndroidBridge && typeof window.AndroidBridge.getPrivacyState === "function") {
         try { st = JSON.parse(window.AndroidBridge.getPrivacyState()); } catch (e) {}
+      } else if (window.__winPrivacyState) {
+        st = Object.assign(st, window.__winPrivacyState);
       }
       const bLock = document.getElementById("btn-toggle-applock");
       const bShield = document.getElementById("btn-toggle-shield");
@@ -3807,12 +3809,18 @@
           toast("Instant App Lock is available in the Android APK.", "ok");
         }
       });
+      const isWinDesktop = Boolean(window.chrome && window.chrome.webview && typeof window.chrome.webview.postMessage === "function");
+      if (isWinDesktop) {
+        try { window.chrome.webview.postMessage({ type: "getGoogleStatus" }); } catch (e) {}
+      }
       const bGIn = document.getElementById("btn-google-signin");
       if (bGIn) bGIn.addEventListener("click", () => {
         if (window.AndroidBridge && typeof window.AndroidBridge.startGoogleSignIn === "function") {
           window.AndroidBridge.startGoogleSignIn();
+        } else if (isWinDesktop) {
+          window.chrome.webview.postMessage({ type: "googleSignIn" });
         } else {
-          toast("Native Google Sign-In is available inside the Android APK.", "ok");
+          toast("Native Google Sign-In is available inside the Android APK & Windows Desktop app.", "ok");
         }
       });
       const bCloudUpNow = document.getElementById("btn-cloud-backup-now");
@@ -3820,8 +3828,11 @@
         if (window.AndroidBridge && typeof window.AndroidBridge.syncCloudBackup === "function") {
           toast("Backing up privately to Google Drive...", "ok");
           window.AndroidBridge.syncCloudBackup(buildCloudVaultPayload(), true);
+        } else if (isWinDesktop) {
+          toast("Backing up to Windows Google / Cloud Sync...", "ok");
+          window.chrome.webview.postMessage({ type: "cloudBackup", payload: buildCloudVaultPayload(), interactive: true });
         } else {
-          toast("Cloud Backup works inside the Android app.", "err");
+          toast("Cloud Backup works inside the Android & Windows Desktop apps.", "err");
         }
       });
       const bCloudRestNow = document.getElementById("btn-cloud-restore-now");
@@ -3829,14 +3840,19 @@
         if (window.AndroidBridge && typeof window.AndroidBridge.restoreCloudBackup === "function") {
           toast("Checking Google Drive for your backup...", "ok");
           window.AndroidBridge.restoreCloudBackup(true);
+        } else if (isWinDesktop) {
+          toast("Checking Windows Google / Cloud Sync for your backup...", "ok");
+          window.chrome.webview.postMessage({ type: "cloudRestore" });
         } else {
-          toast("Cloud Restore works inside the Android app.", "err");
+          toast("Cloud Restore works inside the Android & Windows Desktop apps.", "err");
         }
       });
       const bGOut = document.getElementById("btn-google-signout");
       if (bGOut) bGOut.addEventListener("click", () => {
         if (window.AndroidBridge && typeof window.AndroidBridge.signOutGoogle === "function") {
           window.AndroidBridge.signOutGoogle();
+        } else if (isWinDesktop) {
+          window.chrome.webview.postMessage({ type: "googleSignOut" });
         }
       });
       const bVaultExp = document.getElementById("btn-vault-export");

@@ -83,7 +83,14 @@ public sealed class MainForm : Form
         };
 
         var btnHome = MakeToolbarButton("Home", Color.FromArgb(212, 160, 23), Color.FromArgb(15, 43, 91));
-        btnHome.Click += (_, _) => NavigateLocalApp();
+        btnHome.Click += (_, _) => webView.CoreWebView2.NavigationCompleted += (_, _) =>
+            {
+                if (IsTrustedLocalOrigin(webView.CoreWebView2.Source))
+                {
+                    PushWindowsPrivacyStateToWeb();
+                }
+            };
+            NavigateLocalApp();
 
         var btnVaad = MakeToolbarButton("Vaad UP", Color.FromArgb(30, 64, 130), Color.White);
         btnVaad.Click += (_, _) => NavigateUrl("https://vaad.up.gov.in/");
@@ -369,6 +376,94 @@ public sealed class MainForm : Form
                     RefreshStatusLabel();
                 });
             }
+            else if (msgType == "getGoogleStatus")
+            {
+                BeginInvoke(() => PushWindowsPrivacyStateToWeb());
+            }
+            else if (msgType == "googleSignIn")
+            {
+                BeginInvoke(() =>
+                {
+                    using var dlg = new GoogleSyncDialog();
+                    dlg.ShowDialog(this);
+                    PushWindowsPrivacyStateToWeb();
+                });
+            }
+            else if (msgType == "googleSignOut")
+            {
+                BeginInvoke(() =>
+                {
+                    WindowsGoogleAuth.SignOut();
+                    PushWindowsPrivacyStateToWeb();
+                    ShowWebToast("Signed out of Windows Google/Cloud Sync.", "ok");
+                });
+            }
+            else if (msgType == "cloudBackup")
+            {
+                string payload = root.TryGetProperty("payload", out var p) ? (p.GetString() ?? string.Empty) : string.Empty;
+                bool interactive = root.TryGetProperty("interactive", out var iv) && iv.ValueKind == JsonValueKind.True;
+                if (!string.IsNullOrWhiteSpace(payload))
+                {
+                    _ = Task.Run(async () =>
+                    {
+                        var res = await WindowsGoogleAuth.BackupVaultAsync(payload);
+                        BeginInvoke(() =>
+                        {
+                            PushWindowsPrivacyStateToWeb();
+                            if (interactive || !res.Ok)
+                            {
+                                ShowWebToast(res.Message, res.Ok ? "ok" : "err");
+                            }
+                        });
+                    });
+                }
+            }
+            else if (msgType == "cloudRestore")
+            {
+                _ = Task.Run(async () =>
+                {
+                    var res = await WindowsGoogleAuth.RestoreVaultAsync();
+                    BeginInvoke(() =>
+                    {
+                        if (res.Ok && !string.IsNullOrWhiteSpace(res.VaultJson))
+                        {
+                            string b64 = Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(res.VaultJson));
+                            _ = webView.CoreWebView2?.ExecuteScriptAsync(
+                                $"window.onCloudBackupRestoredBase64 && window.onCloudBackupRestoredBase64('{b64}');"
+                            );
+                        }
+                        ShowWebToast(res.Message, res.Ok ? "ok" : "err");
+                        PushWindowsPrivacyStateToWeb();
+                    });
+                });
+            }
+        }
+        catch { }
+    }
+
+    private void PushWindowsPrivacyStateToWeb()
+    {
+        try
+        {
+            if (webView.CoreWebView2 == null) return;
+            string stateJson = JsonSerializer.Serialize(WindowsGoogleAuth.BuildUiStateObject());
+            _ = webView.CoreWebView2.ExecuteScriptAsync(
+                $"window.__winPrivacyState = {stateJson}; if (typeof window.refreshPrivacyUI === 'function') window.refreshPrivacyUI();"
+            );
+        }
+        catch { }
+    }
+
+    private void ShowWebToast(string message, string kind)
+    {
+        try
+        {
+            if (webView.CoreWebView2 == null) return;
+            string msgJson = JsonSerializer.Serialize(message);
+            string kindJson = JsonSerializer.Serialize(kind);
+            _ = webView.CoreWebView2.ExecuteScriptAsync(
+                $"if (typeof toast === 'function') toast({msgJson}, {kindJson});"
+            );
         }
         catch { }
     }

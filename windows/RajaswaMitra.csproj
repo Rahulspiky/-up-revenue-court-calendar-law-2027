@@ -13,9 +13,9 @@
     <Company>Goodwill Initiative by Adv. Rahul Sharma, Varanasi</Company>
     <Authors>Adv. Rahul Sharma</Authors>
     <Description>Rajaswa Mitra (राजस्व मित्र) — Hardened Windows Desktop Software for UP Revenue Courts, eCourts 2.0, AI Court Pleadings 2027, and Advocate Case Diary.</Description>
-    <Version>11.1.0</Version>
-    <AssemblyVersion>11.1.0.49</AssemblyVersion>
-    <FileVersion>11.1.0.49</FileVersion>
+    <Version>11.2.0</Version>
+    <AssemblyVersion>11.2.0.50</AssemblyVersion>
+    <FileVersion>11.2.0.50</FileVersion>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <PublishSingleFile>true</PublishSingleFile>
     <SelfContained>true</SelfContained>
