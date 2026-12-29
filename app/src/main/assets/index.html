@@ -270,6 +270,25 @@
     [data-theme="dark"] .wa-ai-bar { background: linear-gradient(135deg, #1e1b4b 0%, #2e1065 100%); border-color: #4338ca; }
     [data-theme="dark"] .wa-ai-bar-title { color: #c7d2fe; }
     [data-theme="dark"] .btn-wa-ai-sec { background: #1e293b; color: #c7d2fe; border-color: #4f46e5; }
+    .draft-hero { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #7c2d12 100%); color: #fff; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; border: 1px solid rgba(245,158,11,0.45); }
+    .draft-badge { display: inline-flex; align-items: center; gap: 5px; background: rgba(245,158,11,0.22); color: #fde68a; border: 1px solid rgba(245,158,11,0.5); border-radius: 999px; padding: 2px 9px; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 5px; }
+    .draft-hero h2 { margin: 0 0 4px; font-size: 16.5px; font-family: Georgia, serif; color: #fff; }
+    .draft-hero p { margin: 0; font-size: 12px; color: #e2e8f0; line-height: 1.45; }
+    .draft-step { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 11px; min-width: 0; max-width: 100%; }
+    .draft-step-title { font-size: 12.5px; font-weight: 800; color: var(--navy); margin: 0 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .draft-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 8px; }
+    .draft-field label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+    .draft-field input, .draft-field select, .draft-field textarea { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 12.5px; background: var(--card); color: var(--ink); font-family: inherit; }
+    .draft-btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .draft-editor-wrap { border: 1.5px solid #cbd5e1; border-radius: 11px; background: #fff; overflow: hidden; }
+    .draft-editor-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 10px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-size: 11px; color: #475569; }
+    #draft-editor { width: 100%; min-height: 360px; padding: 14px; border: 0; outline: none; font-family: Georgia, "Noto Serif Devanagari", serif; font-size: 14px; line-height: 1.65; color: #0f172a; background: #ffffff; resize: vertical; box-sizing: border-box; }
+    .draft-saved-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--card); margin-bottom: 6px; }
+    [data-theme="dark"] .draft-step { background: #0f172a; border-color: #334155; }
+    [data-theme="dark"] .draft-step-title { color: #93c5fd; }
+    [data-theme="dark"] .draft-editor-wrap { border-color: #475569; background: #0f172a; }
+    [data-theme="dark"] .draft-editor-bar { background: #1e293b; border-color: #334155; color: #cbd5e1; }
+    [data-theme="dark"] #draft-editor { background: #0b1220; color: #f1f5f9; }
     [data-theme="dark"] .ecourts-tile { background: #1e293b; border-color: #334155; }
     [data-theme="dark"] .ecourts-tile strong { color: #93c5fd; }
     .toast-wrap { position: fixed; right: 14px; bottom: 14px; z-index: 60; display: flex; flex-direction: column; gap: 6px; }
@@ -1036,6 +1055,7 @@
         <button id="tab-year" type="button" data-view="year" class="tab-btn">Full Year</button>
         <button id="tab-diary" type="button" data-view="diary" class="tab-btn">Case Diary</button>
         <button id="tab-ai" type="button" data-view="ai" class="tab-btn">&#10024; Gemini AI</button>
+          <button id="tab-draft" type="button" data-view="draft" class="tab-btn">&#9878; Pleadings 2027</button>
         <button id="tab-hindu" type="button" data-view="hindu" class="tab-btn">Hindu Panchang</button>
         <button id="tab-legal" type="button" data-view="legal" class="tab-btn">Acts &amp; Case Law</button>
         <button id="tab-calc" type="button" data-view="calc" class="tab-btn">Limitation Calc</button>
@@ -1462,6 +1482,142 @@
           <div id="calc-detail" class="m-sub"></div>
         </div>
 
+        <!-- COURT PLEADINGS DRAFTING STUDIO (NEW YEAR 2027 EDITION) -->
+        <div id="view-draft" class="card hidden" style="min-width:0;max-width:100%;">
+          <div class="draft-hero">
+            <div class="draft-badge">&#128640; New Year 2027 Feature &bull; Revenue, District &amp; High Courts</div>
+            <h2>&#9878; AI Court Pleadings &amp; Drafting Studio (प्लीडिंग ड्राफ्टिंग स्टूडियो)</h2>
+            <p>लोअर कोर्ट का आदेश (PDF या फोटो) अपलोड करें और मिनटों में <strong>आपत्ति (Objection), कैविएट (Caveat), अपील (Appeal), रिवीजन (Revision), वरासत (Mutation), स्थगन (Stay)</strong> और अन्य प्लीडिंग तैयार करें — ऐप में एडिट करें, WhatsApp पर शेयर करें और तुरंत प्रिंट निकालें।</p>
+          </div>
+
+          <div class="draft-step">
+            <div class="draft-step-title">
+              <span>1. Upload Lower Court Order / लोअर कोर्ट का आदेश अपलोड करें</span>
+              <span id="draft-ocr-status" style="font-size:11px;font-weight:700;color:#059669;"></span>
+            </div>
+            <div class="draft-btn-row" style="margin-top:0;margin-bottom:8px;">
+              <button id="btn-draft-upload-pdf" type="button" class="btn btn-navy" style="font-size:12px;padding:8px 12px;">&#128196; Upload Order PDF</button>
+              <button id="btn-draft-upload-photo" type="button" class="btn-sync" style="font-size:12px;padding:8px 12px;">&#128444; Upload Order Photo(s)</button>
+              <button id="btn-draft-clear-order" type="button" class="icon-btn" style="font-size:11.5px;padding:7px 10px;">Clear Order</button>
+              <input id="inp-draft-file-fallback" type="file" accept=".txt,.pdf" class="hidden" />
+            </div>
+            <div class="draft-field" style="margin-bottom:8px;">
+              <label for="draft-case-select">Optional: Auto-fill from My Case Diary</label>
+              <select id="draft-case-select"><option value="">-- Select a saved Diary Case (optional) --</option></select>
+            </div>
+            <div class="draft-field">
+              <label for="draft-order-text">Extracted Lower Court Order Text (Hindi / English — editable or paste directly)</label>
+              <textarea id="draft-order-text" rows="5" placeholder="Upload a Lower Court Order PDF/Photo above (auto Hindi+English OCR), or paste the order text / key facts here..."></textarea>
+            </div>
+          </div>
+
+          <div class="draft-step">
+            <div class="draft-step-title"><span>2. Pleading Type, Court Forum &amp; Case Details / प्लीडिंग का विवरण</span></div>
+            <div class="draft-grid">
+              <div class="draft-field">
+                <label for="draft-type">Pleading Type (प्लीडिंग का प्रकार)</label>
+                <select id="draft-type">
+                  <option value="objection">आपत्ति (Objection / Written Statement)</option>
+                  <option value="caveat">कैविएट (Caveat Petition — Sec. 148A CPC / UPRC)</option>
+                  <option value="first_appeal">प्रथम अपील (First Appeal — Sec. 207 UPRC / Sec. 96 CPC)</option>
+                  <option value="second_appeal">द्वितीय अपील (Second Appeal — Sec. 208 UPRC / Sec. 100 CPC)</option>
+                  <option value="revision">निगरानी / रिवीजन (Revision — Sec. 210 UPRC / Sec. 115 CPC)</option>
+                  <option value="mutation">वरासत / नामांतरण (Mutation / Varasat — Sec. 33/34/35 UPRC)</option>
+                  <option value="stay">स्थगन प्रार्थना पत्र (Stay / Interim Injunction Application)</option>
+                  <option value="delay">विलंब माफी (Condonation of Delay — Sec. 5 Limitation Act)</option>
+                  <option value="recall">पुनर्स्थापन / रिकॉल (Recall / Restoration — Sec. 209(h) / O.9)</option>
+                  <option value="writ">रिट याचिका (High Court Writ — Art. 226 / 227)</option>
+                </select>
+              </div>
+              <div class="draft-field">
+                <label for="draft-forum">Court Forum (न्यायालय)</label>
+                <select id="draft-forum">
+                  <option value="न्यायालय आयुक्त, वाराणसी मण्डल, वाराणसी (Commissioner's Court, Varanasi)">Commissioner's Court, Varanasi (न्यायालय आयुक्त)</option>
+                  <option value="न्यायालय अपर आयुक्त (प्रशासन / न्यायिक), वाराणसी मण्डल">Additional Commissioner's Court, Varanasi</option>
+                  <option value="न्यायालय कलेक्टर / जिलाधिकारी, वाराणसी (Collector Court)">Collector / DM Court, Varanasi</option>
+                  <option value="न्यायालय उपजिलाधिकारी (SDO / SDM Court)">SDO / SDM Court</option>
+                  <option value="न्यायालय तहसीलदार / नायब तहसीलदार (Tahsildar Court)">Tahsildar / Naib Tahsildar Court</option>
+                  <option value="राजस्व परिषद, उत्तर प्रदेश (Board of Revenue, UP)">Board of Revenue, Uttar Pradesh</option>
+                  <option value="District &amp; Sessions / Civil Judge Court, Varanasi">District &amp; Sessions / Civil Court</option>
+                  <option value="High Court of Judicature at Allahabad">High Court of Judicature at Allahabad</option>
+                </select>
+              </div>
+              <div class="draft-field">
+                <label for="draft-lang">Drafting Language (भाषा)</label>
+                <select id="draft-lang">
+                  <option value="hindi">शुद्ध कानूनी हिंदी (Court Hindi — Devanagari)</option>
+                  <option value="english">Formal Court English</option>
+                  <option value="bilingual">Bilingual (Hindi + English)</option>
+                </select>
+              </div>
+              <div class="draft-field">
+                <label for="draft-caseno">Case / Impugned Order No.</label>
+                <input id="draft-caseno" type="text" placeholder="e.g. C20261400001234 / Suit No. 45/2026" />
+              </div>
+              <div class="draft-field">
+                <label for="draft-applicant">Appellant / Applicant / Objector</label>
+                <input id="draft-applicant" type="text" placeholder="e.g. राम बहादुर बनाम ..." />
+              </div>
+              <div class="draft-field">
+                <label for="draft-respondent">Respondent / Opposite Party</label>
+                <input id="draft-respondent" type="text" placeholder="e.g. उत्तर प्रदेश राज्य व अन्य" />
+              </div>
+              <div class="draft-field">
+                <label for="draft-lower-court">Lower Court &amp; Order Date</label>
+                <input id="draft-lower-court" type="text" placeholder="e.g. SDO Sadar Varanasi, Order dt. 15/12/2026" />
+              </div>
+              <div class="draft-field">
+                <label for="draft-village">Village / Pargana / Tehsil / District</label>
+                <input id="draft-village" type="text" placeholder="e.g. मौजा शिवपुर, परगना शिवपुर, तहसील सदर, वाराणसी" />
+              </div>
+            </div>
+            <div class="draft-field" style="margin-top:8px;">
+              <label for="draft-extra-notes">Specific Grounds / Instructions (optional)</label>
+              <input id="draft-extra-notes" type="text" placeholder="e.g. Ex-parte order without notice, violation of natural justice, possession since 1995..." />
+            </div>
+
+            <div class="draft-btn-row">
+              <button id="btn-draft-gen-ai" type="button" class="btn-wa-ai" style="font-size:12.5px;padding:9px 14px;">&#10024; Generate with Gemini AI</button>
+              <button id="btn-draft-gen-acct" type="button" class="btn-wa-ai-sec" style="font-size:12px;padding:8px 12px;">&#128272; Draft via My Gemini Account</button>
+              <button id="btn-draft-gen-offline" type="button" class="btn btn-navy" style="font-size:12px;padding:8px 12px;background:#0f766e;">&#9889; Instant Offline Court Template</button>
+            </div>
+            <div id="draft-gen-status" class="m-sub" style="margin-top:6px;font-weight:700;color:#4f46e5;"></div>
+          </div>
+
+          <div class="draft-step">
+            <div class="draft-step-title">
+              <span>3. Live Editable Pleading Draft / ड्राफ्ट एडिट, शेयर और प्रिंट करें</span>
+              <span id="draft-word-count" style="font-size:11px;font-weight:700;color:var(--muted);">0 words</span>
+            </div>
+            <div class="draft-editor-wrap">
+              <div class="draft-editor-bar">
+                <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+                  <button id="btn-draft-font-dec" type="button" class="icon-btn" style="padding:2px 7px;font-size:11px;">A&minus;</button>
+                  <button id="btn-draft-font-inc" type="button" class="icon-btn" style="padding:2px 7px;font-size:11px;">A+</button>
+                  <button id="btn-draft-paste-clip" type="button" class="icon-btn" style="padding:3px 8px;font-size:11px;color:#4f46e5;font-weight:700;">&#128203; Paste Gemini Reply</button>
+                </div>
+                <button id="btn-draft-clear-editor" type="button" class="icon-btn" style="padding:2px 8px;font-size:11px;color:var(--crimson);">Clear</button>
+              </div>
+              <textarea id="draft-editor" placeholder="Your court-ready pleading draft will appear here. You can freely edit every paragraph, add annexures, save it on-device, copy, share on WhatsApp, or print directly..."></textarea>
+            </div>
+            <div class="draft-btn-row">
+              <button id="btn-draft-copy" type="button" class="btn btn-navy" style="font-size:12px;padding:8px 12px;">&#128203; Copy Draft</button>
+              <button id="btn-draft-whatsapp" type="button" class="btn-sync" style="font-size:12px;padding:8px 12px;background:#15803d;border-color:#15803d;color:#fff;">&#128172; Share on WhatsApp</button>
+              <button id="btn-draft-print" type="button" class="btn btn-navy" style="font-size:12px;padding:8px 12px;background:#b45309;">&#128424; Print / Save Legal PDF</button>
+              <button id="btn-draft-save" type="button" class="icon-btn" style="font-size:12px;padding:8px 11px;font-weight:700;">&#128190; Save Draft</button>
+              <button id="btn-draft-to-diary" type="button" class="icon-btn" style="font-size:12px;padding:8px 11px;">&#128194; Link to Case Diary</button>
+            </div>
+          </div>
+
+          <div class="draft-step" style="margin-bottom:0;">
+            <div class="draft-step-title">
+              <span>Saved Pleadings on This Device (सहेजे गए ड्राफ्ट)</span>
+              <span id="draft-saved-count" style="font-size:11px;font-weight:700;color:var(--muted);">0 saved</span>
+            </div>
+            <div id="draft-saved-list"><p class="m-sub" style="margin:0;">No saved drafts yet. Generate or edit a pleading above and tap <strong>Save Draft</strong>.</p></div>
+          </div>
+        </div>
+
         <!-- OFFICIAL LEGAL PORTALS VIEW -->
         <div id="view-portals" class="card hidden">
           <div style="font-size:16px; font-weight:800; color:var(--navy); margin-bottom:4px;">Integrated Official Legal, District &amp; Revenue Portals</div>
@@ -1559,7 +1715,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div>
                 <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--muted);">Installed Version</div>
-                <div id="upd-current-ver" style="font-size:16px; font-weight:800; color:var(--navy);">v10.5.0 (Build 46)</div>
+                <div id="upd-current-ver" style="font-size:16px; font-weight:800; color:var(--navy);">v11.0.0 (Build 47)</div>
               </div>
               <button id="btn-check-update" type="button" class="btn btn-navy">Check for Updates</button>
             </div>
@@ -2987,8 +3143,8 @@
     }
 
 
-    const APP_VERSION_DEFAULT = "10.5.0";
-    const APP_BUILD_DEFAULT = 46;
+    const APP_VERSION_DEFAULT = "11.0.0";
+    const APP_BUILD_DEFAULT = 47;
     const REPO_KEY = "ccv_update_repo_v1";
     // Tip for developer: you can replace the empty string below with your "username/repo-name" before building so all users have it pre-filled!
     const DEFAULT_GITHUB_REPO = "Rahulspiky/-up-revenue-court-calendar-law-2027";
@@ -3522,7 +3678,7 @@
 
     function setView(v, fromPop) {
       state.view = v;
-      ["month","year","diary","ai","hindu","legal","calc","portals","update"].forEach(k => {
+      ["month","year","diary","ai","draft","hindu","legal","calc","portals","update"].forEach(k => {
         document.getElementById(`view-${k}`).classList.toggle("hidden", k !== v);
         document.getElementById(`tab-${k}`).classList.toggle("active", k === v);
       });
@@ -3534,7 +3690,7 @@
       const fabEl = document.getElementById("btn-fab-case");
       if (fabEl) {
         const diaryFormOpen = !document.getElementById("diary-form").classList.contains("hidden");
-        fabEl.classList.toggle("hidden-fab", v === "calc" || v === "update" || v === "ai" || (v === "diary" && diaryFormOpen));
+        fabEl.classList.toggle("hidden-fab", v === "calc" || v === "update" || v === "ai" || v === "draft" || (v === "diary" && diaryFormOpen));
       }
       if (!fromPop && window.history && window.history.pushState) {
         try { window.history.pushState({ view: v }, "", "#" + v); } catch (e) {}
@@ -3545,7 +3701,7 @@
 
     window.addEventListener("popstate", (e) => {
       const v = (e.state && e.state.view) || (location.hash ? location.hash.slice(1) : "month");
-      if (["month","year","diary","ai","hindu","legal","calc","portals","update"].includes(v)) {
+      if (["month","year","diary","ai","draft","hindu","legal","calc","portals","update"].includes(v)) {
         setView(v, true);
       }
     });
@@ -4964,6 +5120,7 @@
         } catch (e) {}
       }
       populateAiCaseDropdown();
+      if (typeof populateDraftCaseDropdown === 'function') populateDraftCaseDropdown();
       renderAiChatLog();
     }
 
@@ -5474,6 +5631,538 @@
         const legalAi = e.target.closest("[data-legal-ai]");
         if (legalAi) {
           openAiForLegalTopic(legalAi.dataset.legalAi);
+        }
+      });
+    })();
+
+  
+    /* ========= COURT PLEADINGS DRAFTING STUDIO (v11.0.0 — NEW YEAR 2027 EDITION) ========= */
+    const SAVED_DRAFTS_LS = "rm_saved_pleadings_v1";
+    let draftEditorFontSize = 14;
+
+    const PLEADING_META = {
+      objection:     { hi: "आपत्ति (Objection / Written Statement)", en: "OBJECTION / WRITTEN STATEMENT", sec: "धारा 34/35/67/116 उ.प्र. राजस्व संहिता 2006 / आदेश 8 नियम 1 सी.पी.सी." },
+      caveat:        { hi: "कैविएट प्रार्थना पत्र (Caveat Petition)", en: "CAVEAT PETITION UNDER SECTION 148A C.P.C.", sec: "धारा 148A सिविल प्रक्रिया संहिता, 1908 सहपठित उ.प्र. राजस्व संहिता, 2006" },
+      first_appeal:  { hi: "प्रथम अपील मेमोरेंडम (First Appeal)", en: "MEMORANDUM OF FIRST APPEAL", sec: "धारा 207 उ.प्र. राजस्व संहिता, 2006 / धारा 96 सी.पी.सी." },
+      second_appeal: { hi: "द्वितीय अपील (Second Appeal)", en: "MEMORANDUM OF SECOND APPEAL", sec: "धारा 208 उ.प्र. राजस्व संहिता, 2006 / धारा 100 सी.पी.सी." },
+      revision:      { hi: "निगरानी / रिवीजन याचिका (Revision Petition)", en: "MEMORANDUM OF REVISION PETITION", sec: "धारा 210 उ.प्र. राजस्व संहिता, 2006 / धारा 115 सी.पी.सी." },
+      mutation:      { hi: "वरासत / नामांतरण प्रार्थना पत्र (Mutation Application)", en: "APPLICATION FOR MUTATION / VARASAT", sec: "धारा 33 / 34 / 35 उत्तर प्रदेश राजस्व संहिता, 2006" },
+      stay:          { hi: "स्थगन प्रार्थना पत्र (Stay / Interim Injunction)", en: "APPLICATION FOR INTERIM STAY / INJUNCTION", sec: "धारा 207/210 उ.प्र. राजस्व संहिता 2006 / आदेश 39 नियम 1 व 2 सी.पी.सी." },
+      delay:         { hi: "विलंब माफी प्रार्थना पत्र (Condonation of Delay)", en: "APPLICATION UNDER SECTION 5 OF THE LIMITATION ACT, 1963", sec: "धारा 5 भारतीय परिसीमा अधिनियम, 1963" },
+      recall:        { hi: "पुनर्स्थापन / रिकॉल प्रार्थना पत्र (Recall / Restoration)", en: "APPLICATION FOR RECALL / RESTORATION", sec: "धारा 209(h) उ.प्र. राजस्व संहिता, 2006 / आदेश 9 नियम 9 व 13 सी.पी.सी." },
+      writ:          { hi: "रिट याचिका (Writ Petition — Art. 226/227)", en: "CIVIL MISC. WRIT PETITION UNDER ARTICLE 226 / 227", sec: "Article 226 / 227 of the Constitution of India" }
+    };
+
+    function populateDraftCaseDropdown() {
+      const sel = document.getElementById("draft-case-select");
+      if (!sel) return;
+      const cur = sel.value;
+      const cases = state.diaryCases || [];
+      sel.innerHTML = '<option value="">-- Select a saved Diary Case (optional) --</option>' +
+        cases.map(c => `<option value="${esc(c.id)}">${esc(c.caseNo || "Case")} — ${esc(c.party || "Parties")} (${esc(c.nextDate || "TBD")})</option>`).join("");
+      if (cur && cases.some(c => c.id === cur)) sel.value = cur;
+    }
+
+    function updateDraftWordCount() {
+      const ed = document.getElementById("draft-editor");
+      const wc = document.getElementById("draft-word-count");
+      if (!ed || !wc) return;
+      const txt = ed.value.trim();
+      const words = txt ? txt.split(/\s+/).length : 0;
+      const lines = txt ? txt.split(/\n+/).length : 0;
+      wc.textContent = `${words} words • ${lines} lines`;
+    }
+
+    function getDraftFormValues() {
+      const typeKey = (document.getElementById("draft-type")?.value) || "objection";
+      const meta = PLEADING_META[typeKey] || PLEADING_META.objection;
+      return {
+        typeKey,
+        meta,
+        forum: (document.getElementById("draft-forum")?.value) || "Commissioner's Court, Varanasi",
+        lang: (document.getElementById("draft-lang")?.value) || "hindi",
+        caseNo: (document.getElementById("draft-caseno")?.value || "").trim(),
+        applicant: (document.getElementById("draft-applicant")?.value || "").trim(),
+        respondent: (document.getElementById("draft-respondent")?.value || "").trim(),
+        lowerCourt: (document.getElementById("draft-lower-court")?.value || "").trim(),
+        village: (document.getElementById("draft-village")?.value || "").trim(),
+        extraNotes: (document.getElementById("draft-extra-notes")?.value || "").trim(),
+        orderText: (document.getElementById("draft-order-text")?.value || "").trim()
+      };
+    }
+
+    function buildPleadingAiPrompt(v) {
+      const langInstr = v.lang === "hindi"
+        ? "Write the ENTIRE pleading in formal, authentic Uttar Pradesh court Hindi (शुद्ध कानूनी हिंदी, Devanagari script) ready for filing."
+        : v.lang === "english"
+        ? "Write the ENTIRE pleading in formal, crisp Indian court English ready for filing."
+        : "Write the pleading in formal Court Hindi (Devanagari) with key statutory headings and prayer also summarized in Court English.";
+      const clippedOrder = v.orderText.length > 9000 ? v.orderText.slice(0, 9000) + "\n...[truncated]..." : v.orderText;
+      return `You are a Senior Revenue & Civil Court Advocate practicing at Commissioner's Court, Varanasi and Allahabad High Court.
+Draft a complete, court-ready ${v.meta.en} (${v.meta.hi}) under ${v.meta.sec}.
+${langInstr}
+
+Include ALL mandatory formal court sections:
+1. Proper Cause Title (समक्ष ${v.forum})
+2. Case / Revision / Appeal / Caveat No. & Statutory Provision heading
+3. Memo of Parties (Applicant/Appellant vs. Respondent/Opposite Party)
+4. Concise Statement of Facts & Impugned Lower Court Order details
+5. Numbered Legal & Factual Grounds (specific to the uploaded lower court order, citing relevant sections of U.P. Revenue Code 2006 / CPC 1908 / Limitation Act 1963 & principles of natural justice)
+6. Limitation & Jurisdiction clause
+7. Specific Prayer (प्रार्थना)
+8. Verification / सत्यापन & Place/Date/Advocate Signature Block (Adv. Rahul Sharma, Chamber No. 25, Commissioner's Court, Varanasi, Mob. +91 9807394432)
+
+=== CASE DETAILS ===
+- Forum: ${v.forum}
+- Pleading Type: ${v.meta.hi} (${v.meta.sec})
+- Case / Impugned Order No.: ${v.caseNo || "[To be filled]"}
+- Applicant / Appellant / Objector: ${v.applicant || "[Applicant Name]"}
+- Respondent / Opposite Party: ${v.respondent || "[Opposite Party Name]"}
+- Lower Court & Impugned Order Date: ${v.lowerCourt || "[Lower Court & Date]"}
+- Village / Tehsil / District: ${v.village || "Varanasi, Uttar Pradesh"}
+- Specific Instructions / Grounds: ${v.extraNotes || "Challenge illegality, lack of opportunity of hearing, and non-consideration of documentary evidence."}
+
+=== UPLOADED LOWER COURT ORDER / FACTS ===
+${clippedOrder || "(No lower court order text uploaded — generate a comprehensive court-ready template with clean placeholders.)"}`;
+    }
+
+    function generateOfflineCourtTemplate(v) {
+      const today = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "2-digit", year: "numeric" });
+      const excerpt = v.orderText ? v.orderText.replace(/\s+/g, " ").slice(0, 650) : "[लोअर कोर्ट के आदेश का संक्षिप्त विवरण यहाँ अंकित करें / Insert brief summary of impugned order]";
+      if (v.lang === "english") {
+        return `IN THE COURT OF ${v.forum.toUpperCase()}
+
+${v.meta.en}
+(${v.meta.sec})
+
+Case / Appeal / Revision No.: ${v.caseNo || "_________ of 2027"}
+Village / Tehsil / District: ${v.village || "Varanasi, Uttar Pradesh"}
+
+IN THE MATTER OF:
+${v.applicant || "[Name of Applicant / Appellant / Objector], S/o _________, R/o _________"}
+                                                    ... APPLICANT / APPELLANT
+
+VERSUS
+
+${v.respondent || "[Name of Respondent / Opposite Party] & State of U.P. through Collector"}
+                                                    ... RESPONDENT / OPPOSITE PARTY
+
+MOST RESPECTFULLY SHOWETH:
+
+1. That the present ${v.meta.en} is being preferred against the impugned order dated ${v.lowerCourt || "[Date]"} passed by the Learned Lower Court, which is arbitrary, illegal, and contrary to the settled provisions of law and facts on record.
+
+2. BRIEF FACTS & IMPUGNED ORDER:
+   ${excerpt}
+
+3. GROUNDS:
+   (a) Because the impugned order has been passed without affording a reasonable and effective opportunity of hearing to the Applicant/Appellant, in gross violation of the principles of natural justice (audi alteram partem).
+   (b) Because the Learned Lower Court failed to properly appreciate the documentary evidence, revenue records (Khatauni/Khasra), and actual physical possession on the spot.
+   (c) Because the findings recorded by the Learned Lower Court are perverse, non-speaking, and suffer from patent jurisdictional error.
+   ${v.extraNotes ? "(d) Because " + v.extraNotes : "(d) Because the Applicant/Appellant shall suffer irreparable loss and injury if the impugned order is not set aside / stayed."}
+
+4. LIMITATION & JURISDICTION:
+   That this Hon'ble Court has full pecuniary and territorial jurisdiction to entertain and decide the present pleading, and the same is filed within the prescribed period of limitation.
+
+PRAYER:
+It is, therefore, most respectfully prayed that this Hon'ble Court may graciously be pleased to allow the present ${v.meta.en}, set aside / stay the impugned order (${v.lowerCourt || "Lower Court Order"}), and pass such other and further orders as may be deemed just and proper in the interest of justice.
+
+Place: Varanasi
+Date: ${today}                                      Through Counsel:
+                                                    Adv. Rahul Sharma
+                                                    Chamber No. 25, Commissioner's Court, Varanasi
+                                                    Mob. +91 9807394432
+
+VERIFICATION:
+I, ${v.applicant || "the above-named Applicant/Appellant"}, do hereby verify that the contents of paragraphs 1 to 4 above are true and correct to the best of my personal knowledge and belief, and nothing material has been concealed therefrom.
+Verified at Varanasi on ${today}.
+                                                    DEPONENT / APPLICANT`;
+      }
+
+      return `समक्ष: ${v.forum}
+
+${v.meta.hi}
+(${v.meta.sec})
+
+वाद / अपील / निगरानी संख्या: ${v.caseNo || "_________ / 2027"}
+मौजा / परगना / तहसील / जनपद: ${v.village || "वाराणसी, उत्तर प्रदेश"}
+
+${v.applicant || "[आवेदक / अपीलार्थी / आपत्तिकर्ता का नाम, पिता का नाम, पता]"}
+                                                    .......... आवेदक / अपीलार्थी
+
+बनाम
+
+${v.respondent || "[विपक्षी का नाम व उत्तर प्रदेश राज्य द्वारा जिलाधिकारी]"}
+                                                    .......... विपक्षीगण
+
+महोदय,
+आवेदक / अपीलार्थी सादर निवेदन करता है कि:—
+
+1. यह कि प्रस्तुत ${v.meta.hi} अवर न्यायालय (${v.lowerCourt || "अवर न्यायालय व आदेश दिनांक अंकित करें"}) द्वारा पारित आलोच्य आदेश के विरुद्ध विधि एवं तथ्यों के आधार पर प्रस्तुत की जा रही है।
+
+2. संक्षिप्त तथ्य एवं आलोच्य आदेश का सार:
+   ${excerpt}
+
+3. मुख्य आधार (Grounds):
+   (क) यह कि अवर न्यायालय द्वारा पारित आलोच्य आदेश विधि, पत्रावली पर उपलब्ध साक्ष्यों एवं नैसर्गिक न्याय के सिद्धांतों के सर्वथा विपरीत है।
+   (ख) यह कि अवर न्यायालय ने आवेदक / अपीलार्थी को सुनवाई एवं साक्ष्य प्रस्तुत करने का समुचित अवसर प्रदान नहीं किया तथा एकपक्षीय / त्रुटिपूर्ण ढंग से आदेश पारित कर दिया।
+   (ग) यह कि अवर न्यायालय द्वारा राजस्व अभिलेखों (खतौनी / खसरा) तथा स्थल पर वास्तविक कब्जे का सही मूल्यांकन नहीं किया गया है।
+   ${v.extraNotes ? "(घ) यह कि " + v.extraNotes : "(घ) यह कि यदि आलोच्य आदेश को निरस्त / स्थगित नहीं किया गया तो आवेदक को अपूरणीय क्षति होगी।"}
+
+4. क्षेत्राधिकार एवं परिसीमा (Jurisdiction & Limitation):
+   यह कि माननीय न्यायालय को प्रस्तुत वाद / प्रार्थना पत्र की सुनवाई का पूर्ण क्षेत्राधिकार प्राप्त है तथा यह निर्धारित परिसीमा अवधि के अंतर्गत प्रस्तुत किया जा रहा है।
+
+प्रार्थना (PRAYER):
+अतः श्रीमानजी से सादर प्रार्थना है कि प्रस्तुत ${v.meta.hi} को स्वीकार करते हुए अवर न्यायालय के आलोच्य आदेश (${v.lowerCourt || "आदेश दिनांक"}) को निरस्त / स्थगित करने तथा न्यायहित में अन्य समुचित आदेश पारित करने की कृपा करें।
+
+दिनांक: ${today}                                     द्वारा अधिवक्ता:
+स्थान: वाराणसी                                       एडवोकेट राहुल शर्मा
+                                                    चेम्बर नं. 25, कमिश्नर कोर्ट, वाराणसी
+                                                    मो. +91 9807394432
+
+सत्यापन (VERIFICATION):
+मैं, ${v.applicant || "उपरोक्त आवेदक / अपीलार्थी"}, एतद्द्वारा सत्यापित करता हूँ कि उपरोक्त पैरा 1 से 4 में वर्णित तथ्य मेरी व्यक्तिगत जानकारी एवं विधिक सलाह के अनुसार सत्य एवं सही हैं।
+सत्यापित स्थान: वाराणसी, दिनांक: ${today}
+                                                    हस्ताक्षर आवेदक / शपथकर्ता`;
+    }
+
+    async function runDirectGeminiForDraft(prompt) {
+      const apiKey = (typeof getGeminiKeyEverywhere === "function") ? getGeminiKeyEverywhere() : "";
+      if (!apiKey) return null;
+      const statusEl = document.getElementById("draft-gen-status");
+      const selModel = (typeof getSelectedGeminiModel === "function") ? getSelectedGeminiModel() : "gemini-3.8-flash";
+      const fallbacks = [selModel, "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-helium", "gemini-2.5-flash-lite"]
+        .filter((v, i, a) => v && a.indexOf(v) === i);
+      const bodyObj = {
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.35, maxOutputTokens: 4096 }
+      };
+      for (const model of fallbacks) {
+        if (statusEl) statusEl.textContent = `Drafting with Gemini AI (${model})...`;
+        try {
+          let respText = "";
+          if (window.AndroidBridge && typeof window.AndroidBridge.callGeminiApi === "function") {
+            const reqId = "draft_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+            const res = await new Promise((resolve, reject) => {
+              const prev = window.__onGeminiNativeResponse;
+              const timer = setTimeout(() => reject(new Error("Timeout")), 45000);
+              window.__onGeminiNativeResponse = function(id, code, body) {
+                if (id === reqId) {
+                  clearTimeout(timer);
+                  window.__onGeminiNativeResponse = prev;
+                  resolve({ code, body });
+                } else if (typeof prev === "function") {
+                  prev(id, code, body);
+                }
+              };
+              window.AndroidBridge.callGeminiApi(reqId, model, apiKey, JSON.stringify(bodyObj));
+            });
+            if (res.code >= 200 && res.code < 300) {
+              const parsed = JSON.parse(res.body);
+              respText = (parsed?.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
+            }
+          } else {
+            const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+              body: JSON.stringify(bodyObj)
+            });
+            if (r.ok) {
+              const parsed = await r.json();
+              respText = (parsed?.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
+            }
+          }
+          if (respText && respText.trim().length > 40) {
+            return { text: respText.trim(), model };
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    function loadSavedDrafts() {
+      try { return JSON.parse(localStorage.getItem(SAVED_DRAFTS_LS) || "[]"); } catch (e) { return []; }
+    }
+
+    function renderSavedDrafts() {
+      const listEl = document.getElementById("draft-saved-list");
+      const cntEl = document.getElementById("draft-saved-count");
+      if (!listEl) return;
+      const drafts = loadSavedDrafts();
+      if (cntEl) cntEl.textContent = `${drafts.length} saved`;
+      if (!drafts.length) {
+        listEl.innerHTML = '<p class="m-sub" style="margin:0;">No saved drafts yet. Generate or edit a pleading above and tap <strong>Save Draft</strong>.</p>';
+        return;
+      }
+      listEl.innerHTML = drafts.map(d => `
+        <div class="draft-saved-item">
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:12.5px;font-weight:800;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(d.title)}</div>
+            <div style="font-size:10.5px;color:var(--muted);">${esc(d.forum || "")} &bull; ${esc(d.savedAt || "")}</div>
+          </div>
+          <div style="display:flex;gap:5px;flex-shrink:0;">
+            <button type="button" class="icon-btn" style="font-size:11px;padding:4px 8px;" data-draft-open="${esc(d.id)}">Open</button>
+            <button type="button" class="icon-btn" style="font-size:11px;padding:4px 8px;color:var(--crimson);" data-draft-del="${esc(d.id)}">Del</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.onCourtOrderOcrBase64 = function(b64) {
+      try {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const payload = JSON.parse(new TextDecoder("utf-8").decode(bytes));
+        if (typeof setView === "function") setView("draft");
+        const ta = document.getElementById("draft-order-text");
+        if (ta && payload.text) ta.value = payload.text;
+        const st = document.getElementById("draft-ocr-status");
+        if (st) st.textContent = `Loaded ${payload.source || "Order"} (${(payload.text || "").length} chars)`;
+        toast("Lower Court Order extracted! Choose pleading type & tap Generate.", "ok");
+      } catch (e) {
+        toast("Could not decode extracted court order text.", "err");
+      }
+    };
+
+    (function initDraftingStudio() {
+      populateDraftCaseDropdown();
+      renderSavedDrafts();
+      updateDraftWordCount();
+
+      document.getElementById("draft-editor")?.addEventListener("input", updateDraftWordCount);
+
+      document.getElementById("draft-case-select")?.addEventListener("change", (e) => {
+        const cid = e.target.value;
+        const c = (state.diaryCases || []).find(x => x.id === cid);
+        if (!c) return;
+        const setVal = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
+        setVal("draft-caseno", c.caseNo);
+        if (c.party) {
+          const parts = c.party.split(/\s+(?:vs\.?|v\.?|बनाम)\s+/i);
+          setVal("draft-applicant", parts[0] || c.party);
+          if (parts[1]) setVal("draft-respondent", parts[1]);
+        }
+        if (c.notes) setVal("draft-extra-notes", c.notes);
+        toast("Auto-filled case details from Case Diary!", "ok");
+      });
+
+      document.getElementById("btn-draft-upload-pdf")?.addEventListener("click", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.pickCourtOrderPdf === "function") {
+          window.AndroidBridge.pickCourtOrderPdf();
+        } else {
+          document.getElementById("inp-draft-file-fallback")?.click();
+        }
+      });
+
+      document.getElementById("btn-draft-upload-photo")?.addEventListener("click", () => {
+        if (window.AndroidBridge && typeof window.AndroidBridge.pickCourtOrderPhotos === "function") {
+          window.AndroidBridge.pickCourtOrderPhotos();
+        } else {
+          toast("Photo OCR is built into the Android app. On web/iPhone, paste the order text below.", "warn");
+        }
+      });
+
+      document.getElementById("inp-draft-file-fallback")?.addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        if (f.name.toLowerCase().endsWith(".txt")) {
+          const fr = new FileReader();
+          fr.onload = () => {
+            const ta = document.getElementById("draft-order-text");
+            if (ta) ta.value = String(fr.result || "");
+            toast("Loaded order text file!", "ok");
+          };
+          fr.readAsText(f);
+        } else {
+          toast("PDF OCR runs natively in the Android app. Paste order text here on desktop/iPhone.", "warn");
+        }
+      });
+
+      document.getElementById("btn-draft-clear-order")?.addEventListener("click", () => {
+        const ta = document.getElementById("draft-order-text");
+        if (ta) ta.value = "";
+        const st = document.getElementById("draft-ocr-status");
+        if (st) st.textContent = "";
+      });
+
+      document.getElementById("btn-draft-gen-offline")?.addEventListener("click", () => {
+        const v = getDraftFormValues();
+        const ed = document.getElementById("draft-editor");
+        if (ed) {
+          ed.value = generateOfflineCourtTemplate(v);
+          updateDraftWordCount();
+          ed.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        const st = document.getElementById("draft-gen-status");
+        if (st) st.textContent = `Instant offline ${v.meta.hi} generated! Edit below, share or print.`;
+        toast("Court pleading template ready!", "ok");
+      });
+
+      document.getElementById("btn-draft-gen-acct")?.addEventListener("click", () => {
+        const v = getDraftFormValues();
+        const prompt = buildPleadingAiPrompt(v);
+        if (typeof launchGeminiAccountInApp === "function") {
+          launchGeminiAccountInApp("https://gemini.google.com/app", prompt);
+        }
+        const st = document.getElementById("draft-gen-status");
+        if (st) st.textContent = "Prompt copied & opened in My Gemini Account. Copy Gemini's draft & tap 'Paste Gemini Reply' below!";
+      });
+
+      document.getElementById("btn-draft-gen-ai")?.addEventListener("click", async () => {
+        const v = getDraftFormValues();
+        const prompt = buildPleadingAiPrompt(v);
+        const hasKey = (typeof getGeminiKeyEverywhere === "function") && Boolean(getGeminiKeyEverywhere());
+        const st = document.getElementById("draft-gen-status");
+        if (!hasKey) {
+          if (st) st.textContent = "No API key saved — opening My Gemini Account (free) with your complete drafting prompt...";
+          if (typeof launchGeminiAccountInApp === "function") {
+            launchGeminiAccountInApp("https://gemini.google.com/app", prompt);
+          }
+          return;
+        }
+        const btn = document.getElementById("btn-draft-gen-ai");
+        if (btn) btn.disabled = true;
+        const result = await runDirectGeminiForDraft(prompt);
+        if (btn) btn.disabled = false;
+        if (result && result.text) {
+          const ed = document.getElementById("draft-editor");
+          if (ed) {
+            ed.value = result.text;
+            updateDraftWordCount();
+            ed.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+          if (st) st.textContent = `Drafted by Gemini AI (${result.model})! Customize below, share on WhatsApp, or print.`;
+          toast("Gemini AI pleading draft ready!", "ok");
+        } else {
+          if (st) st.textContent = "Gemini API busy/offline — loaded Instant Offline Court Template instead (or use My Gemini Account).";
+          const ed = document.getElementById("draft-editor");
+          if (ed && !ed.value.trim()) {
+            ed.value = generateOfflineCourtTemplate(v);
+            updateDraftWordCount();
+          }
+        }
+      });
+
+      document.getElementById("btn-draft-font-inc")?.addEventListener("click", () => {
+        draftEditorFontSize = Math.min(22, draftEditorFontSize + 1);
+        const ed = document.getElementById("draft-editor");
+        if (ed) ed.style.fontSize = draftEditorFontSize + "px";
+      });
+
+      document.getElementById("btn-draft-font-dec")?.addEventListener("click", () => {
+        draftEditorFontSize = Math.max(11, draftEditorFontSize - 1);
+        const ed = document.getElementById("draft-editor");
+        if (ed) ed.style.fontSize = draftEditorFontSize + "px";
+      });
+
+      document.getElementById("btn-draft-paste-clip")?.addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            const t = await navigator.clipboard.readText();
+            if (t) {
+              const ed = document.getElementById("draft-editor");
+              if (ed) { ed.value = t; updateDraftWordCount(); }
+              toast("Pasted draft into editor!", "ok");
+              return;
+            }
+          }
+        } catch (e) {}
+        toast("Long-press inside the editor box and tap Paste.", "ok");
+      });
+
+      document.getElementById("btn-draft-clear-editor")?.addEventListener("click", () => {
+        const ed = document.getElementById("draft-editor");
+        if (ed) { ed.value = ""; updateDraftWordCount(); }
+      });
+
+      document.getElementById("btn-draft-copy")?.addEventListener("click", () => {
+        const txt = (document.getElementById("draft-editor")?.value || "").trim();
+        if (!txt) { toast("Generate or write a draft first.", "warn"); return; }
+        if (window.AndroidBridge && typeof window.AndroidBridge.copyTextNative === "function") {
+          window.AndroidBridge.copyTextNative("Court Pleading Draft", txt);
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => toast("Draft copied to clipboard!", "ok")).catch(() => toast("Select text & copy.", "warn"));
+        }
+      });
+
+      document.getElementById("btn-draft-whatsapp")?.addEventListener("click", () => {
+        const txt = (document.getElementById("draft-editor")?.value || "").trim();
+        if (!txt) { toast("Generate or write a draft first.", "warn"); return; }
+        const waUrl = "https://wa.me/?text=" + encodeURIComponent(txt.slice(0, 3800));
+        if (typeof openExternalSafe === "function") {
+          openExternalSafe(waUrl);
+        } else {
+          window.open(waUrl, "_blank", "noopener,noreferrer");
+        }
+      });
+
+      document.getElementById("btn-draft-print")?.addEventListener("click", () => {
+        const txt = (document.getElementById("draft-editor")?.value || "").trim();
+        if (!txt) { toast("Generate or write a draft first.", "warn"); return; }
+        const v = getDraftFormValues();
+        const escapedBody = esc(txt).replace(/\n/g, "<br>");
+        const printHtml = `<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><title>${esc(v.meta.en)}</title>
+          <style>@page{size:legal portrait;margin:1in 0.85in 1in 1.25in;}body{font-family:Georgia,"Noto Serif Devanagari",serif;font-size:13pt;line-height:1.7;color:#000;white-space:pre-wrap;word-wrap:break-word;}</style>
+          </head><body>${escapedBody}</body></html>`;
+        if (window.AndroidBridge && typeof window.AndroidBridge.printCourtDraft === "function") {
+          window.AndroidBridge.printCourtDraft(`Rajaswa_Mitra_${v.typeKey}_${Date.now()}`, printHtml);
+        } else {
+          const w = window.open("", "_blank");
+          if (w) { w.document.write(printHtml); w.document.close(); w.focus(); setTimeout(() => w.print(), 250); }
+          else { window.print(); }
+        }
+      });
+
+      document.getElementById("btn-draft-save")?.addEventListener("click", () => {
+        const txt = (document.getElementById("draft-editor")?.value || "").trim();
+        if (!txt) { toast("Nothing to save yet.", "warn"); return; }
+        const v = getDraftFormValues();
+        const drafts = loadSavedDrafts();
+        const title = `${v.meta.hi}${v.caseNo ? " — " + v.caseNo : ""}${v.applicant ? " (" + v.applicant.slice(0, 28) + ")" : ""}`;
+        drafts.unshift({
+          id: "dr_" + Date.now(),
+          title,
+          forum: v.forum,
+          typeKey: v.typeKey,
+          savedAt: new Date().toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }),
+          text: txt
+        });
+        try { localStorage.setItem(SAVED_DRAFTS_LS, JSON.stringify(drafts.slice(0, 25))); } catch (e) {}
+        renderSavedDrafts();
+        toast("Pleading draft saved on this device!", "ok");
+      });
+
+      document.getElementById("btn-draft-to-diary")?.addEventListener("click", () => {
+        const txt = (document.getElementById("draft-editor")?.value || "").trim();
+        const cid = document.getElementById("draft-case-select")?.value;
+        if (!txt) { toast("Generate a draft first.", "warn"); return; }
+        if (!cid) { toast("Select a Case in 'Auto-fill from My Case Diary' above first.", "warn"); return; }
+        const c = (state.diaryCases || []).find(x => x.id === cid);
+        if (c) {
+          const v = getDraftFormValues();
+          c.notes = (c.notes ? c.notes + " | " : "") + `[Drafted ${v.meta.hi}] ` + txt.replace(/\s+/g, " ").slice(0, 240);
+          saveDiary();
+          toast("Linked draft summary to Case Diary!", "ok");
+        }
+      });
+
+      document.getElementById("draft-saved-list")?.addEventListener("click", (e) => {
+        const ob = e.target.closest("[data-draft-open]");
+        if (ob) {
+          const d = loadSavedDrafts().find(x => x.id === ob.dataset.draftOpen);
+          if (d) {
+            const ed = document.getElementById("draft-editor");
+            if (ed) { ed.value = d.text; updateDraftWordCount(); ed.scrollIntoView({ behavior: "smooth", block: "center" }); }
+            toast("Loaded saved draft into editor.", "ok");
+          }
+          return;
+        }
+        const db = e.target.closest("[data-draft-del]");
+        if (db) {
+          const next = loadSavedDrafts().filter(x => x.id !== db.dataset.draftDel);
+          try { localStorage.setItem(SAVED_DRAFTS_LS, JSON.stringify(next)); } catch (e) {}
+          renderSavedDrafts();
+          toast("Deleted saved draft.", "ok");
         }
       });
     })();

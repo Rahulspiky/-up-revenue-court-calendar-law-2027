@@ -316,11 +316,23 @@ class MainActivity : AppCompatActivity() {
     private var pendingWhatsAppAutoAi: Boolean = false
     private var waBroadcastReceiver: BroadcastReceiver? = null
 
+    private var pendingOcrTarget: String = "wa"
+
     private val pickCauseListPdfLauncher = registerForActivityResult(
         ActivityResultContracts.OpenDocument()
     ) { uri ->
         if (uri != null) {
-            extractTextFromPdfCauseList(uri, "Cause List PDF")
+            val lbl = if (pendingOcrTarget == "draft") "Lower Court Order PDF" else "Cause List PDF"
+            extractTextFromPdfCauseList(uri, lbl)
+        }
+    }
+
+    private val pickCourtOrderImagesLauncher = registerForActivityResult(
+        ActivityResultContracts.GetMultipleContents()
+    ) { uris ->
+        if (!uris.isNullOrEmpty()) {
+            val lbl = if (pendingOcrTarget == "draft") "Lower Court Order Photo" else "Cause List Photo"
+            extractTextFromSharedImages(uris, lbl)
         }
     }
 
@@ -503,6 +515,25 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun deliverWhatsAppCauseListToWeb(source: String, title: String, rawText: String) {
+        val target = pendingOcrTarget
+        pendingOcrTarget = "wa"
+        if (target == "draft") {
+            val payload = JSONObject().apply {
+                put("source", source)
+                put("title", title)
+                put("text", rawText)
+                put("receivedAt", SimpleDateFormat("dd MMM, hh:mm a", Locale.ENGLISH).format(Date()))
+            }.toString()
+            val b64 = Base64.encodeToString(payload.toByteArray(Charsets.UTF_8), Base64.NO_WRAP)
+            runOnUiThread {
+                webView?.evaluateJavascript(
+                    "window.onCourtOrderOcrBase64 && window.onCourtOrderOcrBase64('$b64');",
+                    null
+                )
+                Toast.makeText(this@MainActivity, "Extracted Lower Court Order text!", Toast.LENGTH_SHORT).show()
+            }
+            return
+        }
         val useAutoAi = pendingWhatsAppAutoAi
         pendingWhatsAppAutoAi = false
         val payload = JSONObject().apply {
@@ -2171,10 +2202,79 @@ class MainActivity : AppCompatActivity() {
         fun pickCauseListPdf() {
             if (!isOnLocalApp()) return
             runOnUiThread {
+                pendingOcrTarget = "wa"
                 try {
                     pickCauseListPdfLauncher.launch(arrayOf("application/pdf"))
                 } catch (_: Exception) {
                     Toast.makeText(this@MainActivity, "Could not open PDF file picker.", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun pickCourtOrderPdf() {
+            if (!isOnLocalApp()) return
+            runOnUiThread {
+                pendingOcrTarget = "draft"
+                try {
+                    pickCauseListPdfLauncher.launch(arrayOf("application/pdf"))
+                } catch (_: Exception) {
+                    pendingOcrTarget = "wa"
+                    Toast.makeText(this@MainActivity, "Could not open PDF file picker.", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun pickCourtOrderPhotos() {
+            if (!isOnLocalApp()) return
+            runOnUiThread {
+                pendingOcrTarget = "draft"
+                try {
+                    pickCourtOrderImagesLauncher.launch("image/*")
+                } catch (_: Exception) {
+                    pendingOcrTarget = "wa"
+                    Toast.makeText(this@MainActivity, "Could not open Photo picker.", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun copyTextNative(label: String?, text: String?) {
+            if (!isOnLocalApp()) return
+            val content = text ?: ""
+            if (content.isBlank()) return
+            runOnUiThread {
+                try {
+                    val cm = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                    cm?.setPrimaryClip(ClipData.newPlainText(label ?: "Rajaswa Mitra", content))
+                    Toast.makeText(this@MainActivity, "Copied to clipboard!", Toast.LENGTH_SHORT).show()
+                } catch (_: Exception) {}
+            }
+        }
+
+        @JavascriptInterface
+        fun printCourtDraft(docTitle: String?, htmlDoc: String?) {
+            if (!isOnLocalApp()) return
+            val safeHtml = htmlDoc ?: return
+            val safeTitle = (docTitle ?: "Rajaswa_Mitra_Pleading").ifBlank { "Rajaswa_Mitra_Pleading" }
+            runOnUiThread {
+                try {
+                    val printWv = WebView(this@MainActivity)
+                    printWv.webViewClient = object : WebViewClient() {
+                        override fun onPageFinished(view: WebView?, url: String?) {
+                            try {
+                                val pm = getSystemService(Context.PRINT_SERVICE) as? PrintManager ?: return
+                                val adapter = printWv.createPrintDocumentAdapter(safeTitle)
+                                pm.print(safeTitle, adapter, PrintAttributes.Builder().build())
+                            } catch (_: Exception) {
+                                Toast.makeText(this@MainActivity, "Could not open Print dialog.", Toast.LENGTH_SHORT).show()
+                            }
+                        }
+                    }
+                    printWv.loadDataWithBaseURL(null, safeHtml, "text/html", "UTF-8", null)
+                } catch (_: Exception) {
+                    Toast.makeText(this@MainActivity, "Print service unavailable on this device.", Toast.LENGTH_SHORT).show()
                 }
             }
         }
