@@ -1715,7 +1715,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div>
                 <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--muted);">Installed Version</div>
-                <div id="upd-current-ver" style="font-size:16px; font-weight:800; color:var(--navy);">v11.0.1 (Build 48)</div>
+                <div id="upd-current-ver" style="font-size:16px; font-weight:800; color:var(--navy);">v11.1.0 (Build 49)</div>
               </div>
               <button id="btn-check-update" type="button" class="btn btn-navy">Check for Updates</button>
             </div>
@@ -3143,7 +3143,7 @@
     }
 
 
-    const APP_VERSION_DEFAULT = "11.0.1";
+    const APP_VERSION_DEFAULT = "11.1.0";
     const APP_BUILD_DEFAULT = 48;
     const REPO_KEY = "ccv_update_repo_v1";
     // Tip for developer: you can replace the empty string below with your "username/repo-name" before building so all users have it pre-filled!
@@ -6106,6 +6106,8 @@ ${v.respondent || "[विपक्षी का नाम व उत्तर �
           </head><body>${escapedBody}</body></html>`;
         if (window.AndroidBridge && typeof window.AndroidBridge.printCourtDraft === "function") {
           window.AndroidBridge.printCourtDraft(`Rajaswa_Mitra_${v.typeKey}_${Date.now()}`, printHtml);
+        } else if (window.chrome && window.chrome.webview && typeof window.chrome.webview.postMessage === "function") {
+          window.chrome.webview.postMessage({ type: "printDraft", title: `Rajaswa_Mitra_${v.typeKey}_${Date.now()}`, html: printHtml });
         } else {
           const w = window.open("", "_blank");
           if (w) { w.document.write(printHtml); w.document.close(); w.focus(); setTimeout(() => w.print(), 250); }

@@ -1,0 +1,58 @@
+name: Build & Release Windows Desktop EXE
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Sync Latest App UI & Extract Version
+        id: ver
+        shell: pwsh
+        run: |
+          Copy-Item -Force "app/src/main/assets/index.html" "windows/index.html"
+          $gradle = Get-Content "app/build.gradle" -Raw
+          if ($gradle -match 'versionName\s+"([^"]+)"') {
+            $version = $Matches[1]
+          } else {
+            $version = "11.1.0"
+          }
+          if ($gradle -match 'versionCode\s+(\d+)') {
+            $build = $Matches[1]
+          } else {
+            $build = "49"
+          }
+          echo "version=$version" >> $env:GITHUB_OUTPUT
+          echo "build=$build" >> $env:GITHUB_OUTPUT
+
+      - name: Publish Hardened Single-File Windows EXE (64-bit)
+        shell: pwsh
+        run: |
+          dotnet publish windows/RajaswaMitra.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:Version=${{ steps.ver.outputs.version }} -p:AssemblyVersion=${{ steps.ver.outputs.version }}.${{ steps.ver.outputs.build }} -p:FileVersion=${{ steps.ver.outputs.version }}.${{ steps.ver.outputs.build }} -o windows_publish
+          Copy-Item "windows_publish/RajaswaMitra.exe" "Rajaswa-Mitra-Windows-v${{ steps.ver.outputs.version }}.exe"
+
+      - name: Upload Windows EXE Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rajaswa-Mitra-Windows-EXE
+          path: Rajaswa-Mitra-Windows-v${{ steps.ver.outputs.version }}.exe
+
+      - name: Attach Windows EXE to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: Rajaswa Mitra v${{ steps.ver.outputs.version }}
+          files: Rajaswa-Mitra-Windows-v${{ steps.ver.outputs.version }}.exe
